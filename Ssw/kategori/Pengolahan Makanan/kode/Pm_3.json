@@ -1,0 +1,187 @@
+[
+  {
+    "kanji": "食品衛生",
+    "furigana": "しょくひんえいせい",
+    "arti": "Sanitasi pangan"
+  },
+  {
+    "kanji": "原因",
+    "furigana": "げんいん",
+    "arti": "Penyebab"
+  },
+  {
+    "kanji": "病気",
+    "furigana": "びょうき",
+    "arti": "Penyakit"
+  },
+  {
+    "kanji": "手洗い",
+    "furigana": "てあらい",
+    "arti": "Cuci tangan"
+  },
+  {
+    "kanji": "手袋",
+    "furigana": "てぶくろ",
+    "arti": "Sarung tangan"
+  },
+  {
+    "kanji": "着用",
+    "furigana": "ちゃくよう",
+    "arti": "Pemakaian"
+  },
+  {
+    "kanji": "清潔",
+    "furigana": "せいけつ",
+    "arti": "Bersih / Higienis"
+  },
+  {
+    "kanji": "設備",
+    "furigana": "せつび",
+    "arti": "Fasilitas"
+  },
+  {
+    "kanji": "温度",
+    "furigana": "おんど",
+    "arti": "Suhu"
+  },
+  {
+    "kanji": "共通",
+    "furigana": "きょうつう",
+    "arti": "Umum / Sama"
+  },
+  {
+    "kanji": "一般衛生管理",
+    "furigana": "いっぱんえいせいかんり",
+    "arti": "Manajemen sanitasi umum"
+  },
+  {
+    "kanji": "重要管理点",
+    "furigana": "じゅうようかんりてん",
+    "arti": "Titik Kendali Kritis (CCP)"
+  },
+  {
+    "kanji": "危害要因分析重要管理点",
+    "furigana": "きがいよういんぶんせきじゅうようかんりてん",
+    "arti": "HACCP"
+  },
+  {
+    "kanji": "専門級",
+    "furigana": "せんもんきゅう",
+    "arti": "Tingkat ahli"
+  },
+  {
+    "kanji": "上級",
+    "furigana": "じょうきゅう",
+    "arti": "Tingkat lanjut"
+  },
+  {
+    "kanji": "危害要因",
+    "furigana": "きがいよういん",
+    "arti": "Faktor bahaya (Hazard)"
+  },
+  {
+    "kanji": "病原性微生物",
+    "furigana": "びょうげんせいびせいぶつ",
+    "arti": "Mikroorganisme patogen"
+  },
+  {
+    "kanji": "アレルギー物質",
+    "furigana": "アレルギーぶっしつ",
+    "arti": "Zat alergen"
+  },
+  {
+    "kanji": "ガラス片",
+    "furigana": "ガラスへん",
+    "arti": "Pecahan kaca"
+  },
+  {
+    "kanji": "取り除く",
+    "furigana": "とりのぞく",
+    "arti": "Menghilangkan"
+  },
+  {
+    "kanji": "物理的危害要因",
+    "furigana": "ぶつりてききがいよういん",
+    "arti": "Faktor bahaya fisik"
+  },
+  {
+    "kanji": "硬い",
+    "furigana": "かたい",
+    "arti": "Keras"
+  },
+  {
+    "kanji": "歯が欠ける",
+    "furigana": "はがかける",
+    "arti": "Gigi patah"
+  },
+  {
+    "kanji": "尖っている",
+    "furigana": "とがっている",
+    "arti": "Runcing / Tajam"
+  },
+  {
+    "kanji": "傷つく",
+    "furigana": "きずつく",
+    "arti": "Terluka"
+  },
+  {
+    "kanji": "代表的",
+    "furigana": "だいひょうてき",
+    "arti": "Utama / Perwakilan"
+  },
+  {
+    "kanji": "金属片",
+    "furigana": "きんぞくへん",
+    "arti": "Serpihan logam"
+  },
+  {
+    "kanji": "プラスチック片",
+    "furigana": "プラスチックへん",
+    "arti": "Pecahan plastik"
+  },
+  {
+    "kanji": "石",
+    "furigana": "いし",
+    "arti": "Batu"
+  },
+  {
+    "kanji": "異物",
+    "furigana": "いぶつ",
+    "arti": "Benda asing"
+  },
+  {
+    "kanji": "硬質異物",
+    "furigana": "こうしついぶつ",
+    "arti": "Benda asing keras"
+  },
+  {
+    "kanji": "虫",
+    "furigana": "むし",
+    "arti": "Serangga"
+  },
+  {
+    "kanji": "髪の毛",
+    "furigana": "かみのけ",
+    "arti": "Rambut"
+  },
+  {
+    "kanji": "紙片",
+    "furigana": "しへん",
+    "arti": "Potongan kertas"
+  },
+  {
+    "kanji": "卵の殻",
+    "furigana": "たまごのから",
+    "arti": "Cangkang telur"
+  },
+  {
+    "kanji": "不潔",
+    "furigana": "ふけつ",
+    "arti": "Kotor"
+  },
+  {
+    "kanji": "不衛生",
+    "furigana": "ふえいせい",
+    "arti": "Tidak higienis"
+  }
+]

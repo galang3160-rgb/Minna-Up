@@ -1,0 +1,207 @@
+[
+  {
+    "kanji": "生物的危害要因",
+    "furigana": "せいぶつてききがいよういん",
+    "arti": "Faktor bahaya biologis"
+  },
+  {
+    "kanji": "細菌",
+    "furigana": "さいきん",
+    "arti": "Bakteri"
+  },
+  {
+    "kanji": "ウイルス",
+    "furigana": "ウイルス",
+    "arti": "Virus"
+  },
+  {
+    "kanji": "寄生虫",
+    "furigana": "きせいちゅう",
+    "arti": "Parasit"
+  },
+  {
+    "kanji": "顕微鏡",
+    "furigana": "けんびきょう",
+    "arti": "Mikroskop"
+  },
+  {
+    "kanji": "食中毒菌",
+    "furigana": "しょくちゅうどくきん",
+    "arti": "Bakteri keracunan makanan"
+  },
+  {
+    "kanji": "腸",
+    "furigana": "ちょう",
+    "arti": "Usus"
+  },
+  {
+    "kanji": "穀類",
+    "furigana": "こくるい",
+    "arti": "Biji-bijian"
+  },
+  {
+    "kanji": "豆類",
+    "furigana": "まめるい",
+    "arti": "Kacang-kacangan"
+  },
+  {
+    "kanji": "香辛料",
+    "furigana": "こうしんりょう",
+    "arti": "Rempah-rempah"
+  },
+  {
+    "kanji": "芽胞",
+    "furigana": "がほう",
+    "arti": "Spora bakteri"
+  },
+  {
+    "kanji": "毒素",
+    "furigana": "どくそ",
+    "arti": "Racun / Toksin"
+  },
+  {
+    "kanji": "酸素",
+    "furigana": "さんそ",
+    "arti": "Oksigen"
+  },
+  {
+    "kanji": "魚介類",
+    "furigana": "ぎょかいるい",
+    "arti": "Makanan laut"
+  },
+  {
+    "kanji": "糞",
+    "furigana": "ふん",
+    "arti": "Kotoran / Feses"
+  },
+  {
+    "kanji": "汚染",
+    "furigana": "おせん",
+    "arti": "Kontaminasi"
+  },
+  {
+    "kanji": "低温",
+    "furigana": "ていおん",
+    "arti": "Suhu rendah"
+  },
+  {
+    "kanji": "塩分濃度",
+    "furigana": "えんぶんのうど",
+    "arti": "Kadar garam"
+  },
+  {
+    "kanji": "食中毒予防の3原則",
+    "furigana": "しょくちゅうどくよぼうのさんげんそく",
+    "arti": "3 prinsip cegah keracunan"
+  },
+  {
+    "kanji": "つけない",
+    "furigana": "つけない",
+    "arti": "Tidak menempelkan"
+  },
+  {
+    "kanji": "増やさない",
+    "furigana": "ふやさない",
+    "arti": "Tidak memperbanyak"
+  },
+  {
+    "kanji": "やっつける",
+    "furigana": "やっつける",
+    "arti": "Membasmi / Membunuh"
+  },
+  {
+    "kanji": "湿度",
+    "furigana": "しつど",
+    "arti": "Kelembapan"
+  },
+  {
+    "kanji": "水分",
+    "furigana": "すいぶん",
+    "arti": "Kadar air"
+  },
+  {
+    "kanji": "加熱",
+    "furigana": "かねつ",
+    "arti": "Pemanasan"
+  },
+  {
+    "kanji": "濃度",
+    "furigana": "のうど",
+    "arti": "Konsentrasi"
+  },
+  {
+    "kanji": "素早く冷やす",
+    "furigana": "すばやくひやす",
+    "arti": "Mendinginkan cepat"
+  },
+  {
+    "kanji": "ノロウイルス",
+    "furigana": "ノロウイルス",
+    "arti": "Norovirus"
+  },
+  {
+    "kanji": "二枚貝",
+    "furigana": "にまいがい",
+    "arti": "Kerang bercangkang dua"
+  },
+  {
+    "kanji": "感染",
+    "furigana": "かんせん",
+    "arti": "Infeksi"
+  },
+  {
+    "kanji": "大便",
+    "furigana": "だいべん",
+    "arti": "Tinja"
+  },
+  {
+    "kanji": "アルコール消毒",
+    "furigana": "アルコールしょうどく",
+    "arti": "Disinfeksi alkohol"
+  },
+  {
+    "kanji": "表面",
+    "furigana": "ひょうめん",
+    "arti": "Permukaan"
+  },
+  {
+    "kanji": "栄養",
+    "furigana": "えいよう",
+    "arti": "Nutrisi"
+  },
+  {
+    "kanji": "アニサキス",
+    "furigana": "アニサキス",
+    "arti": "Parasit Anisakis"
+  },
+  {
+    "kanji": "生",
+    "furigana": "なま",
+    "arti": "Mentah"
+  },
+  {
+    "kanji": "中心温度",
+    "furigana": "ちゅうしんおんど",
+    "arti": "Suhu bagian tengah"
+  },
+  {
+    "kanji": "次亜塩素酸ナトリウム",
+    "furigana": "じあえんそさんナトリウム",
+    "arti": "Natrium hipoklorit"
+  },
+  {
+    "kanji": "浸ける",
+    "furigana": "つける",
+    "arti": "Merendam"
+  },
+  {
+    "kanji": "持ち込まない",
+    "furigana": "もちこまない",
+    "arti": "Tidak membawa masuk"
+  },
+  {
+    "kanji": "拡げない",
+    "furigana": "ひろげない",
+    "arti": "Tidak menyebarkan"
+  }
+]

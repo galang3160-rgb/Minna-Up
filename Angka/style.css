@@ -1,36 +1,47 @@
 /* =========================================================================
-   NAKAMAGAKKOU — ANGKA N5 CLEAN MONOCHROME + AMBER (NATIVE SCROLL & SEARCH)
+   NAKAMAGAKKOU — ANGKA N5
+   Topbar & Search Tetap · Grid & Card Modern Minimalis Putih (3 Col / 1 Col HP)
    ========================================================================= */
 :root {
   --bg: #FDFBF7;
   --surface: #FFFFFF;
   --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-soft: #F6F3EC;
-  --ink: #111111;
+  --ink: #334155;
+  --ink-strong: #111111;
   --ink-badge: #111111;
-  --dim: #5A5A5A;
+  --dim: #64748B;
   --dot-grid: #1111111a;
   --dashed-line: #DEDAD0;
 
-  /* Aksen Utama: Amber + Netral */
+  /* Aksen Utama */
   --c-amber: #FDE047;
   --c-amber-soft: #FEF3C7;
   --c-rose: #FFE4E6;
-  --jp-accent: #111111;
   --green-brand: #15803D;
 
-  /* Border & Hard Shadows */
+  /* Topbar & Search Border/Shadow (Dipertahankan) */
   --border-color: #111111;
   --shadow-color: #111111;
   --border: 2px solid var(--border-color);
   --border-sm: 2px solid var(--border-color);
   --shadow: 5px 5px 0px 0px var(--shadow-color);
   --shadow-sm: 3px 3px 0px 0px var(--shadow-color);
-  --shadow-lg: 8px 8px 0px 0px var(--shadow-color);
 
-  --radius-card: 22px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+  /* Token Card Modern Minimalis (Putih Bersih, Tanpa Krem & Tanpa Glow) */
+  --card-bg: #FFFFFF;
+  --card-border: #E5E7EB;
+  --card-border-hover: #111111;
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --card-shadow-hover: 0 14px 28px -10px rgba(15, 23, 42, 0.14);
+  --icon-box-bg: #F4F4F5;
+  --icon-box-ink: #18181B;
+  --pill-meta-bg: #F4F4F5;
+  --pill-meta-ink: #52525B;
+  --cta-bg: #111111;
+  --cta-ink: #FFFFFF;
+  --cta-hover-bg: #FDE047;
+  --cta-hover-ink: #111111;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -40,20 +51,35 @@ html[data-theme="dark"] {
   --surface: #1A1D24;
   --surface-glass: rgba(26, 29, 36, 0.9);
   --surface-soft: #222630;
-  --ink: #F3F4F6;
+  --ink: #E2E8F0;
+  --ink-strong: #F8FAFC;
   --ink-badge: #0F1115;
-  --dim: #9CA3AF;
+  --dim: #94A3B8;
   --dot-grid: #ffffff12;
   --dashed-line: #2E3440;
 
   --c-amber: #FDE047;
   --c-amber-soft: #EAB308;
   --c-rose: #FDA4AF;
-  --jp-accent: #FDE047;
   --green-brand: #4ADE80;
 
   --border-color: #384152;
   --shadow-color: #050608;
+
+  /* Token Card Mode Gelap (Clean Modern Slate, Kontras Jelas, Tanpa Glow) */
+  --card-bg: #181C24;
+  --card-border: #272E3B;
+  --card-border-hover: #FDE047;
+  --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
+  --card-shadow-hover: 0 16px 30px -10px rgba(0, 0, 0, 0.55);
+  --icon-box-bg: #232936;
+  --icon-box-ink: #FDE047;
+  --pill-meta-bg: #232936;
+  --pill-meta-ink: #CBD5E1;
+  --cta-bg: #0D1017;
+  --cta-ink: #F8FAFC;
+  --cta-hover-bg: #FDE047;
+  --cta-hover-ink: #0F1115;
 }
 
 *, *::before, *::after {
@@ -78,7 +104,7 @@ body {
   min-height: 100dvh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.24s ease, color 0.24s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .hidden {
@@ -91,250 +117,27 @@ body {
 }
 
 /* =========================================================================
-   LOADING MASUK LUCU & RINGAN (PURE CSS + SVG)
-   ========================================================================= */
-.entry-loader {
-  position: fixed;
-  inset: 0;
-  z-index: 9800;
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
-  background-size: 22px 22px;
-  display: grid;
-  place-items: center;
-  transition: opacity 0.28s var(--ease), visibility 0.28s;
-}
-
-.entry-loader.is-done {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.loader-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.loader-mascot {
-  width: 74px;
-  height: 74px;
-  border-radius: 22px;
-  background: var(--c-amber);
-  border: 2.5px solid var(--border-color);
-  box-shadow: var(--shadow);
-  display: grid;
-  place-items: center;
-  animation: mascotBounce 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
-}
-
-.loader-mascot svg {
-  width: 58px;
-  height: 58px;
-}
-
-.mascot-eyes {
-  transform-origin: 32px 27px;
-  animation: mascotBlink 1.8s ease-in-out infinite;
-}
-
-.loader-shadow {
-  width: 48px;
-  height: 8px;
-  border-radius: 99px;
-  background: var(--border-color);
-  opacity: 0.16;
-  margin-top: -6px;
-  animation: shadowPulse 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
-}
-
-.loader-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  background: var(--surface);
-  color: var(--ink);
-  border: var(--border-sm);
-  box-shadow: var(--shadow-sm);
-  padding: 6px 14px;
-  border-radius: 99px;
-}
-
-.loader-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.loader-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink);
-  display: block;
-  animation: dotHop 0.72s ease-in-out infinite;
-}
-
-.loader-dots i:nth-child(2) { animation-delay: 0.12s; }
-.loader-dots i:nth-child(3) { animation-delay: 0.24s; }
-
-@keyframes mascotBounce {
-  0%, 100% { transform: translateY(0) scaleX(1.04) scaleY(0.96); }
-  45% { transform: translateY(-13px) scaleX(0.96) scaleY(1.05); }
-}
-
-@keyframes shadowPulse {
-  0%, 100% { transform: scaleX(1.05); opacity: 0.2; }
-  45% { transform: scaleX(0.72); opacity: 0.08; }
-}
-
-@keyframes mascotBlink {
-  0%, 42%, 52%, 100% { transform: scaleY(1); }
-  47% { transform: scaleY(0.15); }
-}
-
-@keyframes dotHop {
-  0%, 100% { transform: translateY(0); opacity: 0.45; }
-  50% { transform: translateY(-4px); opacity: 1; }
-}
-
-/* =========================================================================
-   TRANSISI TIRAI PINDAH HALAMAN (RINGAN & SINKRON)
-   ========================================================================= */
-.page-transition {
-  --pt-accent: var(--c-amber);
-  position: fixed;
-  inset: 0;
-  z-index: 9500;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  visibility: hidden;
-}
-
-.page-transition.active {
-  visibility: visible;
-  pointer-events: all;
-}
-
-.pt-curtain {
-  position: absolute;
-  inset: 0;
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--dot-grid) 1.25px, transparent 1.25px);
-  background-size: 22px 22px;
-  border-top: 4px solid var(--border-color);
-  transform: translate3d(0, 102%, 0);
-  transition: transform 0.26s var(--ease);
-}
-
-.page-transition.active .pt-curtain {
-  transform: translate3d(0, 0, 0);
-}
-
-.pt-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.95);
-  transition: opacity 0.2s var(--ease) 0.05s, transform 0.24s var(--ease) 0.04s;
-}
-
-.page-transition.active .pt-content {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-.pt-icon-box {
-  width: 82px;
-  height: 82px;
-  border-radius: 22px;
-  background: var(--pt-accent);
-  border: 2.5px solid var(--border-color);
-  box-shadow: var(--shadow);
-  display: grid;
-  place-items: center;
-  color: var(--ink-badge);
-  font-family: 'Noto Sans JP', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.pt-icon-box svg {
-  width: 38px;
-  height: 38px;
-}
-
-.pt-label {
-  font-size: clamp(1.15rem, 4vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  background: var(--surface);
-  color: var(--ink);
-  border: 2.5px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
-  padding: 6px 18px;
-  border-radius: 14px;
-}
-
-/* =========================================================================
    AMBIENT SUBTLE GLOW
    ========================================================================= */
 .sun {
   position: fixed;
   z-index: 0;
-  width: 52vmin;
-  height: 52vmin;
+  width: 60vmin;
+  height: 60vmin;
   left: 50%;
-  top: 52%;
-  margin: -26vmin 0 0 -26vmin;
+  top: 50%;
+  margin: -30vmin 0 0 -30vmin;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(254, 243, 199, 0.55), transparent 68%);
-  filter: blur(32px);
-  transition: transform 0.4s var(--ease), background 0.3s ease;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.42) 0%, transparent 70%);
 }
 
 html[data-theme="dark"] .sun {
-  background: radial-gradient(circle, rgba(253, 224, 71, 0.08), transparent 68%);
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.05) 0%, transparent 70%);
 }
 
 /* =========================================================================
-   ANIMASI STAGGER & KELUAR HALAMAN
-   ========================================================================= */
-.stagger-animate {
-  animation: cardStaggerIn 0.28s var(--ease) backwards;
-  animation-delay: calc(var(--stagger-i, 0) * 24ms);
-}
-
-@keyframes cardStaggerIn {
-  0% { opacity: 0; transform: translate3d(0, 12px, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-body.page-leaving .fixed-topbar {
-  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
-  transform: translateY(-10px);
-  opacity: 0;
-}
-
-body.page-leaving .topic-stage {
-  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
-  opacity: 0;
-  transform: scale(0.985);
-}
-
-/* =========================================================================
-   TOPBAR FLOATING PILL + SHRINK ON SCROLL
+   TOPBAR FLOATING PILL + SHRINK ON SCROLL (TIDAK DIUBAH)
    ========================================================================= */
 .fixed-topbar {
   position: fixed;
@@ -344,7 +147,7 @@ body.page-leaving .topic-stage {
   z-index: 60;
   pointer-events: none;
   padding: 0 18px;
-  transition: transform 0.24s var(--ease);
+  transition: transform 0.22s var(--ease);
 }
 
 .fixed-topbar.is-scrolled {
@@ -365,7 +168,7 @@ body.page-leaving .topic-stage {
   background: var(--surface);
   border: var(--border);
   box-shadow: var(--shadow);
-  transition: padding 0.22s var(--ease), box-shadow 0.22s var(--ease), background-color 0.22s ease;
+  transition: padding 0.2s var(--ease), box-shadow 0.2s var(--ease), background-color 0.2s ease;
 }
 
 .fixed-topbar.is-scrolled .topbar-capsule {
@@ -404,7 +207,7 @@ body.page-leaving .topic-stage {
 
 .nav-back-circle:active,
 .theme-toggle-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
+  transform: translate(2px, 2px);
   box-shadow: none;
 }
 
@@ -417,14 +220,9 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  color: var(--ink);
+  color: var(--ink-strong);
   min-height: 40px;
   border-radius: 8px;
-  transition: opacity 0.14s ease;
-}
-
-.logo:active {
-  opacity: 0.78;
 }
 
 .logo-word {
@@ -438,7 +236,6 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   color: var(--green-brand);
 }
 
-/* Tengah: Filter Pills */
 .topbar-center {
   display: flex;
   align-items: center;
@@ -462,7 +259,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   gap: 6px;
   font-family: inherit;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
   background: transparent;
   border: 2px solid transparent;
@@ -471,23 +268,20 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.12s var(--ease), background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
-}
-
-.filter-pill:active {
-  transform: scale(0.96);
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
 .filter-pill.active {
   background: var(--c-amber);
   color: var(--ink-badge);
+  font-weight: 700;
   border-color: var(--border-color);
   box-shadow: 2px 2px 0px 0px var(--shadow-color);
 }
 
 .pill-count {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   padding: 1px 6px;
   border-radius: 99px;
   background: var(--surface-soft);
@@ -503,8 +297,8 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 .nav-info-pill {
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.76rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
   background: var(--surface-soft);
   color: var(--ink);
@@ -515,7 +309,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 /* =========================================================================
-   STAGE, HEADING & SEARCH BAR
+   STAGE, HEADING & SEARCH BAR (TIDAK DIUBAH)
    ========================================================================= */
 .topic-stage {
   position: relative;
@@ -525,15 +319,17 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 106px 20px 56px;
+  padding: 108px 20px 72px;
 }
 
 .stage-shell {
   width: 100%;
   max-width: 960px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  align-items: center;
+  gap: 26px;
 }
 
 .stage-heading {
@@ -554,12 +350,12 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 
 .stage-pill {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   background: var(--c-amber);
   color: var(--ink-badge);
-  padding: 4px 14px;
+  padding: 4px 13px;
   border-radius: 99px;
   border: var(--border-sm);
   box-shadow: var(--shadow-sm);
@@ -568,8 +364,8 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 .stage-jp-pill {
   display: inline-block;
   font-family: 'Noto Sans JP', sans-serif;
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-size: 0.74rem;
+  font-weight: 600;
   background: var(--surface);
   color: var(--dim);
   padding: 4px 12px;
@@ -578,17 +374,16 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 .stage-title {
-  font-size: clamp(1.85rem, 4.2vw, 2.55rem);
+  font-size: clamp(1.8rem, 4vw, 2.45rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--ink);
-  line-height: 1.08;
+  color: var(--ink-strong);
+  line-height: 1.1;
 }
 
-/* Kolom Pencarian */
 .search-bar-wrap {
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
   margin: 0 auto;
 }
 
@@ -600,14 +395,13 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   border: var(--border);
   border-radius: 15px;
   box-shadow: var(--shadow-sm);
-  padding: 6px 10px 6px 14px;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s var(--ease);
+  padding: 5px 10px 5px 14px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .search-box:focus-within {
   border-color: var(--c-amber);
   box-shadow: var(--shadow);
-  transform: translate(-1px, -1px);
 }
 
 .search-icon {
@@ -623,15 +417,15 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   outline: none;
   background: transparent;
   font-family: inherit;
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--ink-strong);
   min-height: 36px;
 }
 
 .search-input::placeholder {
   color: var(--dim);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .search-input::-webkit-search-cancel-button {
@@ -658,16 +452,188 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   transform: scale(0.92);
 }
 
-/* Empty State */
+/* =========================================================================
+   GRID & CARD MODERN MINIMALIS — PUTIH BERSIH, IKON SVG, 3 KOLOM / 1 KOLOM HP
+   ========================================================================= */
+.topic-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.topic-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s ease;
+}
+
+/* Baris Atas: Ikon SVG Kiri + Jumlah Kosakata Kanan */
+.topic-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.topic-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--icon-box-bg);
+  color: var(--icon-box-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.topic-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.topic-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background-color: var(--pill-meta-bg);
+  color: var(--pill-meta-ink);
+  white-space: nowrap;
+}
+
+/* Bagian Tengah: Kanji + Arti Bahasa Indonesia (Rapi & Menonjol) */
+.topic-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.topic-jp {
+  font-family: 'Noto Sans JP', 'Space Grotesk', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink-strong);
+}
+
+.topic-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--dim);
+  line-height: 1.3;
+}
+
+/* Tombol Hitam Minimalis */
+.topic-cta {
+  width: 100%;
+  margin-top: auto;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: var(--cta-bg);
+  color: var(--cta-ink);
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+html[data-theme="dark"] .topic-cta {
+  border-color: #2B3344;
+}
+
+.topic-cta-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.18s var(--ease);
+}
+
+.topic-cta-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================================================
+   HOVER & ACTIVE STATE — HALUS, BERSIH, TANPA CAHAYA BERLEBIH
+   ========================================================================= */
+.topic-card:active,
+.topic-card.is-pressed {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) {
+  .nav-back-circle:hover,
+  .theme-toggle-btn:hover,
+  .reset-search-btn:hover {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px 0px var(--shadow-color);
+  }
+
+  .filter-pill:not(.active):hover {
+    background: var(--surface);
+  }
+
+  .topic-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .topic-card:hover .topic-icon {
+    background-color: var(--c-amber);
+    color: #111111;
+    transform: scale(1.04);
+  }
+
+  .topic-card:hover .topic-cta {
+    background-color: var(--cta-hover-bg);
+    color: var(--cta-hover-ink);
+    border-color: transparent;
+  }
+
+  .topic-card:hover .topic-cta-icon {
+    transform: translateX(3px);
+  }
+}
+
+/* =========================================================================
+   EMPTY STATE
+   ========================================================================= */
 .empty-state {
   width: 100%;
-  max-width: 440px;
-  margin: 8px auto 0;
+  max-width: 420px;
+  margin: 12px auto 0;
   padding: 28px 20px;
-  background: var(--surface);
-  border: var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
+  background: var(--card-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -676,19 +642,19 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 .empty-title {
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--ink-strong);
 }
 
 .empty-desc {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--dim);
   line-height: 1.5;
 }
 
 .empty-desc b {
-  color: var(--ink);
+  color: var(--ink-strong);
 }
 
 .reset-search-btn {
@@ -712,285 +678,18 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 /* =========================================================================
-   GRID KARTU TOPIK BILANGAN & SATUAN
-   ========================================================================= */
-.topic-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  width: 100%;
-}
-
-.topic-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 176px;
-  padding: 18px 20px;
-  background: var(--surface);
-  border: var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow);
-  text-decoration: none;
-  color: var(--ink);
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
-}
-
-.topic-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.topic-index {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 3px 9px;
-  border-radius: 8px;
-  background: var(--surface-soft);
-  color: var(--dim);
-  border: 1.5px solid var(--border-color);
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-
-.topic-count-badge {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 3px 9px;
-  border-radius: 99px;
-  background: var(--c-amber);
-  color: var(--ink-badge);
-  border: 1.5px solid var(--border-color);
-  white-space: nowrap;
-  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-
-.topic-card-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  margin: auto 0;
-}
-
-.topic-jp {
-  font-family: 'Noto Sans JP', 'Space Grotesk', sans-serif;
-  font-size: clamp(1.65rem, 2.5vw, 2.05rem);
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--jp-accent);
-  transition: transform 0.18s var(--ease), color 0.18s ease;
-}
-
-.topic-jp ruby {
-  ruby-align: center;
-}
-
-.topic-jp rt {
-  font-size: 0.4em;
-  font-weight: 600;
-  color: var(--dim);
-  letter-spacing: 0.04em;
-  transition: color 0.18s ease;
-}
-
-.topic-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 2px dashed var(--dashed-line);
-  transition: border-color 0.18s ease;
-}
-
-.topic-id {
-  font-size: 0.94rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  line-height: 1.25;
-  transition: color 0.18s ease;
-}
-
-.topic-arrow {
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
-  border-radius: 9px;
-  background: var(--bg);
-  color: var(--ink);
-  border: 2px solid var(--border-color);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  transition: transform 0.18s var(--ease), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-}
-
-.topic-arrow svg {
-  width: 15px;
-  height: 15px;
-}
-
-/* =========================================================================
-   EFEK MENONJOL SAAT HOVER (MOUSE) & TEKAN (TOUCHSCREEN) — MODE CERAH & GELAP
-   ========================================================================= */
-.topic-card:active,
-.topic-card.is-pressed,
-.topic-card:focus-visible,
-.topic-card.card-launching {
-  background: var(--c-amber);
-  border-color: #111111;
-  color: #111111;
-}
-
-html[data-theme="dark"] .topic-card:active,
-html[data-theme="dark"] .topic-card.is-pressed,
-html[data-theme="dark"] .topic-card:focus-visible,
-html[data-theme="dark"] .topic-card.card-launching {
-  border-color: var(--c-amber);
-}
-
-.topic-card:active,
-.topic-card.is-pressed {
-  transform: translate(3px, 3px);
-  box-shadow: none;
-}
-
-.topic-card:active .topic-jp,
-.topic-card.is-pressed .topic-jp,
-.topic-card:focus-visible .topic-jp,
-.topic-card.card-launching .topic-jp,
-.topic-card:active .topic-id,
-.topic-card.is-pressed .topic-id,
-.topic-card:focus-visible .topic-id,
-.topic-card.card-launching .topic-id {
-  color: #111111;
-}
-
-.topic-card:active .topic-jp rt,
-.topic-card.is-pressed .topic-jp rt,
-.topic-card:focus-visible .topic-jp rt,
-.topic-card.card-launching .topic-jp rt {
-  color: rgba(17, 17, 17, 0.72);
-}
-
-.topic-card:active .topic-index,
-.topic-card.is-pressed .topic-index,
-.topic-card:focus-visible .topic-index,
-.topic-card.card-launching .topic-index,
-.topic-card:active .topic-count-badge,
-.topic-card.is-pressed .topic-count-badge,
-.topic-card:focus-visible .topic-count-badge,
-.topic-card.card-launching .topic-count-badge {
-  background: #FFFFFF;
-  color: #111111;
-  border-color: #111111;
-}
-
-.topic-card:active .topic-card-footer,
-.topic-card.is-pressed .topic-card-footer,
-.topic-card:focus-visible .topic-card-footer,
-.topic-card.card-launching .topic-card-footer {
-  border-top-color: rgba(17, 17, 17, 0.28);
-}
-
-.topic-card:active .topic-arrow,
-.topic-card.is-pressed .topic-arrow,
-.topic-card:focus-visible .topic-arrow,
-.topic-card.card-launching .topic-arrow {
-  background: #111111;
-  color: #FDE047;
-  border-color: #111111;
-}
-
-@media (hover: hover) {
-  .nav-back-circle:hover,
-  .theme-toggle-btn:hover,
-  .reset-search-btn:hover {
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px 0px var(--shadow-color);
-  }
-
-  .filter-pill:not(.active):hover {
-    background: var(--surface);
-  }
-
-  .topic-card:hover {
-    background: var(--c-amber);
-    border-color: #111111;
-    color: #111111;
-    transform: translate(-3px, -3px);
-    box-shadow: var(--shadow-lg);
-  }
-
-  html[data-theme="dark"] .topic-card:hover {
-    border-color: var(--c-amber);
-  }
-
-  .topic-card:hover .topic-jp {
-    color: #111111;
-    transform: translateX(2px);
-  }
-
-  .topic-card:hover .topic-jp rt {
-    color: rgba(17, 17, 17, 0.72);
-  }
-
-  .topic-card:hover .topic-id {
-    color: #111111;
-  }
-
-  .topic-card:hover .topic-index,
-  .topic-card:hover .topic-count-badge {
-    background: #FFFFFF;
-    color: #111111;
-    border-color: #111111;
-  }
-
-  .topic-card:hover .topic-card-footer {
-    border-top-color: rgba(17, 17, 17, 0.28);
-  }
-
-  .topic-card:hover .topic-arrow {
-    background: #111111;
-    color: #FDE047;
-    border-color: #111111;
-    transform: translate(2px, -2px);
-  }
-}
-
-.topic-card.card-launching {
-  transform: scale(1.02) translateY(-3px) !important;
-  box-shadow: var(--shadow-lg) !important;
-  z-index: 15;
-}
-
-.topic-card.sibling-dimmed {
-  opacity: 0.42 !important;
-  transform: scale(0.98) !important;
-  pointer-events: none;
-}
-
-/* =========================================================================
-   RESPONSIVE DESIGN (IPAD, TABLET & HP)
+   RESPONSIVE DESIGN — DESKTOP & IPAD 3 KOLOM · HP 1 KOLOM HORIZONTAL MODERN
    ========================================================================= */
 @media (max-width: 960px) {
+  .nav-info-pill {
+    display: none;
+  }
   .topic-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
   }
-  .nav-info-pill {
-    display: none;
+  .topic-card {
+    padding: 18px;
   }
 }
 
@@ -1012,12 +711,19 @@ html[data-theme="dark"] .topic-card.card-launching {
     padding-top: 152px;
   }
   .topic-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .topic-card {
+    padding: 16px;
     gap: 14px;
+  }
+  .topic-jp {
+    font-size: 1.65rem;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .fixed-topbar {
     top: 10px;
     padding: 0 12px;
@@ -1049,7 +755,7 @@ html[data-theme="dark"] .topic-card.card-launching {
     padding: 1px 5px;
   }
   .topic-stage {
-    padding: 146px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+    padding: 146px 14px calc(44px + env(safe-area-inset-bottom, 0px));
   }
   .stage-shell {
     gap: 18px;
@@ -1057,45 +763,76 @@ html[data-theme="dark"] .topic-card.card-launching {
   .search-input {
     font-size: 0.88rem;
   }
+
+  /* HP: 1 Kolom dengan Layout Kartu Horizontal Modern */
   .topic-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 12px;
   }
+
   .topic-card {
-    min-height: 150px;
-    padding: 14px;
-    gap: 12px;
-    border-radius: 18px;
-    box-shadow: 4px 4px 0px 0px var(--shadow-color);
+    display: grid;
+    grid-template-columns: 46px 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 3px;
+    padding: 14px 16px;
+    border-radius: 16px;
   }
-  .topic-index {
-    font-size: 0.68rem;
-    padding: 2px 7px;
+
+  .topic-card-top {
+    display: contents;
   }
-  .topic-count-badge {
-    font-size: 0.64rem;
-    padding: 2px 7px;
+
+  .topic-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
   }
+
+  .topic-card-body {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+  }
+
   .topic-jp {
-    font-size: 1.45rem;
+    font-size: 1.38rem;
+    line-height: 1.15;
   }
-  .topic-card-footer {
-    padding-top: 10px;
+
+  .topic-title {
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .topic-count {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    padding: 0;
+    background: transparent;
+    color: var(--dim);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+
+  .topic-cta {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    width: auto;
+    margin-top: 0;
+    padding: 9px 13px;
+    border-radius: 10px;
+    font-size: 0.8rem;
     gap: 6px;
-  }
-  .topic-id {
-    font-size: 0.84rem;
-  }
-  .topic-arrow {
-    width: 28px;
-    height: 28px;
-    min-width: 28px;
-    min-height: 28px;
-    border-radius: 8px;
-  }
-  .topic-arrow svg {
-    width: 13px;
-    height: 13px;
   }
 }
 
@@ -1103,11 +840,13 @@ html[data-theme="dark"] .topic-card.card-launching {
   .logo-word {
     font-size: 0.94rem;
   }
-  .topic-grid {
-    grid-template-columns: 1fr;
-  }
   .topic-card {
-    min-height: 136px;
+    column-gap: 10px;
+    padding: 12px;
+  }
+  .topic-cta {
+    padding: 8px 10px;
+    font-size: 0.76rem;
   }
 }
 

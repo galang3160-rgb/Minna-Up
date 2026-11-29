@@ -1,13 +1,9 @@
 /**
  * NAKAMA GAKKOU — BILANGAN & SATUAN CLEAN FLASHCARD ENGINE
- * - Koneksi Tetap: data/${item.path}.json, localStorage 'nihonggo:selected_category', ?topik=, Modal 22 Kategori (Judul Saja).
- * - Pergantian kartu langsung & bersih tanpa animasi geser.
- * - Flip kartu 3D halus, balik kartu (JP) hanya Kanji & Furigana.
- * - Custom ukuran teks kartu (- dan +) tersimpan otomatis.
- * - Again ("Belum"): pindah ke posisi paling belakang antrean sesi (FIFO adil).
- * - Done ("Sudah"): dikeluarkan dari antrean aktif sesi & tersimpan.
- * - Audio Engine v2.2: Prioritas Neural/Natural/Enhanced untuk iPad, Tablet, dan Komputer.
- * - Shortcut: B = Belum, K = Sudah, ArrowLeft/Right = Navigasi, Spasi = Flip, R = Acak, J = Kanji, F = Furigana.
+ * - Koneksi Tetap: data/${item.path}.json, localStorage 'nihonggo:selected_category', ?topik=, Modal 22 Kategori.
+ * - Modal Topik di-upgrade dengan tampilan karakter/satuan Jepang + judul.
+ * - Bottom Dock: Ikon saja + tooltip melayang responsif untuk touchscreen (tap/geser) & mouse.
+ * - Tema sinkron ('nakama_theme' & 'themeN5'), Audio Engine v2.2, Shortcut Keyboard, & Swipe HP/iPad.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -32,31 +28,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const KANJI_REGEX = /[\u4e00-\u9faf\u3400-\u4dbf々]/;
 
-  // ---------- TRANSISI KELUAR HALAMAN & ANTI BLANK SCREEN ----------
-  const pageTransition = $('pageTransition');
+  // ---------- DURASI LOADING SCREEN (MS) ----------
+  const LOADER_ENTRY_DURATION = 900;
+  const LOADER_NAV_DURATION   = 450;
+
+  // ---------- LOADING SCREEN RINGAN & ANTI STUCK (BFCACHE) ----------
+  const entryLoader = $('entryLoader');
+  const loaderText = $('loaderText');
   let isNavigatingOut = false;
   let navOutTimer = null;
+
+  function showLoader(label = 'Menyiapkan Materi') {
+    if (!entryLoader) return;
+    if (loaderText) loaderText.textContent = label;
+    entryLoader.style.display = 'grid';
+    entryLoader.classList.remove('is-done');
+  }
+
+  function hideLoader(immediate = false) {
+    if (!entryLoader) return;
+    entryLoader.classList.add('is-done');
+    if (immediate) {
+      entryLoader.style.display = 'none';
+    } else {
+      setTimeout(() => {
+        if (entryLoader.classList.contains('is-done')) {
+          entryLoader.style.display = 'none';
+        }
+      }, 240);
+    }
+  }
 
   function restoreFromCache() {
     clearTimeout(navOutTimer);
     isNavigatingOut = false;
-    document.body.classList.remove('page-leaving');
-    pageTransition?.classList.remove('active');
+    hideLoader(true);
   }
 
-  window.addEventListener('pageshow', restoreFromCache);
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') restoreFromCache();
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) restoreFromCache();
   });
 
-  function smoothExit(targetUrl, useHistoryBack = false) {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && isNavigatingOut) {
+      restoreFromCache();
+    }
+  });
+
+  function navigateWithLoader(targetUrl, useHistoryBack = false, label = 'Kembali') {
     if (isNavigatingOut) return;
     isNavigatingOut = true;
     clearTimeout(navOutTimer);
     stopSpeech();
 
-    pageTransition?.classList.add('active');
-    document.body.classList.add('page-leaving');
+    showLoader(label);
 
     navOutTimer = setTimeout(() => {
       if (useHistoryBack && window.history.length > 1) {
@@ -64,14 +89,14 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         window.location.href = targetUrl;
       }
-      setTimeout(restoreFromCache, 600);
-    }, 240);
+      setTimeout(restoreFromCache, 800);
+    }, LOADER_NAV_DURATION);
   }
 
-  // ---------- TEMA SIANG / MALAM ----------
+  // ---------- TEMA SIANG / MALAM (SINKRON nakama_theme & themeN5) ----------
   const htmlEl = document.documentElement;
   const themeToggleBtn = $('themeToggleBtn');
-  const savedTheme = localStorage.getItem('nakama_theme');
+  const savedTheme = localStorage.getItem('nakama_theme') || localStorage.getItem('themeN5');
 
   if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     htmlEl.setAttribute('data-theme', 'dark');
@@ -84,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       htmlEl.setAttribute('data-theme', nextTheme);
       localStorage.setItem('nakama_theme', nextTheme);
+      localStorage.setItem('themeN5', nextTheme);
       playTone('pop');
     });
   }
@@ -127,28 +153,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- DAFTAR 22 KATEGORI BILANGAN & SATUAN ----------
   const vocabList = [
-    { title: "Angka", path: "angka" },
-    { title: "Batang", path: "batang" },
-    { title: "Benda", path: "benda" },
-    { title: "Buku", path: "buku" },
-    { title: "Bulan", path: "bulan" },
-    { title: "Cangkir", path: "cangkir" },
-    { title: "Durasi", path: "durasi" },
-    { title: "Frekuensi", path: "frekuensi" },
-    { title: "Hari", path: "hari" },
-    { title: "Hewan Besar", path: "hewan-besar" },
-    { title: "Hewan Kecil", path: "hewan-kecil" },
-    { title: "Jam", path: "jam" },
-    { title: "Lantai", path: "lantai" },
-    { title: "Lembar", path: "lembar" },
-    { title: "Manusia", path: "manusia" },
-    { title: "Menit", path: "menit" },
-    { title: "Pasang", path: "pasang" },
-    { title: "Tanggal", path: "tanggal" },
-    { title: "Umur", path: "umur" },
-    { title: "Unit", path: "unit" },
-    { title: "Urutan", path: "urutan" },
-    { title: "Waktu", path: "waktu" }
+    { title: "Angka",       path: "angka",       jp: "数字", sub: "Satuan" },
+    { title: "Batang",      path: "batang",      jp: "〜本", sub: "Satuan" },
+    { title: "Benda",       path: "benda",       jp: "〜つ", sub: "Satuan" },
+    { title: "Buku",        path: "buku",        jp: "〜冊", sub: "Satuan" },
+    { title: "Bulan",       path: "bulan",       jp: "〜月", sub: "Waktu" },
+    { title: "Cangkir",     path: "cangkir",     jp: "〜杯", sub: "Satuan" },
+    { title: "Durasi",      path: "durasi",      jp: "期間", sub: "Waktu" },
+    { title: "Frekuensi",   path: "frekuensi",   jp: "〜回", sub: "Satuan" },
+    { title: "Hari",        path: "hari",        jp: "曜日", sub: "Waktu" },
+    { title: "Hewan Besar", path: "hewan-besar", jp: "〜頭", sub: "Satuan" },
+    { title: "Hewan Kecil", path: "hewan-kecil", jp: "〜匹", sub: "Satuan" },
+    { title: "Jam",         path: "jam",         jp: "〜時", sub: "Waktu" },
+    { title: "Lantai",      path: "lantai",      jp: "〜階", sub: "Satuan" },
+    { title: "Lembar",      path: "lembar",      jp: "〜枚", sub: "Satuan" },
+    { title: "Manusia",     path: "manusia",     jp: "〜人", sub: "Satuan" },
+    { title: "Menit",       path: "menit",       jp: "〜分", sub: "Waktu" },
+    { title: "Pasang",      path: "pasang",      jp: "〜足", sub: "Satuan" },
+    { title: "Tanggal",     path: "tanggal",     jp: "〜日", sub: "Waktu" },
+    { title: "Umur",        path: "umur",        jp: "〜歳", sub: "Satuan" },
+    { title: "Unit",        path: "unit",        jp: "〜台", sub: "Satuan" },
+    { title: "Urutan",      path: "urutan",      jp: "〜番", sub: "Satuan" },
+    { title: "Waktu",       path: "waktu",       jp: "時間", sub: "Waktu" }
   ];
 
   const DATA_PATH = item => `data/${item.path}.json`;
@@ -593,7 +619,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if ($('dataNotice')) $('dataNotice').hidden = true;
   };
 
-  // ---------- MODAL PILIHAN KATEGORI (HANYA JUDUL SAJA) ----------
+  // ---------- MODAL PILIHAN KATEGORI (UPGRADED DENGAN KANJI/SATUAN) ----------
   const modalGrid = $('modalCategoryGrid');
   const categoryModal = $('categoryModal');
   const openModalBtn = $('openCategoryModal');
@@ -608,7 +634,13 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.type = 'button';
       btn.className = 'category-card-btn';
       btn.dataset.path = item.path;
-      btn.innerHTML = `<span class="cat-title">${esc(item.title)}</span>`;
+      btn.innerHTML = `
+        <span class="cat-jp-box" lang="ja">${esc(item.jp)}</span>
+        <span class="cat-text-wrap">
+          <span class="cat-title">${esc(item.title)}</span>
+          <span class="cat-sub">${esc(item.sub)}</span>
+        </span>
+      `;
 
       btn.addEventListener('click', () => {
         playTone('pop');
@@ -802,10 +834,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="tile-jp">
             <span class="tile-kanji furigana-font">${esc(mainJp)}</span>
             ${subJp ? `<span class="tile-furi furigana-font">${esc(subJp)}</span>` : ''}
-            ${badgeHtml}
           </div>
           <span class="tile-arti">${esc(item.arti)}</span>
         </div>
+        ${badgeHtml}
       `;
 
       tile.addEventListener('click', () => {
@@ -945,7 +977,7 @@ document.addEventListener('DOMContentLoaded', () => {
   btnStatusSudah?.addEventListener('click', markCurrentSudah);
   btnStatusBelum?.addEventListener('click', markCurrentBelum);
 
-  // ---------- FLASHCARD ENGINE (BIASA SAJA — INSTAN & RINGAN) ----------
+  // ---------- FLASHCARD ENGINE ----------
   function buildJapaneseContentHTML(v) {
     if (v.hasKanji) {
       return `
@@ -1093,7 +1125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // ---------- SWIPE DETECTOR SEDERHANA DI HP & IPAD (TANPA ANIMASI GESER) ----------
+  // ---------- SWIPE DETECTOR DI HP & IPAD ----------
   let touchStartX = 0;
   let touchStartY = 0;
   const carouselEl = $('carouselContainer');
@@ -1134,13 +1166,35 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btnMcSpeak')?.addEventListener('click', () => { if (quizPool[qi]) speakJapanese(quizPool[qi].furigana); });
   $('btnTypingSpeak')?.addEventListener('click', () => { if (quizPool[qi]) speakJapanese(quizPool[qi].furigana); });
 
-  // ---------- NAVIGASI MODE PEMBELAJARAN ----------
+  // ---------- NAVIGASI MODE PEMBELAJARAN + TOOLTIP TOUCHSCREEN & MOUSE ----------
+  const dockItems = Array.from(document.querySelectorAll('.dock-item'));
+  const bottomNav = $('bottomCapsuleNav');
+  const mainStage = $('mainStage');
+  let dockTipTimer = null;
+
+  function clearDockTips() {
+    clearTimeout(dockTipTimer);
+    dockItems.forEach(item => item.classList.remove('show-tip'));
+  }
+
+  function showDockTip(el, autoHideMs = 0) {
+    clearDockTips();
+    if (!el) return;
+    el.classList.add('show-tip');
+    if (autoHideMs > 0) {
+      dockTipTimer = setTimeout(() => {
+        el.classList.remove('show-tip');
+      }, autoHideMs);
+    }
+  }
+
   function setMode(newMode) {
     mode = newMode;
     runId++;
     fixedTopbar?.classList.remove('is-compact');
+    if (mainStage) mainStage.scrollTop = 0;
 
-    document.querySelectorAll('.dock-item').forEach(btn => {
+    dockItems.forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === newMode);
     });
 
@@ -1161,25 +1215,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  document.querySelectorAll('.dock-item').forEach(b => {
-    b.addEventListener('click', () => {
+  dockItems.forEach(btn => {
+    btn.addEventListener('touchstart', () => {
+      showDockTip(btn, 0);
+    }, { passive: true });
+
+    btn.addEventListener('touchend', () => {
+      showDockTip(btn, 950);
+    }, { passive: true });
+
+    btn.addEventListener('touchcancel', clearDockTips, { passive: true });
+
+    btn.addEventListener('click', () => {
       playTone('pop');
-      setMode(b.dataset.mode);
+      setMode(btn.dataset.mode);
     });
   });
+
+  if (bottomNav) {
+    bottomNav.addEventListener('touchmove', (e) => {
+      if (!e.touches.length) return;
+      const touch = e.touches[0];
+      const hoveredEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest('.dock-item');
+      if (hoveredEl) showDockTip(hoveredEl, 0);
+      else clearDockTips();
+    }, { passive: true });
+  }
 
   $('btnBack')?.addEventListener('click', () => {
     if (mode !== 'carousel') {
       setMode('carousel');
     } else {
-      smoothExit('../index.html', true);
+      playTone('pop');
+      navigateWithLoader('../index.html', true, 'Kembali');
     }
   });
 
   document.querySelector('.logo')?.addEventListener('click', function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    smoothExit(this.getAttribute('href'), false);
+    playTone('pop');
+    navigateWithLoader(this.getAttribute('href'), false, 'Kembali');
   });
 
   $('btnAudioToggle')?.addEventListener('click', function () {
@@ -1412,7 +1488,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btnResultCards')?.addEventListener('click', () => setMode('carousel'));
 
   // Pintasan Keyboard Desktop / iPad Keyboard
-  // Flashcard: B = Belum, K = Sudah, ArrowLeft/Right = Navigasi, Spasi = Flip, R = Acak, J = Kanji, F = Furigana
   window.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       closeModal();
@@ -1558,5 +1633,11 @@ document.addEventListener('DOMContentLoaded', () => {
                      vocabList.find(c => c.path === savedCat) ||
                      vocabList[0];
 
-  changeCategory(initialCat);
+  if (loaderText) loaderText.textContent = `Menyiapkan ${initialCat.title}`;
+
+  // Tunggu data siap & durasi minimal loading selesai, lalu tutup loader
+  const minDelay = new Promise(resolve => setTimeout(resolve, LOADER_ENTRY_DURATION));
+  Promise.all([changeCategory(initialCat), minDelay]).then(() => {
+    hideLoader(false);
+  });
 });
