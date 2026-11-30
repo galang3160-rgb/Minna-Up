@@ -1,52 +1,269 @@
 [
-  { "kanji": "食べます", "furigana": "たべます", "arti": "Makan" },
-  { "kanji": "飲みます", "furigana": "のみます", "arti": "Minum" },
-  { "kanji": "吸います", "furigana": "すいます", "arti": "Merokok" },
-  { "kanji": "見ます", "furigana": "みます", "arti": "Melihat / Menonton" },
-  { "kanji": "聞きます", "furigana": "ききます", "arti": "Mendengar" },
-  { "kanji": "読みます", "furigana": "よみます", "arti": "Membaca" },
-  { "kanji": "書きます", "furigana": "かきます", "arti": "Menulis / Menggambar" },
-  { "kanji": "買います", "furigana": "かいます", "arti": "Membeli" },
-  { "kanji": "撮ります", "furigana": "とります", "arti": "Mengambil foto" },
-  { "kanji": "", "furigana": "します", "arti": "Melakukan" },
-  { "kanji": "会います", "furigana": "あいます", "arti": "Bertemu" },
-  { "kanji": "御飯", "furigana": "ごはん", "arti": "Nasi" },
-  { "kanji": "朝御飯", "furigana": "あさごはん", "arti": "Sarapan" },
-  { "kanji": "昼御飯", "furigana": "ひるごはん", "arti": "Makan siang" },
-  { "kanji": "晩御飯", "furigana": "ばんごはん", "arti": "Makan malam" },
-  { "kanji": "", "furigana": "パン", "arti": "Roti" },
-  { "kanji": "", "furigana": "たまご", "arti": "Telur" },
-  { "kanji": "肉", "furigana": "にく", "arti": "Daging" },
-  { "kanji": "魚", "furigana": "さかな", "arti": "Ikan" },
-  { "kanji": "野菜", "furigana": "やさい", "arti": "Sayur" },
-  { "kanji": "果物", "furigana": "くだもの", "arti": "Buah" },
-  { "kanji": "水", "furigana": "みず", "arti": "Air" },
-  { "kanji": "お茶", "furigana": "おちゃ", "arti": "Teh hijau" },
-  { "kanji": "紅茶", "furigana": "こうちゃ", "arti": "Teh hitam" },
-  { "kanji": "牛乳", "furigana": "ぎゅうにゅう", "arti": "Susu" },
-  { "kanji": "", "furigana": "ジュース", "arti": "Jus" },
-  { "kanji": "", "furigana": "ビール", "arti": "Bir" },
-  { "kanji": "お酒", "furigana": "おさけ", "arti": "Minuman keras" },
-  { "kanji": "", "furigana": "たばこ", "arti": "Rokok" },
-  { "kanji": "手紙", "furigana": "てがみ", "arti": "Surat" },
-  { "kanji": "", "furigana": "レポート", "arti": "Laporan" },
-  { "kanji": "写真", "furigana": "しゃしん", "arti": "Foto" },
-  { "kanji": "", "furigana": "ビデオ", "arti": "Video" },
-  { "kanji": "", "furigana": "みせ", "arti": "Toko" },
-  { "kanji": "", "furigana": "にわ", "arti": "Halaman" },
-  { "kanji": "宿題", "furigana": "しゅくだい", "arti": "PR" },
-  { "kanji": "", "furigana": "テニス", "arti": "Tenis" },
-  { "kanji": "", "furigana": "サッカー", "arti": "Sepak bola" },
-  { "kanji": "お花見", "furigana": "おはなみ", "arti": "Melihat bunga sakura" },
-  { "kanji": "何", "furigana": "なに", "arti": "Apa" },
-  { "kanji": "", "furigana": "いっしょに", "arti": "Bersama" },
-  { "kanji": "", "furigana": "ちょっと", "arti": "Sedikit / Sebentar" },
-  { "kanji": "", "furigana": "いつも", "arti": "Selalu" },
-  { "kanji": "", "furigana": "ときどき", "arti": "Kadang-kadang" },
-  { "kanji": "", "furigana": "それから", "arti": "Setelah itu" },
-  { "kanji": "", "furigana": "ええ", "arti": "Ya" },
-  { "kanji": "", "furigana": "いいですね", "arti": "Bagus ya" },
-  { "kanji": "分かりました", "furigana": "わかりました", "arti": "Mengerti / Baik" },
-  { "kanji": "何ですか", "furigana": "なんですか", "arti": "Ada apa?" },
-  { "kanji": "", "furigana": "じゃ、また（あした）", "arti": "Sampai jumpa (besok)" }
+  {
+    "kanji": "食べます",
+    "furigana": "たべます",
+    "arti": "Makan",
+    "wajib": true
+  },
+  {
+    "kanji": "飲みます",
+    "furigana": "のみます",
+    "arti": "Minum",
+    "wajib": true
+  },
+  {
+    "kanji": "吸います",
+    "furigana": "すいます",
+    "arti": "Merokok",
+    "wajib": true
+  },
+  {
+    "kanji": "見ます",
+    "furigana": "みます",
+    "arti": "Melihat / Menonton"
+  },
+  {
+    "kanji": "聞きます",
+    "furigana": "ききます",
+    "arti": "Mendengar",
+    "wajib": true
+  },
+  {
+    "kanji": "読みます",
+    "furigana": "よみます",
+    "arti": "Membaca",
+    "wajib": true
+  },
+  {
+    "kanji": "書きます",
+    "furigana": "かきます",
+    "arti": "Menulis / Menggambar",
+    "wajib": true
+  },
+  {
+    "kanji": "買います",
+    "furigana": "かいます",
+    "arti": "Membeli"
+  },
+  {
+    "kanji": "撮ります",
+    "furigana": "とります",
+    "arti": "Mengambil foto",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "します",
+    "arti": "Melakukan"
+  },
+  {
+    "kanji": "会います",
+    "furigana": "あいます",
+    "arti": "Bertemu",
+    "wajib": true
+  },
+  {
+    "kanji": "御飯",
+    "furigana": "ごはん",
+    "arti": "Nasi",
+    "wajib": true
+  },
+  {
+    "kanji": "朝御飯",
+    "furigana": "あさごはん",
+    "arti": "Sarapan"
+  },
+  {
+    "kanji": "昼御飯",
+    "furigana": "ひるごはん",
+    "arti": "Makan siang"
+  },
+  {
+    "kanji": "晩御飯",
+    "furigana": "ばんごはん",
+    "arti": "Makan malam"
+  },
+  {
+    "kanji": "",
+    "furigana": "パン",
+    "arti": "Roti"
+  },
+  {
+    "kanji": "",
+    "furigana": "たまご",
+    "arti": "Telur"
+  },
+  {
+    "kanji": "肉",
+    "furigana": "にく",
+    "arti": "Daging",
+    "wajib": true
+  },
+  {
+    "kanji": "魚",
+    "furigana": "さかな",
+    "arti": "Ikan"
+  },
+  {
+    "kanji": "野菜",
+    "furigana": "やさい",
+    "arti": "Sayur",
+    "wajib": true
+  },
+  {
+    "kanji": "果物",
+    "furigana": "くだもの",
+    "arti": "Buah",
+    "wajib": true
+  },
+  {
+    "kanji": "水",
+    "furigana": "みず",
+    "arti": "Air",
+    "wajib": true
+  },
+  {
+    "kanji": "お茶",
+    "furigana": "おちゃ",
+    "arti": "Teh hijau",
+    "wajib": true
+  },
+  {
+    "kanji": "紅茶",
+    "furigana": "こうちゃ",
+    "arti": "Teh hitam"
+  },
+  {
+    "kanji": "牛乳",
+    "furigana": "ぎゅうにゅう",
+    "arti": "Susu"
+  },
+  {
+    "kanji": "",
+    "furigana": "ジュース",
+    "arti": "Jus"
+  },
+  {
+    "kanji": "",
+    "furigana": "ビール",
+    "arti": "Bir"
+  },
+  {
+    "kanji": "お酒",
+    "furigana": "おさけ",
+    "arti": "Minuman keras",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "たばこ",
+    "arti": "Rokok"
+  },
+  {
+    "kanji": "手紙",
+    "furigana": "てがみ",
+    "arti": "Surat",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "レポート",
+    "arti": "Laporan"
+  },
+  {
+    "kanji": "写真",
+    "furigana": "しゃしん",
+    "arti": "Foto",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ビデオ",
+    "arti": "Video"
+  },
+  {
+    "kanji": "",
+    "furigana": "みせ",
+    "arti": "Toko"
+  },
+  {
+    "kanji": "",
+    "furigana": "にわ",
+    "arti": "Halaman"
+  },
+  {
+    "kanji": "宿題",
+    "furigana": "しゅくだい",
+    "arti": "PR"
+  },
+  {
+    "kanji": "",
+    "furigana": "テニス",
+    "arti": "Tenis"
+  },
+  {
+    "kanji": "",
+    "furigana": "サッカー",
+    "arti": "Sepak bola"
+  },
+  {
+    "kanji": "お花見",
+    "furigana": "おはなみ",
+    "arti": "Melihat bunga sakura"
+  },
+  {
+    "kanji": "何",
+    "furigana": "なに",
+    "arti": "Apa"
+  },
+  {
+    "kanji": "",
+    "furigana": "いっしょに",
+    "arti": "Bersama"
+  },
+  {
+    "kanji": "",
+    "furigana": "ちょっと",
+    "arti": "Sedikit / Sebentar"
+  },
+  {
+    "kanji": "",
+    "furigana": "いつも",
+    "arti": "Selalu"
+  },
+  {
+    "kanji": "",
+    "furigana": "ときどき",
+    "arti": "Kadang-kadang"
+  },
+  {
+    "kanji": "",
+    "furigana": "それから",
+    "arti": "Setelah itu"
+  },
+  {
+    "kanji": "",
+    "furigana": "ええ",
+    "arti": "Ya"
+  },
+  {
+    "kanji": "",
+    "furigana": "いいですね",
+    "arti": "Bagus ya"
+  },
+  {
+    "kanji": "分かりました",
+    "furigana": "わかりました",
+    "arti": "Mengerti / Baik"
+  },
+  {
+    "kanji": "何ですか",
+    "furigana": "なんですか",
+    "arti": "Ada apa?"
+  },
+  {
+    "kanji": "",
+    "furigana": "じゃ、また（あした）",
+    "arti": "Sampai jumpa (besok)"
+  }
 ]

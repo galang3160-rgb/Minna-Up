@@ -1,54 +1,293 @@
 [
-  { "kanji": "起きます", "furigana": "おきます", "arti": "Bangun" },
-  { "kanji": "寝ます", "furigana": "ねます", "arti": "Tidur" },
-  { "kanji": "働きます", "furigana": "はたらきます", "arti": "Bekerja" },
-  { "kanji": "休みます", "furigana": "やすみます", "arti": "Istirahat / Libur" },
-  { "kanji": "勉強します", "furigana": "べんきょうします", "arti": "Belajar" },
-  { "kanji": "終わります", "furigana": "おわります", "arti": "Selesai" },
-  { "kanji": "", "furigana": "デパート", "arti": "Toserba" },
-  { "kanji": "銀行", "furigana": "ぎんこう", "arti": "Bank" },
-  { "kanji": "", "furigana": "おととい", "arti": "Dua hari lalu" },
-  { "kanji": "昨日", "furigana": "きのう", "arti": "Kemarin" },
-  { "kanji": "今日", "furigana": "きょう", "arti": "Hari ini" },
-  { "kanji": "明日", "furigana": "あした", "arti": "Besok" },
-  { "kanji": "", "furigana": "あさって", "arti": "Lusa" },
-  { "kanji": "今朝", "furigana": "けさ", "arti": "Tadi pagi" },
-  { "kanji": "何番", "furigana": "なんばん", "arti": "Nomor berapa" },
-  { "kanji": "休み", "furigana": "やすみ", "arti": "Libur / Istirahat" },
-  { "kanji": "昼休み", "furigana": "ひるやすみ", "arti": "Istirahat siang" },
-  { "kanji": "試験", "furigana": "しけん", "arti": "Ujian" },
-  { "kanji": "会議", "furigana": "かいぎ", "arti": "Rapat" },
-  { "kanji": "映画", "furigana": "えいが", "arti": "Film" },
-  { "kanji": "毎朝", "furigana": "まいあさ", "arti": "Setiap pagi" },
-  { "kanji": "毎晩", "furigana": "まいばん", "arti": "Setiap malam" },
-  { "kanji": "毎日", "furigana": "まいにち", "arti": "Setiap hari" },
-  { "kanji": "月曜日", "furigana": "げつようび", "arti": "Senin" },
-  { "kanji": "火曜日", "furigana": "かようび", "arti": "Selasa" },
-  { "kanji": "水曜日", "furigana": "すいようび", "arti": "Rabu" },
-  { "kanji": "木曜日", "furigana": "もくようび", "arti": "Kamis" },
-  { "kanji": "金曜日", "furigana": "きんようび", "arti": "Jumat" },
-  { "kanji": "土曜日", "furigana": "どようび", "arti": "Sabtu" },
-  { "kanji": "日曜日", "furigana": "にちようび", "arti": "Minggu" },
-  { "kanji": "何曜日", "furigana": "なんようび", "arti": "Hari apa" },
-  { "kanji": "日", "furigana": "にち", "arti": "Hari" },
-  { "kanji": "今", "furigana": "いま", "arti": "Sekarang" },
-  { "kanji": "～時", "furigana": "～じ", "arti": "Jam" },
-  { "kanji": "～分", "furigana": "～ふん／～ぷん", "arti": "Menit" },
-  { "kanji": "半", "furigana": "はん", "arti": "Setengah" },
-  { "kanji": "何時", "furigana": "なんじ", "arti": "Jam berapa" },
-  { "kanji": "何分", "furigana": "なんぷん", "arti": "Berapa menit" },
-  { "kanji": "午前", "furigana": "ごぜん", "arti": "AM" },
-  { "kanji": "午後", "furigana": "ごご", "arti": "PM" },
-  { "kanji": "朝", "furigana": "あさ", "arti": "Pagi" },
-  { "kanji": "昼", "furigana": "ひる", "arti": "Siang" },
-  { "kanji": "夜", "furigana": "よる", "arti": "Malam" },
-  { "kanji": "郵便局", "furigana": "ゆうびんきょく", "arti": "Kantor pos" },
-  { "kanji": "図書館", "furigana": "としょかん", "arti": "Perpustakaan" },
-  { "kanji": "美術館", "furigana": "びじゅつかん", "arti": "Museum seni" },
-  { "kanji": "番号", "furigana": "ばんごう", "arti": "Nomor" },
-  { "kanji": "何番", "furigana": "なんばん", "arti": "Nomor berapa" },
-  { "kanji": "", "furigana": "から", "arti": "Dari" },
-  { "kanji": "", "furigana": "まで", "arti": "Sampai" },
-  { "kanji": "", "furigana": "と", "arti": "Dan" },
-  { "kanji": "大変ですね", "furigana": "たいへんですね", "arti": "Wah, berat ya" }
+  {
+    "kanji": "起きます",
+    "furigana": "おきます",
+    "arti": "Bangun",
+    "wajib": true
+  },
+  {
+    "kanji": "寝ます",
+    "furigana": "ねます",
+    "arti": "Tidur",
+    "wajib": true
+  },
+  {
+    "kanji": "働きます",
+    "furigana": "はたらきます",
+    "arti": "Bekerja",
+    "wajib": true
+  },
+  {
+    "kanji": "休みます",
+    "furigana": "やすみます",
+    "arti": "Istirahat / Libur",
+    "wajib": true
+  },
+  {
+    "kanji": "勉強します",
+    "furigana": "べんきょうします",
+    "arti": "Belajar",
+    "wajib": true
+  },
+  {
+    "kanji": "終わります",
+    "furigana": "おわります",
+    "arti": "Selesai",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "デパート",
+    "arti": "Toserba"
+  },
+  {
+    "kanji": "銀行",
+    "furigana": "ぎんこう",
+    "arti": "Bank"
+  },
+  {
+    "kanji": "",
+    "furigana": "おととい",
+    "arti": "Dua hari lalu"
+  },
+  {
+    "kanji": "昨日",
+    "furigana": "きのう",
+    "arti": "Kemarin",
+    "wajib": true
+  },
+  {
+    "kanji": "今日",
+    "furigana": "きょう",
+    "arti": "Hari ini",
+    "wajib": true
+  },
+  {
+    "kanji": "明日",
+    "furigana": "あした",
+    "arti": "Besok",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "あさって",
+    "arti": "Lusa"
+  },
+  {
+    "kanji": "今朝",
+    "furigana": "けさ",
+    "arti": "Tadi pagi",
+    "wajib": true
+  },
+  {
+    "kanji": "何番",
+    "furigana": "なんばん",
+    "arti": "Nomor berapa"
+  },
+  {
+    "kanji": "休み",
+    "furigana": "やすみ",
+    "arti": "Libur / Istirahat"
+  },
+  {
+    "kanji": "昼休み",
+    "furigana": "ひるやすみ",
+    "arti": "Istirahat siang"
+  },
+  {
+    "kanji": "試験",
+    "furigana": "しけん",
+    "arti": "Ujian",
+    "wajib": true
+  },
+  {
+    "kanji": "会議",
+    "furigana": "かいぎ",
+    "arti": "Rapat",
+    "wajib": true
+  },
+  {
+    "kanji": "映画",
+    "furigana": "えいが",
+    "arti": "Film",
+    "wajib": true
+  },
+  {
+    "kanji": "毎朝",
+    "furigana": "まいあさ",
+    "arti": "Setiap pagi",
+    "wajib": true
+  },
+  {
+    "kanji": "毎晩",
+    "furigana": "まいばん",
+    "arti": "Setiap malam",
+    "wajib": true
+  },
+  {
+    "kanji": "毎日",
+    "furigana": "まいにち",
+    "arti": "Setiap hari",
+    "wajib": true
+  },
+  {
+    "kanji": "月曜日",
+    "furigana": "げつようび",
+    "arti": "Senin",
+    "wajib": true
+  },
+  {
+    "kanji": "火曜日",
+    "furigana": "かようび",
+    "arti": "Selasa",
+    "wajib": true
+  },
+  {
+    "kanji": "水曜日",
+    "furigana": "すいようび",
+    "arti": "Rabu",
+    "wajib": true
+  },
+  {
+    "kanji": "木曜日",
+    "furigana": "もくようび",
+    "arti": "Kamis",
+    "wajib": true
+  },
+  {
+    "kanji": "金曜日",
+    "furigana": "きんようび",
+    "arti": "Jumat",
+    "wajib": true
+  },
+  {
+    "kanji": "土曜日",
+    "furigana": "どようび",
+    "arti": "Sabtu",
+    "wajib": true
+  },
+  {
+    "kanji": "日曜日",
+    "furigana": "にちようび",
+    "arti": "Minggu",
+    "wajib": true
+  },
+  {
+    "kanji": "何曜日",
+    "furigana": "なんようび",
+    "arti": "Hari apa"
+  },
+  {
+    "kanji": "日",
+    "furigana": "にち",
+    "arti": "Hari",
+    "wajib": true
+  },
+  {
+    "kanji": "今",
+    "furigana": "いま",
+    "arti": "Sekarang",
+    "wajib": true
+  },
+  {
+    "kanji": "～時",
+    "furigana": "～じ",
+    "arti": "Jam"
+  },
+  {
+    "kanji": "～分",
+    "furigana": "～ふん／～ぷん",
+    "arti": "Menit"
+  },
+  {
+    "kanji": "半",
+    "furigana": "はん",
+    "arti": "Setengah"
+  },
+  {
+    "kanji": "何時",
+    "furigana": "なんじ",
+    "arti": "Jam berapa"
+  },
+  {
+    "kanji": "何分",
+    "furigana": "なんぷん",
+    "arti": "Berapa menit"
+  },
+  {
+    "kanji": "午前",
+    "furigana": "ごぜん",
+    "arti": "AM",
+    "wajib": true
+  },
+  {
+    "kanji": "午後",
+    "furigana": "ごご",
+    "arti": "PM",
+    "wajib": true
+  },
+  {
+    "kanji": "朝",
+    "furigana": "あさ",
+    "arti": "Pagi",
+    "wajib": true
+  },
+  {
+    "kanji": "昼",
+    "furigana": "ひる",
+    "arti": "Siang",
+    "wajib": true
+  },
+  {
+    "kanji": "夜",
+    "furigana": "よる",
+    "arti": "Malam",
+    "wajib": true
+  },
+  {
+    "kanji": "郵便局",
+    "furigana": "ゆうびんきょく",
+    "arti": "Kantor pos"
+  },
+  {
+    "kanji": "図書館",
+    "furigana": "としょかん",
+    "arti": "Perpustakaan"
+  },
+  {
+    "kanji": "美術館",
+    "furigana": "びじゅつかん",
+    "arti": "Museum seni"
+  },
+  {
+    "kanji": "番号",
+    "furigana": "ばんごう",
+    "arti": "Nomor",
+    "wajib": true
+  },
+  {
+    "kanji": "何番",
+    "furigana": "なんばん",
+    "arti": "Nomor berapa"
+  },
+  {
+    "kanji": "",
+    "furigana": "から",
+    "arti": "Dari"
+  },
+  {
+    "kanji": "",
+    "furigana": "まで",
+    "arti": "Sampai"
+  },
+  {
+    "kanji": "",
+    "furigana": "と",
+    "arti": "Dan"
+  },
+  {
+    "kanji": "大変ですね",
+    "furigana": "たいへんですね",
+    "arti": "Wah, berat ya"
+  }
 ]
