@@ -1,46 +1,45 @@
 /* =========================================================================
    NAKAMAGAKKOU — RUANG BELAJAR BILANGAN & KOSAKATA
-   Headbar & Bottom Dock Warna Tebal · Tombol Card Pastel -> Cerah di Dark
-   Pilih Kata Lega & Rapi · Mengetik & Pilihan Ganda Style Awal + Scroll Mulus
+   Neo-Brutalism · Headbar Kapsul + Tombol Lingkaran Kuning · Font Elegan
+   Mode Cerah: Selain Kuning Pucat Pastel · Mode Gelap: Gelap Pekat Kontras
+   Modal Topik 2 Kolom + Ikon Kanji · Progres Visual Kuis Tanpa Angka
    ========================================================================= */
 :root {
   --bg: #FDFBF7;
   --surface: #FFFFFF;
-  --surface-alt: #F4EFE4;
+  --surface-alt: #F6F2E9;
   --ink: #111111;
   --ink-badge: #111111;
   --ink-soft: #334155;
-  --dim: #5A5A5A;
-  --dot-grid: #1111111a;
+  --dim: #5E626A;
+  --dot-grid: #11111116;
 
-  /* Warna Tebal KHUSUS Headbar & Bar Bawah */
+  /* Kuning Utama (Tetap Tegas & Cerah di Headbar, Suara, Dialog & Aksen) */
   --bar-amber: #FDE047;
-  --bar-matcha: #4ADE80;
-  --bar-sky: #38BDF8;
-  --bar-rose: #FB7185;
+  --c-amber: #FDE047;
 
-  /* Warna Pucat / Pastel KHUSUS Tombol Card & Kontrol Materi (Mode Cerah) */
-  --c-matcha: #D8F5E0;
-  --c-sky: #DFF2FE;
-  --c-amber: #FEF0C7;
-  --c-lavender: #EDE4FF;
-  --c-rose: #FFE2E6;
+  /* Warna Selain Kuning: Pucat / Pastel di Mode Cerah */
+  --c-matcha: #E8F8EE;
+  --c-sky: #EAF5FE;
+  --c-lavender: #F3EEFF;
+  --c-rose: #FFECEF;
 
-  --green-brand: #15803D;
-  --green-light: #22C55E;
+  --green-brand: #3E7854;
+  --green-light: #D7F4E1;
 
-  /* Warna Flashcard (Tetap Dipertahankan) */
-  --card-back-bg: #E7F6EC;
+  /* Flashcard Belakang (Pucat Halus) */
+  --card-back-bg: #EFF9F2;
   --card-back-ink: #14261B;
-  --card-back-sub: #355C44;
+  --card-back-sub: #446652;
   --card-back-border: #111111;
   --card-back-tag-bg: #FFFFFF;
 
-  --c-correct: #146C32;
-  --c-correct-bg: #D8F5E0;
-  --c-wrong: #C92A2A;
-  --c-wrong-bg: #FFE3E3;
+  --c-correct: #1C6B38;
+  --c-correct-bg: #E8F8EE;
+  --c-wrong: #B93232;
+  --c-wrong-bg: #FFECEF;
 
+  /* Neo-Brutalism Core */
   --border-color: #111111;
   --shadow-color: #111111;
   --border: 2px solid var(--border-color);
@@ -61,7 +60,6 @@
 }
 
 html[data-theme="dark"] {
-  /* Dark Mode Gelap Pekat (Selaras Halaman Topik) */
   --bg: #0F1115;
   --surface: #1A1D24;
   --surface-alt: #242934;
@@ -71,23 +69,18 @@ html[data-theme="dark"] {
   --dim: #9CA3AF;
   --dot-grid: #ffffff12;
 
-  /* Warna Tebal Headbar & Bar Bawah Tetap Konsisten */
   --bar-amber: #FDE047;
-  --bar-matcha: #4ADE80;
-  --bar-sky: #38BDF8;
-  --bar-rose: #FB7185;
+  --c-amber: #FDE047;
 
-  /* Tombol Card Berubah Lebih Cerah & Kontras di Mode Gelap */
+  /* Mode Gelap: Lebih Cerah & Kontras */
   --c-matcha: #7AE5B5;
   --c-sky: #7DD3FC;
-  --c-amber: #FDE047;
   --c-lavender: #C4B5FD;
   --c-rose: #FDA4AF;
 
   --green-brand: #4ADE80;
   --green-light: #34D399;
 
-  /* Warna Flashcard Back Dark Mode */
   --card-back-bg: #1B332C;
   --card-back-ink: #F0FDF4;
   --card-back-sub: #A7F3D0;
@@ -150,28 +143,27 @@ body.learning-body {
 .bg-lavender { background-color: var(--c-lavender) !important; color: var(--ink-badge) !important; }
 .bg-surface  { background-color: var(--surface) !important; color: var(--ink) !important; }
 
-/* Scrollbar Halus untuk Semua Area Scroll */
+/* Scrollbar Halus */
 .main-stage::-webkit-scrollbar,
 .checklist-grid::-webkit-scrollbar,
-.modal-grid::-webkit-scrollbar {
+.modal-body::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 .main-stage::-webkit-scrollbar-track,
 .checklist-grid::-webkit-scrollbar-track,
-.modal-grid::-webkit-scrollbar-track {
+.modal-body::-webkit-scrollbar-track {
   background: transparent;
 }
 .main-stage::-webkit-scrollbar-thumb,
 .checklist-grid::-webkit-scrollbar-thumb,
-.modal-grid::-webkit-scrollbar-thumb {
+.modal-body::-webkit-scrollbar-thumb {
   background: var(--border-color);
   border-radius: 99px;
-  opacity: 0.5;
 }
 
 /* =========================================================================
-   LOADING RINGAN & LUCU (PURE CSS + SVG)
+   LOADING (NEO-BRUTALISM)
    ========================================================================= */
 .entry-loader {
   position: fixed;
@@ -260,7 +252,6 @@ body.learning-body {
   display: block;
   animation: dotHop 0.72s ease-in-out infinite;
 }
-
 .loader-dots i:nth-child(2) { animation-delay: 0.12s; }
 .loader-dots i:nth-child(3) { animation-delay: 0.24s; }
 
@@ -268,24 +259,21 @@ body.learning-body {
   0%, 100% { transform: translateY(0) scaleX(1.04) scaleY(0.96); }
   45% { transform: translateY(-13px) scaleX(0.96) scaleY(1.05); }
 }
-
 @keyframes shadowPulse {
   0%, 100% { transform: scaleX(1.05); opacity: 0.2; }
   45% { transform: scaleX(0.72); opacity: 0.08; }
 }
-
 @keyframes mascotBlink {
   0%, 42%, 52%, 100% { transform: scaleY(1); }
   47% { transform: scaleY(0.15); }
 }
-
 @keyframes dotHop {
   0%, 100% { transform: translateY(0); opacity: 0.45; }
   50% { transform: translateY(-4px); opacity: 1; }
 }
 
 /* =========================================================================
-   AMBIENT SUBTLE GLOW
+   AMBIENT GLOW
    ========================================================================= */
 .sun {
   position: fixed;
@@ -299,8 +287,8 @@ body.learning-body {
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(253, 224, 71, 0.2) 0%,
-    rgba(216, 245, 224, 0.16) 40%,
+    rgba(253, 224, 71, 0.18) 0%,
+    rgba(232, 248, 238, 0.14) 40%,
     transparent 70%
   );
 }
@@ -314,7 +302,7 @@ html[data-theme="dark"] .sun {
 }
 
 /* =========================================================================
-   LAYOUT UTAMA & HEADBAR (WARNA TEBAL)
+   LAYOUT UTAMA & HEADBAR KAPSUL NEO-BRUTALISM
    ========================================================================= */
 .app-layout {
   position: relative;
@@ -339,10 +327,10 @@ html[data-theme="dark"] .sun {
   width: 100%;
   padding: 9px 14px;
   display: grid;
-  grid-template-columns: 1fr minmax(200px, 420px) 1fr;
+  grid-template-columns: 1fr minmax(200px, 410px) 1fr;
   align-items: center;
-  gap: 12px;
-  border-radius: 18px;
+  gap: 14px;
+  border-radius: 999px;
   background: var(--surface);
   border: var(--border);
   box-shadow: var(--shadow);
@@ -356,62 +344,60 @@ html[data-theme="dark"] .sun {
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   justify-self: start;
 }
 
-.nav-back-circle {
+/* Semua Tombol Aksi Headbar: Lingkaran Kuning Neo-Brutalism */
+.circle-action-btn {
   width: 40px;
   height: 40px;
   min-width: 40px;
   min-height: 40px;
-  border-radius: 11px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--ink-badge);
   background: var(--bar-amber);
+  color: #111111;
   border: var(--border);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
 }
-.nav-back-circle:active {
-  transform: translate(2px, 2px) scale(0.97);
+
+.circle-action-btn:active {
+  transform: translate(2px, 2px) scale(0.96);
   box-shadow: none;
 }
 
+/* Brand Nakama Gakkou — Tipografi Serif Elegan (Cormorant Garamond, Tanpa 学) */
 .logo {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
   text-decoration: none;
   color: var(--ink);
-}
-.logo-badge {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--bar-amber);
-  color: var(--ink-badge);
-  border: var(--border);
-  display: grid;
-  place-items: center;
-  font-family: 'Zen Maru Gothic', sans-serif;
-  font-weight: 900;
-  font-size: 0.95rem;
-}
-.logo-word {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.16rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-.logo-word b {
-  color: var(--green-brand);
+  padding: 2px 2px;
+  transition: opacity 0.16s ease;
 }
 
+.logo-word {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 1.72rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.logo-word b {
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* Tengah: Pencarian */
 .topbar-center {
   width: 100%;
   justify-self: center;
@@ -423,41 +409,46 @@ html[data-theme="dark"] .sun {
   align-items: center;
   width: 100%;
 }
+
 .search-icon {
   position: absolute;
-  left: 13px;
+  left: 14px;
   color: var(--dim);
   pointer-events: none;
 }
+
 .search-input {
   width: 100%;
-  padding: 8px 34px 8px 38px;
-  border-radius: 12px;
+  height: 40px;
+  padding: 0 36px 0 40px;
+  border-radius: 999px;
   border: var(--border);
   background: var(--bg);
   font-family: inherit;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 600;
   color: var(--ink);
   outline: none;
   transition: background-color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
 }
+
 .search-input:focus {
-  border-color: var(--bar-amber);
+  border-color: var(--border-color);
   background: var(--surface-alt);
   box-shadow: var(--shadow-sm);
 }
+
 .search-input::placeholder {
   color: var(--dim);
 }
 
 .btn-clear-search {
   position: absolute;
-  right: 8px;
-  background: var(--bar-rose);
+  right: 7px;
+  background: var(--c-rose);
   color: var(--ink-badge);
   border: 1.5px solid var(--border-color);
-  border-radius: 7px;
+  border-radius: 50%;
   width: 24px;
   height: 24px;
   display: grid;
@@ -468,33 +459,8 @@ html[data-theme="dark"] .sun {
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   justify-self: end;
-}
-
-.theme-toggle-btn,
-.audio-toggle-btn {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  color: var(--ink-badge);
-  border: var(--border);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
-}
-.theme-toggle-btn { background: var(--bar-amber); }
-.audio-toggle-btn { background: var(--bar-sky); }
-
-.theme-toggle-btn:active,
-.audio-toggle-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
-  box-shadow: none;
 }
 
 .theme-toggle-btn .icon-sun { display: none; }
@@ -502,43 +468,8 @@ html[data-theme="dark"] .sun {
 html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
 html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 
-.category-trigger-btn {
-  min-height: 40px;
-  background: var(--bar-matcha);
-  color: var(--ink-badge);
-  border: var(--border);
-  box-shadow: var(--shadow-sm);
-  padding: 6px 10px 6px 13px;
-  border-radius: 11px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
-}
-.category-trigger-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
-  box-shadow: none;
-}
-.trigger-label {
-  font-size: 0.9rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.trigger-icon-wrap {
-  width: 25px;
-  height: 25px;
-  border-radius: 7px;
-  background: #FFFFFF;
-  border: 1.5px solid #111111;
-  color: #111111;
-  display: grid;
-  place-items: center;
-}
-
 /* =========================================================================
-   MAIN STAGE — SCROLL MULUS & ANTI TERPOTONG (TERMASUK TOMBOL LANJUT)
+   MAIN STAGE — SCROLL MULUS
    ========================================================================= */
 .main-stage {
   flex: 1;
@@ -553,7 +484,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   scroll-behavior: smooth;
-  padding: 4px 2px 8px;
+  padding: 4px 4px 8px;
 }
 
 .study-view {
@@ -578,11 +509,11 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   top: 0;
   padding: 7px 16px;
   margin-bottom: 8px;
-  border-radius: 10px;
-  background: var(--c-amber);
+  border-radius: 12px;
+  background: var(--bar-amber);
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  color: var(--ink-badge);
+  color: #111111;
   font-size: 0.82rem;
   font-weight: 700;
   z-index: 50;
@@ -647,8 +578,8 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 .fc-zoom-btn:active:not(:disabled) {
   transform: translate(2px, 2px) scale(0.95);
-  background: var(--c-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   box-shadow: none;
 }
 .fc-zoom-btn:disabled {
@@ -661,7 +592,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--green-light);
+  background: #22C55E;
   border: 1.5px solid #111111;
 }
 .status-dot.is-off {
@@ -669,7 +600,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 /* =========================================================================
-   1. FLASHCARD
+   1. FLASHCARD (NEO-BRUTALISM)
    ========================================================================= */
 .flashcard-deck-wrap {
   width: 100%;
@@ -692,7 +623,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--c-amber);
+  background: var(--bar-amber);
   border: var(--border);
   border-radius: var(--radius-card);
   transform: translate3d(7px, 7px, 0) rotate(1.1deg);
@@ -807,26 +738,20 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   height: 40px;
   min-width: 40px;
   min-height: 40px;
-  border-radius: 11px;
-  background: var(--surface-alt);
+  border-radius: 50%;
+  background: var(--bar-amber);
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  color: var(--ink);
+  color: #111111;
   display: grid;
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.12s var(--ease), background-color 0.12s ease, color 0.12s ease;
-}
-.carousel-face.back .btn-card-speak {
-  background: var(--card-back-tag-bg);
-  color: var(--ink-badge);
-  border-color: #111111;
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), background-color 0.12s ease;
 }
 .btn-card-speak:active {
-  transform: scale(0.95);
-  background: var(--c-amber);
-  color: var(--ink-badge);
+  transform: translate(2px, 2px) scale(0.95);
+  box-shadow: none;
 }
 
 .face-center-content {
@@ -866,8 +791,8 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 .c-furigana-pill {
   font-size: calc(clamp(0.95rem, 2.3vw, 1.3rem) * var(--fc-scale, 1));
   font-weight: 900;
-  color: var(--ink-badge);
-  background: var(--c-amber);
+  color: #111111;
+  background: var(--bar-amber);
   border: 2px solid #111111;
   box-shadow: var(--shadow-sm);
   padding: 4px 16px;
@@ -899,7 +824,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   opacity: 0.85;
 }
 
-/* Bilah Status Hafalan (Belum | Sudah) */
+/* Bilah Status Hafalan */
 .flashcard-control-bar {
   display: flex;
   align-items: center;
@@ -963,8 +888,8 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--ink-badge);
-  background: var(--c-amber);
+  color: #111111;
+  background: var(--bar-amber);
   padding: 4px 14px;
   border-radius: 99px;
   border: 1.5px solid #111111;
@@ -981,7 +906,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 /* =========================================================================
-   2. MODE PILIH KATA — LEGA, PENUH, ANTI NABRAK & SCROLL MULUS
+   2. MODE PILIH KATA
    ========================================================================= */
 .checklist-card {
   background: var(--surface);
@@ -1090,7 +1015,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   transition: transform 0.16s var(--ease), background-color 0.14s ease;
 }
 .check-tile.is-checked .anim-check-box {
-  background: var(--green-light);
+  background: var(--bar-amber);
   border-color: #111111;
   transform: scale(1.05);
 }
@@ -1151,70 +1076,100 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.tile-type-badge.is-kanji { background: var(--c-amber); }
+.tile-type-badge.is-kanji { background: var(--bar-amber); }
 .tile-type-badge.is-kana { background: var(--c-sky); }
 .tile-type-badge.is-mastered { background: var(--c-matcha); }
 
 /* =========================================================================
-   STATUS BAR KUIS
+   PROGRES VISUAL KUIS (NEO-BRUTALISM, TANPA ANGKA & TANPA TEKS)
    ========================================================================= */
-.quiz-status-bar {
+.quiz-visual-progress {
   width: 100%;
   max-width: 1040px;
-  margin: 0 auto 12px;
+  margin: 0 auto 14px;
+  flex-shrink: 0;
+}
+
+.quiz-progress-rail {
+  position: relative;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
   background: var(--surface);
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  border-radius: var(--radius-md);
-  padding: 10px 16px;
-  flex-shrink: 0;
-}
-.quiz-info-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-.quiz-title-tag {
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--ink);
-}
-.quiz-meta-group {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.meta-pill {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--surface-alt);
-  padding: 3px 12px;
-  border-radius: 99px;
-  border: 1.5px solid var(--border-color);
-}
-.meta-pill.meta-score {
-  background: var(--c-matcha);
-  color: var(--ink-badge);
-}
-.quiz-progress-track {
-  height: 8px;
-  background: var(--surface-alt);
-  border: 1.5px solid var(--border-color);
-  border-radius: 99px;
   overflow: hidden;
+  padding: 2px;
 }
+
 .quiz-progress-fill {
   height: 100%;
-  background: var(--green-light);
   width: 0%;
-  transition: width 0.24s var(--ease);
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--bar-amber),
+    var(--bar-amber) 10px,
+    #FACC15 10px,
+    #FACC15 20px
+  );
+  transition: width 0.34s var(--ease);
 }
 
 /* =========================================================================
-   3. QUIZ PILIHAN GANDA (STYLE AWAL — DIPERBESAR & SCROLL MULUS)
+   KONTROL PILIHAN GANDA (ARTI / KANJI / FURIGANA + OFF FURIGANA SOAL)
+   ========================================================================= */
+.quiz-control-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mc-mode-segmented {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  border-radius: 13px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.seg-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--dim);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s var(--ease), background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.seg-btn:active {
+  transform: scale(0.96);
+}
+
+.seg-btn.active {
+  background: var(--bar-amber);
+  color: #111111;
+  border-color: #111111;
+}
+
+.quiz-furi-btn {
+  height: 38px;
+}
+
+/* =========================================================================
+   3. QUIZ PILIHAN GANDA
    ========================================================================= */
 .mc-view-container {
   width: 100%;
@@ -1241,7 +1196,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 320px;
+  min-height: 315px;
 }
 
 .card-top-Controls {
@@ -1259,7 +1214,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 .btn-zoom {
   width: 38px;
   height: 38px;
-  border-radius: 9px;
+  border-radius: 10px;
   background: var(--surface);
   border: var(--border);
   box-shadow: 2px 2px 0px var(--shadow-color);
@@ -1269,12 +1224,13 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.12s var(--ease), background-color 0.12s ease;
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease), background-color 0.12s ease;
 }
 .btn-zoom:active {
-  transform: scale(0.95);
-  background: var(--c-amber);
-  color: var(--ink-badge);
+  transform: translate(2px, 2px) scale(0.95);
+  box-shadow: none;
+  background: var(--bar-amber);
+  color: #111111;
 }
 
 .vocab-display-wrap {
@@ -1283,31 +1239,24 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   word-break: break-word;
-  padding: 8px 0;
+  padding: 10px 0;
 }
-.vocab-question-badge {
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--ink-badge);
-  background: var(--card-back-tag-bg);
-  border: 1.5px solid #111111;
-  padding: 3px 11px;
-  border-radius: 99px;
-}
+
 .vocab-text {
   font-size: var(--vocab-font-size, 3.6rem);
   color: var(--card-back-ink);
   line-height: 1.15;
 }
+
 .vocab-sub-furi {
   font-size: 1.05rem;
-  color: var(--ink-badge);
-  background: var(--c-amber);
-  border: 1.5px solid #111111;
-  padding: 3px 13px;
+  color: #111111;
+  background: var(--bar-amber);
+  border: 2px solid #111111;
+  box-shadow: var(--shadow-sm);
+  padding: 3px 14px;
   border-radius: 99px;
 }
 
@@ -1353,7 +1302,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--c-amber);
+  background: var(--bar-amber);
   border: 1.5px solid #111111;
   color: #111111;
   display: grid;
@@ -1372,7 +1321,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   border-color: var(--c-correct) !important;
 }
 .btn-mc-option.correct::before {
-  background: var(--green-light);
+  background: var(--c-matcha);
   color: #111111;
 }
 .btn-mc-option.wrong {
@@ -1381,7 +1330,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   border-color: var(--c-wrong) !important;
 }
 .btn-mc-option.wrong::before {
-  background: #FFA8A8;
+  background: var(--c-rose);
   color: #111111;
 }
 .btn-mc-option:disabled { cursor: default; }
@@ -1398,7 +1347,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 /* =========================================================================
-   4. QUIZ MENGETIK (STYLE AWAL — DIPERBESAR, TOMBOL LANJUT JELAS & SCROLL MULUS)
+   4. QUIZ MENGETIK
    ========================================================================= */
 .typing-view-container {
   width: 100%;
@@ -1411,7 +1360,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   border: var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow);
-  padding: 26px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -1422,21 +1371,26 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   background: var(--surface-alt);
   border: var(--border);
   border-radius: var(--radius-md);
-  padding: 32px 24px 28px;
+  padding: 18px 22px 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-align: center;
 }
-.typing-speak {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+
+.typing-top-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
+
 .typing-vocab-box .vocab-text {
   font-size: clamp(2.5rem, 6vw, 4.2rem);
   color: var(--ink);
+  margin-top: 4px;
 }
 
 .typing-form-wrap {
@@ -1457,6 +1411,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   font-weight: 700;
   color: var(--ink);
   outline: none;
+  transition: box-shadow 0.14s ease, background-color 0.14s ease;
 }
 .input-typing-field:focus {
   border-color: var(--bar-amber);
@@ -1475,7 +1430,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 /* =========================================================================
-   FEEDBACK & TOMBOL AKSI (STYLE AWAL)
+   FEEDBACK & TOMBOL AKSI
    ========================================================================= */
 .feedback-text {
   font-size: 0.95rem;
@@ -1500,8 +1455,8 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
 }
 .btn-action-primary {
-  background: var(--green-light);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
 }
 .btn-action-secondary {
   background: var(--surface-alt);
@@ -1541,7 +1496,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   box-shadow: var(--shadow-sm);
   display: grid;
   place-items: center;
-  background: conic-gradient(var(--green-light) calc(var(--pct, 0) * 1%), var(--surface-alt) 0);
+  background: conic-gradient(var(--bar-amber) calc(var(--pct, 0) * 1%), var(--surface-alt) 0);
 }
 .result-ring span {
   width: 86px;
@@ -1574,7 +1529,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 /* =========================================================================
-   BOTTOM DOCK — WARNA TEBAL + IKON SAJA + TOOLTIP (MOUSE & TOUCHSCREEN)
+   BOTTOM DOCK (NEO-BRUTALISM + TOOLTIP)
    ========================================================================= */
 .bottom-dock {
   display: flex;
@@ -1639,7 +1594,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.28);
   transition: opacity 0.16s var(--ease), transform 0.16s var(--ease), visibility 0.16s;
   z-index: 70;
 }
@@ -1673,13 +1628,15 @@ html[data-theme="dark"] .dock-tooltip::after {
 }
 
 /* =========================================================================
-   MODAL PILIHAN TOPIK — UPGRADED (KANJI/SATUAN + JUDUL + STATUS AKTIF)
+   MODAL PILIHAN TOPIK — 2 KOLOM NEO-BRUTALISM BERSTRUKTUR & ELEGAN
    ========================================================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(15, 17, 21, 0.76);
+  background: rgba(15, 17, 21, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1692,93 +1649,113 @@ html[data-theme="dark"] .dock-tooltip::after {
   opacity: 1;
   visibility: visible;
 }
+
 .modal-sheet {
   background: var(--bg);
   border: var(--border);
   box-shadow: var(--shadow-lg);
-  border-radius: var(--radius-card);
+  border-radius: 24px;
   width: 100%;
-  max-width: 760px;
-  max-height: 85dvh;
+  max-width: 580px;
+  max-height: 84dvh;
   display: flex;
   flex-direction: column;
-  padding: 22px;
-  transform: scale(0.96) translate3d(0, 8px, 0);
+  transform: scale(0.95) translate3d(0, 10px, 0);
   transition: transform 0.2s var(--ease);
   overflow: hidden;
 }
 .modal-backdrop.open .modal-sheet {
   transform: scale(1) translate3d(0, 0, 0);
 }
+
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
-  border-bottom: 2px dashed var(--border-color);
+  padding: 16px 20px;
+  background: var(--surface);
+  border-bottom: var(--border);
+  flex-shrink: 0;
 }
-.modal-header-left {
+
+.modal-title-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-.modal-kicker {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+
+.modal-kanji-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   background: var(--bar-amber);
   color: #111111;
-  border: 1.5px solid #111111;
-  padding: 3px 10px;
-  border-radius: 99px;
+  border: var(--border);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  display: grid;
+  place-items: center;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  flex-shrink: 0;
 }
+
 .modal-title {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.32rem;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 1.65rem;
   font-weight: 700;
   color: var(--ink);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
+  line-height: 1;
 }
+
 .modal-close-btn {
   width: 38px;
   height: 38px;
-  border-radius: 10px;
+  border-radius: 50%;
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  background: var(--bar-rose);
+  background: var(--bar-amber);
   color: #111111;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: transform 0.12s var(--ease);
+  flex-shrink: 0;
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
 }
 .modal-close-btn:active {
-  transform: translate(2px, 2px) scale(0.96);
+  transform: translate(2px, 2px) scale(0.95);
   box-shadow: none;
 }
-.modal-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+
+.modal-body {
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   scroll-behavior: smooth;
-  padding: 2px 6px 8px 2px;
+  padding: 16px 18px 20px;
 }
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
 .category-card-btn {
   position: relative;
   min-height: 66px;
   background: var(--surface);
   border: var(--border);
   box-shadow: var(--shadow-sm);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 10px 12px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 12px;
   text-align: left;
   cursor: pointer;
   font-family: inherit;
@@ -1790,43 +1767,51 @@ html[data-theme="dark"] .dock-tooltip::after {
   transform: translate(2px, 2px);
   box-shadow: none;
 }
+
 .cat-jp-box {
   width: 44px;
   height: 44px;
-  border-radius: 11px;
+  border-radius: 12px;
   background: var(--surface-alt);
-  border: 1.5px solid var(--border-color);
+  border: var(--border-subtle);
   color: var(--ink);
   display: grid;
   place-items: center;
   font-family: 'Zen Maru Gothic', sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 700;
   flex-shrink: 0;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
+
 .cat-text-wrap {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
+
 .cat-title {
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .cat-sub {
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--dim);
+  letter-spacing: 0.02em;
 }
+
 .category-card-btn.active {
   background: var(--bar-amber);
   border-color: #111111;
+  box-shadow: var(--shadow);
 }
 .category-card-btn.active .cat-jp-box {
   background: #111111;
@@ -1839,13 +1824,12 @@ html[data-theme="dark"] .dock-tooltip::after {
 }
 
 /* =========================================================================
-   HOVER EFFECTS (KHUSUS MOUSE / POINTER HALUS)
+   HOVER EFFECTS (POINTER HALUS — NEO-BRUTALISM TACTILE)
    ========================================================================= */
 @media (hover: hover) {
-  .nav-back-circle:hover,
-  .theme-toggle-btn:hover,
-  .audio-toggle-btn:hover,
-  .category-trigger-btn:hover,
+  .circle-action-btn:hover,
+  .modal-close-btn:hover,
+  .btn-card-speak:hover,
   .fc-zoom-btn:hover:not(:disabled),
   .ctrl-pill:hover,
   .status-btn:hover:not(:disabled),
@@ -1854,21 +1838,22 @@ html[data-theme="dark"] .dock-tooltip::after {
     transform: translate(1.5px, 1.5px);
     box-shadow: 1px 1px 0px var(--shadow-color);
   }
-  .btn-card-speak:hover {
-    background: var(--c-amber);
-    color: var(--ink-badge);
-    transform: scale(1.04);
+  .logo:hover {
+    opacity: 0.8;
+  }
+  .seg-btn:not(.active):hover {
+    color: var(--ink);
   }
   .check-tile:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow);
   }
   .btn-zoom:hover {
-    background: var(--c-amber);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
   }
   .btn-mc-option:hover:not(:disabled) {
-    background: var(--c-amber);
+    background: var(--bar-amber);
     color: #111111;
     transform: translate(1.5px, 1.5px);
     box-shadow: 1px 1px 0px var(--shadow-color);
@@ -1883,9 +1868,9 @@ html[data-theme="dark"] .dock-tooltip::after {
     transform: translateX(-50%) translateY(0) scale(1);
   }
   .category-card-btn:not(.active):hover {
-    transform: translateY(-2px);
+    transform: translate(-1px, -1px);
     box-shadow: var(--shadow);
-    border-color: var(--bar-amber);
+    background: var(--surface-alt);
   }
   .category-card-btn:not(.active):hover .cat-jp-box {
     background: var(--bar-amber);
@@ -1925,9 +1910,9 @@ html[data-theme="dark"] .dock-tooltip::after {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    padding: 8px 10px;
-    gap: 8px;
-    border-radius: 15px;
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 22px;
   }
   .topbar-center {
     order: 3;
@@ -1935,7 +1920,7 @@ html[data-theme="dark"] .dock-tooltip::after {
     max-width: 100%;
   }
   .search-input {
-    padding: 7px 32px 7px 34px;
+    height: 38px;
     font-size: 0.85rem;
   }
 
@@ -1974,8 +1959,10 @@ html[data-theme="dark"] .dock-tooltip::after {
     gap: 10px;
   }
 
-  .quiz-status-bar {
-    padding: 8px 12px;
+  .quiz-visual-progress {
+    margin-bottom: 10px;
+  }
+  .quiz-control-strip {
     margin-bottom: 10px;
   }
   .mc-split-grid {
@@ -2016,11 +2003,7 @@ html[data-theme="dark"] .dock-tooltip::after {
     gap: 14px;
   }
   .typing-vocab-box {
-    padding: 22px 16px 18px;
-  }
-
-  .modal-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px 16px 20px;
   }
 }
 
@@ -2030,26 +2013,21 @@ html[data-theme="dark"] .dock-tooltip::after {
     gap: 8px;
   }
 
-  .logo-badge { display: none; }
-  .logo-word { font-size: 0.98rem; }
-
-  .nav-back-circle,
-  .theme-toggle-btn,
-  .audio-toggle-btn {
+  .topbar-left {
+    gap: 10px;
+  }
+  .topbar-right {
+    gap: 7px;
+  }
+  .circle-action-btn {
     width: 36px;
     height: 36px;
     min-width: 36px;
     min-height: 36px;
-    border-radius: 10px;
   }
-  .category-trigger-btn {
-    min-height: 36px;
-    padding: 4px 6px 4px 9px;
-    gap: 6px;
-    border-radius: 10px;
+  .logo-word {
+    font-size: 1.44rem;
   }
-  .trigger-label { font-size: 0.8rem; }
-  .trigger-icon-wrap { width: 22px; height: 22px; }
 
   .status-btn {
     height: 44px;
@@ -2061,7 +2039,6 @@ html[data-theme="dark"] .dock-tooltip::after {
     gap: 10px;
   }
 
-  /* Pilih Kata di HP: Penuh, 1 Kolom Lega & Scroll Mulus */
   .checklist-card {
     padding: 14px 12px;
     border-radius: 18px;
@@ -2100,7 +2077,14 @@ html[data-theme="dark"] .dock-tooltip::after {
     font-size: 1.15rem;
   }
 
-  /* Mengetik di HP: Input + Periksa + Lanjut Selalu Terlihat */
+  .quiz-control-strip {
+    justify-content: center;
+  }
+  .seg-btn {
+    padding: 0 11px;
+    font-size: 0.76rem;
+  }
+
   .typing-centered-card {
     padding: 14px;
     gap: 12px;
@@ -2132,10 +2116,24 @@ html[data-theme="dark"] .dock-tooltip::after {
     min-height: 44px;
   }
 
-  /* Modal di HP */
+  /* Modal tetap 2 kolom rapi di HP */
   .modal-sheet {
-    padding: 16px;
     max-height: 86dvh;
+    border-radius: 20px;
+  }
+  .modal-header {
+    padding: 14px 16px;
+  }
+  .modal-kanji-badge {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+  .modal-title {
+    font-size: 1.42rem;
+  }
+  .modal-body {
+    padding: 12px 14px 16px;
   }
   .modal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2145,6 +2143,7 @@ html[data-theme="dark"] .dock-tooltip::after {
     min-height: 58px;
     padding: 8px 10px;
     gap: 8px;
+    border-radius: 13px;
   }
   .cat-jp-box {
     width: 36px;
@@ -2153,10 +2152,9 @@ html[data-theme="dark"] .dock-tooltip::after {
     border-radius: 9px;
   }
   .cat-title {
-    font-size: 0.82rem;
+    font-size: 0.84rem;
   }
 
-  /* Bottom Dock Ikon di HP */
   .bottom-capsule-nav {
     padding: 5px 8px;
     gap: 10px;
@@ -2170,8 +2168,14 @@ html[data-theme="dark"] .dock-tooltip::after {
 }
 
 @media (max-width: 380px) {
-  .modal-grid {
-    grid-template-columns: 1fr;
+  .logo-word {
+    font-size: 1.24rem;
+  }
+  .circle-action-btn {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    min-height: 34px;
   }
   .dock-item {
     width: 46px;

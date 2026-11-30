@@ -2,11 +2,11 @@
 <html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <title>Nakama Gakkou</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -40,44 +40,44 @@
   <!-- AMBIENT GLOW HALUS -->
   <div class="sun" id="sun" aria-hidden="true"></div>
 
-  <!-- TOPBAR KAPSUL NEO-BRUTALISM (FLOATING PILL + SHRINK ON SCROLL) -->
+  <!-- TOPBAR KAPSUL NEO-BRUTALISM (BRAND DI TENGAH) -->
   <header class="fixed-topbar" id="fixedTopbar">
     <div class="topbar-capsule">
 
-      <!-- Kiri: Tombol Back Dinamis & Brand -->
+      <!-- Kiri: Tombol Back Dinamis & Breadcrumb -->
       <div class="topbar-left">
         <button type="button" id="globalBackBtn" class="nav-back-circle hidden-el" title="Kembali" aria-label="Kembali">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
         </button>
-        <a href="index.html" class="logo" id="brandHomeLink">
-          <span class="logo-word">Nakama<b>Gakkou</b></span>
-        </a>
         <span class="nav-crumb hidden-el" id="navCrumbTag">Kotoba</span>
       </div>
 
-      <!-- Tengah: Filter Menu Utama (Tampil di Beranda) -->
-      <div class="topbar-center" id="topbarCenter">
-        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter Materi">
-          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
-            Semua <span class="pill-count" id="countAll">8</span>
-          </button>
-          <button type="button" class="filter-pill" data-filter="active" role="tab" aria-selected="false">
-            Aktif <span class="pill-count" id="countActive">4</span>
-          </button>
-        </div>
+      <!-- Tengah: Ikon & Nama Nakama Gakkou -->
+      <div class="topbar-brand-center">
+        <a href="index.html" class="logo" id="brandHomeLink" aria-label="Nakama Gakkou">
+          <span class="logo-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7c5 1.3 11 1.3 16 0"/>
+              <path d="M6 11h12"/>
+              <path d="M8 7v12"/>
+              <path d="M16 7v12"/>
+            </svg>
+          </span>
+          <span class="logo-word">Nakama <b>Gakkou</b></span>
+        </a>
       </div>
 
       <!-- Kanan: Tombol Suara, Mode Malam & Pemicu Modal Bab -->
       <div class="topbar-right">
         <button type="button" id="soundToggleBtn" class="sound-toggle-btn" aria-label="Suara Klik" title="Suara Efek Klik">
-          <svg class="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
             <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
           </svg>
-          <svg class="icon-sound-off" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
             <line x1="23" y1="9" x2="17" y2="15"/>
             <line x1="17" y1="9" x2="23" y2="15"/>
@@ -85,10 +85,10 @@
         </button>
 
         <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Ganti Tema" title="Ganti Mode Siang/Malam">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/>
@@ -103,12 +103,12 @@
 
         <button type="button" id="openChapterModal" class="chapter-trigger-btn hidden-el" aria-label="Buka Daftar Bab">
           <span class="trigger-label"><b id="currentChapterDisplay">Bab 01</b></span>
-          <div class="trigger-icon-wrap">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1"/>
-              <rect x="14" y="3" width="7" height="7" rx="1"/>
-              <rect x="14" y="14" width="7" height="7" rx="1"/>
-              <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <div class="trigger-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
             </svg>
           </div>
         </button>
@@ -120,13 +120,26 @@
   <main id="appMain">
     <!-- VIEW 1: 8 MENU UTAMA -->
     <section class="view active" id="viewMain">
+
+      <!-- Filter Semua & Aktif (Di Luar Headbar, Rapi di Atas Grid) -->
+      <div class="main-filter-bar" id="topbarCenter">
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter Materi">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+            Semua <span class="pill-count" id="countAll">8</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="active" role="tab" aria-selected="false">
+            Aktif <span class="pill-count" id="countActive">4</span>
+          </button>
+        </div>
+      </div>
+
       <div class="bento-grid grid-8" id="mainBentoGrid">
 
         <!-- 1. ANGKA -->
         <a href="Angka/index.html" class="neo-card card-angka tile-link" data-feature="angka" data-tilt>
           <span class="card-index">01</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <rect x="4" y="3" width="16" height="18" rx="3"/>
               <line x1="8" y1="7" x2="16" y2="7"/>
               <circle cx="8.5" cy="12" r="1" fill="currentColor"/>
@@ -140,7 +153,7 @@
           <div class="card-footer">
             <h2 class="card-title">Angka</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
@@ -149,7 +162,7 @@
         <a href="Kanji/index.html" class="neo-card card-kanji" id="btnKanji" data-feature="kanji" data-view-target="viewKanji" data-tilt>
           <span class="card-index">02</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 6c5 1.5 13 1.5 18 0"/>
               <path d="M5 10h14"/>
               <path d="M7 6v15"/>
@@ -160,7 +173,7 @@
           <div class="card-footer">
             <h2 class="card-title">Kanji</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
           </div>
         </a>
@@ -169,7 +182,7 @@
         <a href="Kotoba/index.html" class="neo-card card-kotoba tile-link" id="btnKotoba" data-feature="kotoba" data-tilt>
           <span class="card-index">03</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="5" width="14" height="15" rx="2.5"/>
               <path d="M17 8h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2"/>
               <line x1="7" y1="10" x2="13" y2="10"/>
@@ -179,7 +192,7 @@
           <div class="card-footer">
             <h2 class="card-title">Kotoba</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
@@ -188,14 +201,14 @@
         <a href="Pemula/index.html" class="neo-card card-pemula tile-link" data-feature="pemula" data-tilt>
           <span class="card-index">04</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2l3.2 6.6L22 9.7l-5 4.9 1.2 6.9L12 18.2 5.8 21.5 7 14.6 2 9.7l6.8-1.1L12 2z"/>
             </svg>
           </div>
           <div class="card-footer">
             <h2 class="card-title">Pemula</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
@@ -204,7 +217,7 @@
         <a href="Bunpou/index.html" class="neo-card card-bunpou tile-link" id="btnBunpou" data-feature="bunpou" data-tilt>
           <span class="card-index">05</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
             </svg>
@@ -212,7 +225,7 @@
           <div class="card-footer">
             <h2 class="card-title">Bunpou</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
@@ -221,7 +234,7 @@
         <a href="Ssw/index.html" class="neo-card card-ssw tile-link" id="btnSsw" data-feature="ssw" data-tilt>
           <span class="card-index">06</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="7" width="20" height="14" rx="2.5"/>
               <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
               <path d="M12 12v3"/>
@@ -231,7 +244,7 @@
           <div class="card-footer">
             <h2 class="card-title">SSW</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
@@ -240,7 +253,7 @@
         <a href="Choukai/index.html" class="neo-card card-choukai tile-link" id="btnChoukai" data-feature="choukai" data-tilt>
           <span class="card-index">07</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
               <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
             </svg>
@@ -248,7 +261,7 @@
           <div class="card-footer">
             <h2 class="card-title">Choukai</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
@@ -257,7 +270,7 @@
         <a href="Jft/index.html" class="neo-card card-jft" id="btnJft" data-feature="jft" data-view-target="viewJft" data-tilt>
           <span class="card-index">08</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="8" r="6"/>
               <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
               <path d="M9.5 8l1.8 1.8 3.5-3.5"/>
@@ -266,7 +279,7 @@
           <div class="card-footer">
             <h2 class="card-title">JFT</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
           </div>
         </a>
@@ -274,13 +287,13 @@
       </div>
     </section>
 
-    <!-- VIEW 2: SUBMENU KANJI (HREF ASLI TETAP UTUH) -->
+    <!-- VIEW 2: SUBMENU KANJI -->
     <section class="view" id="viewKanji">
       <div class="bento-grid grid-2">
         <a href="Kanji/index.html" class="neo-card card-kanji tile-link" data-tilt>
           <span class="card-index">LV.1</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="12 2 2 7 12 12 22 7 12 2"/>
               <polyline points="2 17 12 22 22 17"/>
               <polyline points="2 12 12 17 22 12"/>
@@ -289,7 +302,7 @@
           <div class="card-footer">
             <h2 class="card-title">N5</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
@@ -297,21 +310,21 @@
         <a href="Kanji/N4/index.html" class="neo-card card-kanji tile-link" data-tilt>
           <span class="card-index">LV.2</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
             </svg>
           </div>
           <div class="card-footer">
             <h2 class="card-title">N4</h2>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
         </a>
       </div>
     </section>
 
-    <!-- VIEW 3: HALAMAN KHUSUS JFT (DENGAN HREF EKSPLISIT PER MODUL) -->
+    <!-- VIEW 3: HALAMAN KHUSUS JFT -->
     <section class="view" id="viewJft">
       <div class="jft-hero-banner">
         <div class="jft-hero-top">
@@ -324,14 +337,13 @@
         </p>
       </div>
 
-      <!-- 4 Menu Utama JFT dengan href langsung ke folder modul masing-masing -->
       <div class="bento-grid grid-4 jft-modules-grid">
 
         <!-- 1. Materi Pembelajaran -->
         <a href="Jft/Materi/index.html" class="neo-card card-matcha jft-module-card" data-jft-module="materi" data-tilt>
           <span class="card-index">MODUL 01</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
               <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
             </svg>
@@ -343,7 +355,7 @@
           <div class="card-footer">
             <span class="jft-status-pill">Siap Dipelajari</span>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
           </div>
         </a>
@@ -352,7 +364,7 @@
         <a href="Jft/Latihan/index.html" class="neo-card card-sky jft-module-card" data-jft-module="latihan" data-tilt>
           <span class="card-index">MODUL 02</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 11l3 3L22 4"/>
               <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
             </svg>
@@ -364,7 +376,7 @@
           <div class="card-footer">
             <span class="jft-status-pill">4 Seksi Ujian</span>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
           </div>
         </a>
@@ -373,7 +385,7 @@
         <a href="Jft/Simulasi/index.html" class="neo-card card-amber jft-module-card" data-jft-module="simulasi" data-tilt>
           <span class="card-index">MODUL 03</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
               <polyline points="12 6 12 12 16 14"/>
             </svg>
@@ -385,7 +397,7 @@
           <div class="card-footer">
             <span class="jft-status-pill">Mode CBT</span>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
           </div>
         </a>
@@ -394,7 +406,7 @@
         <a href="Jft/Pembahasan/index.html" class="neo-card card-lavender jft-module-card" data-jft-module="pembahasan" data-tilt>
           <span class="card-index">MODUL 04</span>
           <div class="icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10"/>
               <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
               <line x1="12" y1="17" x2="12.01" y2="17"/>
@@ -407,14 +419,13 @@
           <div class="card-footer">
             <span class="jft-status-pill">Analisis &amp; Tips</span>
             <span class="card-arrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
             </span>
           </div>
         </a>
 
       </div>
 
-      <!-- Panel Detail / Workspace JFT + Tombol Buka Modul (href dinamis) -->
       <div class="jft-workspace-panel" id="jftWorkspacePanel">
         <div class="jft-workspace-header">
           <div>
@@ -423,7 +434,7 @@
           </div>
           <a href="Jft/Materi/index.html" class="jft-cta-btn hidden-el" id="jftWorkspaceLink">
             <span>Buka Halaman Modul</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M7 17L17 7M7 7h10v10"/>
             </svg>
           </a>
@@ -448,7 +459,7 @@
       </div>
     </section>
 
-    <!-- VIEW CADANGAN TETAP DISIMPAN AGAR FITUR TIDAK HILANG -->
+    <!-- VIEW CADANGAN -->
     <section class="view" id="viewKotobaBooks">
       <div class="bento-grid grid-2" id="kotobaBooksGrid"></div>
     </section>
@@ -481,7 +492,7 @@
           <h3 class="modal-title">Pilih Bab</h3>
         </div>
         <button type="button" class="modal-close-btn" id="closeChapterModal" aria-label="Tutup">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 6L6 18M6 6l12 12"/>
           </svg>
         </button>

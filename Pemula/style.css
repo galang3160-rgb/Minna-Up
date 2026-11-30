@@ -1,41 +1,45 @@
 /* =========================================================================
-   NAKAMAGAKKOU — NEO-BRUTALISM 3D POP UI (REFINED MOTION & PERFORMANCE)
+   NAKAMAGAKKOU — KANA DOJO (NEO-BRUTALISM MINIMALIS & ELEGAN)
+   Headbar Kapsul (Brand di Tengah + Tombol Lingkaran Kuning) · Loader Maskot
    ========================================================================= */
 :root {
   --bg: #FDFBF7;
-  --bg-dot: #00000014;
+  --bg-dot: #11111116;
   --surface: #FFFFFF;
   --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-alt: #F5F2EB;
   --ink: #111111;
   --ink-badge: #111111;
   --ink-secondary: #2E2E2E;
-  --dim: #5A5A5A;
+  --dim: #5A5E66;
 
-  /* Palet Pastel Pop */
-  --pastel-lavender: #E9D5FF;
-  --pastel-matcha: #DCFCE7;
-  --pastel-amber: #FEF3C7;
-  --pastel-sky: #E0F2FE;
+  /* Kuning Utama (Tegas & Konsisten) */
+  --bar-amber: #FDE047;
+  --pastel-amber: #FEF08A;
+
+  /* Palet Selain Kuning: Pucat / Pale Pastel di Mode Cerah */
+  --pastel-lavender: #F3EEFF;
+  --pastel-matcha: #EAF8EE;
+  --pastel-sky: #EBF5FE;
 
   /* Aksen Utama */
-  --green-primary: #15803D;
+  --green-primary: #2F6F49;
   --green-dark: #14532D;
-  --green-light: #22C55E;
+  --green-light: #D5F3DF;
 
-  /* Border & 3D Hard Shadows */
+  /* Border & 3D Hard Shadows (Neo-Brutalism) */
   --border-ink: #111111;
   --shadow-color: #111111;
   --border-width: 2px;
   --shadow-hard: 4px 4px 0px 0px var(--shadow-color);
-  --shadow-hard-sm: 2px 2px 0px 0px var(--shadow-color);
+  --shadow-hard-sm: 3px 3px 0px 0px var(--shadow-color);
   --shadow-hard-lg: 6px 6px 0px 0px var(--shadow-color);
 
   /* Status Jawaban */
-  --c-correct: #15803D;
-  --c-correct-bg: #DCFCE7;
-  --c-wrong: #DC2626;
-  --c-wrong-bg: #FEE2E2;
+  --c-correct: #1C6B38;
+  --c-correct-bg: #EAF8EE;
+  --c-wrong: #B93232;
+  --c-wrong-bg: #FFECEF;
 
   /* Kanvas Goresan */
   --canvas-bg: #FFFFFF;
@@ -57,13 +61,14 @@
   --surface-glass: rgba(26, 29, 36, 0.9);
   --surface-alt: #242933;
   --ink: #F3F4F6;
-  --ink-badge: #111111;
+  --ink-badge: #0F1115;
   --ink-secondary: #CBD5E1;
   --dim: #9CA3AF;
 
+  --bar-amber: #FDE047;
+  --pastel-amber: #FDE047;
   --pastel-lavender: #D8B4FE;
   --pastel-matcha: #86EFAC;
-  --pastel-amber: #FDE047;
   --pastel-sky: #7DD3FC;
 
   --green-primary: #4ADE80;
@@ -111,12 +116,8 @@ body {
 }
 
 :focus-visible {
-  outline: 3px solid var(--green-primary);
+  outline: 3px solid var(--bar-amber);
   outline-offset: 2px;
-}
-
-#appShell {
-  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
 }
 
 body.modal-open {
@@ -126,18 +127,6 @@ body.modal-open {
 body.modal-open #appShell {
   pointer-events: none;
   user-select: none;
-}
-
-body.page-leaving .fixed-topbar {
-  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
-  transform: translateY(-10px);
-  opacity: 0;
-}
-
-body.page-leaving .main-viewport {
-  transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
-  transform: scale(0.985);
-  opacity: 0;
 }
 
 /* Font Khusus Jepang */
@@ -156,84 +145,137 @@ body.page-leaving .main-viewport {
 }
 
 /* =========================================================================
-   TRANSISI TIRAI PINDAH HALAMAN (SINKRON WEB UTAMA)
+   LOADING RINGAN & LUCU (MASUK & KELUAR — SINKRON WEB UTAMA)
    ========================================================================= */
-.page-transition {
-  --pt-accent: var(--pastel-lavender);
+.entry-loader {
   position: fixed;
   inset: 0;
-  z-index: 9500;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  visibility: hidden;
-}
-
-.page-transition.active {
-  visibility: visible;
-  pointer-events: all;
-}
-
-.pt-curtain {
-  position: absolute;
-  inset: 0;
+  z-index: 9800;
   background-color: var(--bg);
   background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
   background-size: 22px 22px;
-  border-top: 4px solid var(--border-ink);
-  transform: translate3d(0, 102%, 0);
-  transition: transform 0.26s var(--ease);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.22s var(--ease), visibility 0.22s;
 }
 
-.page-transition.active .pt-curtain {
-  transform: translate3d(0, 0, 0);
+.entry-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.pt-content {
-  position: relative;
-  z-index: 2;
+.loader-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.95);
-  transition: opacity 0.2s var(--ease) 0.06s, transform 0.24s var(--ease) 0.05s;
+  gap: 12px;
 }
 
-.page-transition.active .pt-content {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-}
-
-.pt-icon-box {
-  width: 82px;
-  height: 82px;
+.loader-mascot {
+  width: 74px;
+  height: 74px;
   border-radius: 22px;
-  background: var(--pt-accent);
+  background: var(--bar-amber);
   border: 2.5px solid var(--border-ink);
   box-shadow: var(--shadow-hard);
   display: grid;
   place-items: center;
-  color: var(--ink-badge);
+  animation: mascotBounce 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
 }
 
-.pt-icon-box svg {
-  width: 38px;
-  height: 38px;
+.loader-mascot svg {
+  width: 58px;
+  height: 58px;
 }
 
-.pt-label {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: clamp(1.2rem, 4vw, 1.55rem);
+.mascot-eyes {
+  transform-origin: 32px 27px;
+  animation: mascotBlink 1.8s ease-in-out infinite;
+}
+
+.loader-shadow {
+  width: 48px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--border-ink);
+  opacity: 0.16;
+  margin-top: -6px;
+  animation: shadowPulse 0.72s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+
+.loader-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   background: var(--surface);
   color: var(--ink);
-  border: 2.5px solid var(--border-ink);
+  border: var(--border-width) solid var(--border-ink);
   box-shadow: var(--shadow-hard-sm);
-  padding: 6px 18px;
-  border-radius: 14px;
+  padding: 6px 14px;
+  border-radius: 99px;
+}
+
+.loader-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.loader-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: block;
+  animation: dotHop 0.72s ease-in-out infinite;
+}
+.loader-dots i:nth-child(2) { animation-delay: 0.12s; }
+.loader-dots i:nth-child(3) { animation-delay: 0.24s; }
+
+@keyframes mascotBounce {
+  0%, 100% { transform: translateY(0) scaleX(1.04) scaleY(0.96); }
+  45% { transform: translateY(-13px) scaleX(0.96) scaleY(1.05); }
+}
+@keyframes shadowPulse {
+  0%, 100% { transform: scaleX(1.05); opacity: 0.2; }
+  45% { transform: scaleX(0.72); opacity: 0.08; }
+}
+@keyframes mascotBlink {
+  0%, 42%, 52%, 100% { transform: scaleY(1); }
+  47% { transform: scaleY(0.15); }
+}
+@keyframes dotHop {
+  0%, 100% { transform: translateY(0); opacity: 0.45; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* =========================================================================
+   AMBIENT GLOW HALUS
+   ========================================================================= */
+.sun {
+  position: fixed;
+  z-index: 0;
+  width: 56vmin;
+  height: 56vmin;
+  left: 50%;
+  top: 50%;
+  margin: -28vmin 0 0 -28vmin;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.2), transparent 68%);
+}
+[data-theme="dark"] .sun {
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.06), transparent 68%);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 5;
 }
 
 /* =========================================================================
@@ -287,9 +329,9 @@ body.page-leaving .main-viewport {
 }
 
 @keyframes soundPulseRing {
-  0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.45); }
-  70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(253, 224, 71, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(253, 224, 71, 0); }
 }
 
 @keyframes skeletonShimmer {
@@ -302,7 +344,7 @@ body.page-leaving .main-viewport {
 }
 
 /* =========================================================================
-   TOPBAR KAPSUL (FLOATING PILL + SHRINK ON SCROLL)
+   TOPBAR KAPSUL (BRAND DI TENGAH + TOMBOL LINGKARAN KUNING)
    ========================================================================= */
 .fixed-topbar {
   position: sticky;
@@ -323,10 +365,10 @@ body.page-leaving .main-viewport {
   border: var(--border-width) solid var(--border-ink);
   border-radius: 999px;
   box-shadow: var(--shadow-hard);
-  padding: 8px 14px;
-  display: flex;
+  padding: 9px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   transition: padding 0.22s var(--ease), box-shadow 0.22s var(--ease), background-color 0.22s ease, border-color 0.22s ease;
 }
@@ -342,41 +384,58 @@ body.page-leaving .main-viewport {
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-self: start;
+}
+
+.topbar-brand-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
   min-width: 0;
 }
 
-.nav-back-circle {
-  width: 38px;
-  height: 38px;
+.topbar-right {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  flex-shrink: 0;
+}
+
+/* Tombol Back & Tema: Lingkaran Kuning Neo-Brutalism */
+.nav-back-circle,
+.theme-toggle-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
   border-radius: 50%;
-  background: var(--pastel-amber);
+  background: var(--bar-amber);
   border: var(--border-width) solid var(--border-ink);
   box-shadow: var(--shadow-hard-sm);
-  color: var(--ink-badge);
+  color: #111111;
   display: grid;
   place-items: center;
   text-decoration: none;
+  cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
 }
 
-.nav-back-circle:active {
-  transform: translate(2px, 2px) scale(0.97);
+.nav-back-circle:active,
+.theme-toggle-btn:active {
+  transform: translate(2px, 2px) scale(0.96);
   box-shadow: none;
 }
 
+/* Brand Nakama Gakkou — Ikon + Serif Elegan di Tengah */
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
   color: var(--ink);
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  border-radius: 8px;
+  border-radius: 10px;
   transition: opacity 0.14s ease;
 }
 
@@ -384,35 +443,93 @@ body.page-leaving .main-viewport {
   opacity: 0.78;
 }
 
-.logo-word b {
-  color: var(--green-primary);
-  font-weight: 900;
+.logo-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--bar-amber);
+  color: #111111;
+  border: var(--border-width) solid var(--border-ink);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 }
 
-.nav-crumb {
-  font-size: 0.74rem;
-  font-weight: 800;
-  color: var(--ink-badge);
-  background: var(--pastel-sky);
-  border: 1.5px solid var(--border-ink);
-  padding: 3px 10px;
-  border-radius: 999px;
+.logo-word {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.38rem, 2.6vw, 1.72rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1;
   white-space: nowrap;
+  color: var(--ink);
+}
+
+.logo-word b {
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: var(--border-width) solid var(--border-ink);
+  background: var(--bar-amber);
+  box-shadow: var(--shadow-hard-sm);
+  color: #111111;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
+}
+
+.icon-btn:active {
+  transform: translate(2px, 2px) scale(0.96);
+  box-shadow: none;
+}
+
+[data-theme="light"] .icon-sun { display: none; }
+[data-theme="light"] .icon-moon { display: block; }
+[data-theme="dark"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: none; }
+
+/* =========================================================================
+   NAVIGASI KANA DOJO (DI BAWAH HEADBAR) & VIEWPORT
+   ========================================================================= */
+.main-viewport {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+
+.kana-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
 }
 
 .main-nav {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  background: var(--surface);
+  border: var(--border-width) solid var(--border-ink);
+  box-shadow: var(--shadow-hard-sm);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 5px;
 }
 
 .nav-link {
   background: transparent;
   border: var(--border-width) solid transparent;
-  padding: 7px 15px;
+  padding: 7px 16px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 800;
   color: var(--ink-secondary);
   cursor: pointer;
@@ -425,73 +542,10 @@ body.page-leaving .main-viewport {
 }
 
 .nav-link.active {
-  background: var(--pastel-matcha);
+  background: var(--bar-amber);
   border-color: var(--border-ink);
-  box-shadow: var(--shadow-hard-sm);
-  color: var(--ink-badge);
-}
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-.theme-toggle-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: var(--border-width) solid var(--border-ink);
-  background: var(--pastel-lavender);
-  box-shadow: var(--shadow-hard-sm);
-  color: var(--ink-badge);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
-}
-
-[data-theme="dark"] .theme-toggle-btn {
-  background: var(--pastel-amber);
-}
-
-.theme-toggle-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
-  box-shadow: none;
-}
-
-.icon-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  border: var(--border-width) solid var(--border-ink);
-  background: var(--pastel-lavender);
-  box-shadow: var(--shadow-hard-sm);
-  color: var(--ink-badge);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
-}
-
-.icon-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
-  box-shadow: none;
-}
-
-[data-theme="light"] .icon-sun { display: none; }
-[data-theme="light"] .icon-moon { display: block; }
-[data-theme="dark"] .icon-sun { display: block; }
-[data-theme="dark"] .icon-moon { display: none; }
-
-/* =========================================================================
-   VIEWPORT, TOMBOL 3D, & TOOLBAR
-   ========================================================================= */
-.main-viewport {
-  max-width: 1020px;
-  margin: 0 auto;
-  padding: 22px 18px 64px;
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+  color: #111111;
 }
 
 .view {
@@ -561,9 +615,9 @@ body.page-leaving .main-viewport {
 }
 
 .seg-btn.active {
-  background: var(--pastel-matcha);
+  background: var(--bar-amber);
   border-color: var(--border-ink);
-  color: var(--ink-badge);
+  color: #111111;
 }
 
 /* Search Box 3D */
@@ -587,7 +641,7 @@ body.page-leaving .main-viewport {
 .search-box input {
   width: 100%;
   padding: 9px 14px 9px 36px;
-  border-radius: 12px;
+  border-radius: 999px;
   border: var(--border-width) solid var(--border-ink);
   background: var(--surface);
   box-shadow: var(--shadow-hard-sm);
@@ -604,18 +658,8 @@ body.page-leaving .main-viewport {
 }
 
 .search-box input:focus {
-  background: var(--pastel-amber);
-  color: var(--ink-badge);
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0px 0px var(--shadow-color);
-}
-
-.search-box input:focus::placeholder {
-  color: #555;
-}
-
-.search-box:focus-within svg {
-  color: var(--ink-badge);
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-hard);
 }
 
 .search-dropdown {
@@ -648,8 +692,8 @@ body.page-leaving .main-viewport {
 }
 
 .search-item:active {
-  background: var(--pastel-matcha);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
 }
 
 /* Tombol Neo-Brutalist 3D */
@@ -677,8 +721,8 @@ body.page-leaving .main-viewport {
 }
 
 .btn-primary {
-  background: var(--green-light);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
 }
 
 .btn-outline {
@@ -701,8 +745,8 @@ body.page-leaving .main-viewport {
 }
 
 .is-speaking {
-  background-color: var(--pastel-amber) !important;
-  color: var(--ink-badge) !important;
+  background-color: var(--bar-amber) !important;
+  color: #111111 !important;
   animation: soundPulseRing 0.9s ease-out;
 }
 
@@ -745,8 +789,8 @@ body.page-leaving .main-viewport {
   place-items: center;
   font-size: 0.82rem;
   font-weight: 900;
-  color: var(--ink-badge);
-  background: var(--pastel-amber);
+  color: #111111;
+  background: var(--bar-amber);
   border-radius: 10px;
   border: var(--border-width) solid var(--border-ink);
 }
@@ -780,12 +824,12 @@ body.page-leaving .main-viewport {
 }
 
 .kana-box.is-selected {
-  background: var(--pastel-matcha);
+  background: var(--bar-amber);
 }
 
 .kana-box.is-selected .kana-char,
 .kana-box.is-selected .kana-romaji {
-  color: var(--ink-badge);
+  color: #111111;
 }
 
 .kana-empty {
@@ -815,7 +859,7 @@ body.page-leaving .main-viewport {
 }
 
 /* =========================================================================
-   2. KUIS & UPGRADED MULTIPLE CHOICE 3D
+   2. KUIS & MULTIPLE CHOICE 3D
    ========================================================================= */
 .quiz-wrapper {
   max-width: 880px;
@@ -879,7 +923,7 @@ body.page-leaving .main-viewport {
 
 .quiz-progress-inner {
   height: 100%;
-  background: var(--green-light);
+  background: var(--bar-amber);
   border-right: var(--border-width) solid var(--border-ink);
   transition: width 0.28s var(--ease);
 }
@@ -887,8 +931,8 @@ body.page-leaving .main-viewport {
 .quiz-score-badge {
   font-size: 0.84rem;
   font-weight: 900;
-  background: var(--pastel-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: var(--border-width) solid var(--border-ink);
   padding: 5px 12px;
   border-radius: 10px;
@@ -918,8 +962,8 @@ body.page-leaving .main-viewport {
 .prompt-mode-tag {
   display: inline-flex;
   width: fit-content;
-  background: var(--pastel-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: var(--border-width) solid var(--border-ink);
   box-shadow: var(--shadow-hard-sm);
   font-size: 0.78rem;
@@ -971,7 +1015,7 @@ body.page-leaving .main-viewport {
   font-size: 3.8rem !important;
 }
 
-/* UPGRADED MULTIPLE CHOICE CARDS */
+/* MULTIPLE CHOICE CARDS */
 .quiz-options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1006,7 +1050,7 @@ body.page-leaving .main-viewport {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--surface-alt);
+  background: var(--bar-amber);
   border: var(--border-width) solid var(--border-ink);
   box-shadow: 2px 2px 0px 0px var(--shadow-color);
   display: grid;
@@ -1014,7 +1058,7 @@ body.page-leaving .main-viewport {
   font-family: 'Inter', sans-serif;
   font-size: 0.78rem;
   font-weight: 900;
-  color: var(--ink);
+  color: #111111;
   flex-shrink: 0;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
@@ -1114,8 +1158,8 @@ body.page-leaving .main-viewport {
 }
 
 .quiz-typing-box input:focus {
-  background: var(--pastel-amber);
-  color: var(--ink-badge);
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-hard);
 }
 
 /* Filter Huruf Kuis */
@@ -1136,8 +1180,8 @@ body.page-leaving .main-viewport {
 }
 
 .selected-badge {
-  background: var(--pastel-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: var(--border-width) solid var(--border-ink);
   box-shadow: var(--shadow-hard-sm);
   padding: 5px 12px;
@@ -1177,8 +1221,8 @@ body.page-leaving .main-viewport {
 
 .result-tag {
   display: inline-block;
-  background: var(--pastel-matcha);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: var(--border-width) solid var(--border-ink);
   padding: 4px 12px;
   border-radius: 99px;
@@ -1271,8 +1315,8 @@ body.page-leaving .main-viewport {
 }
 
 .fc-back {
-  background: var(--pastel-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   transform: rotateY(180deg);
 }
 
@@ -1308,14 +1352,14 @@ body.page-leaving .main-viewport {
   font-size: 2.6rem;
   font-weight: 900;
   line-height: 1.1;
-  color: var(--ink-badge);
+  color: #111111;
 }
 
 .fc-back-meta,
 .vocab-back-word-mini {
   font-size: 1.1rem;
   font-weight: 800;
-  color: #333333;
+  color: #262626;
 }
 
 .vocabMeaningText {
@@ -1411,6 +1455,8 @@ body.page-leaving .main-viewport {
   inset: 0;
   z-index: 100;
   background: rgba(10, 11, 14, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1464,8 +1510,8 @@ body.page-leaving .main-viewport {
 }
 
 .modal-tag {
-  background: var(--pastel-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: var(--border-width) solid var(--border-ink);
   box-shadow: var(--shadow-hard-sm);
   padding: 4px 12px;
@@ -1616,7 +1662,7 @@ body.page-leaving .main-viewport {
 }
 
 .group-kana-item.active {
-  background: var(--pastel-matcha);
+  background: var(--bar-amber);
   border-color: var(--border-ink);
   box-shadow: var(--shadow-hard-sm);
 }
@@ -1661,7 +1707,6 @@ body.page-leaving .main-viewport {
 .writing-svg-wrapper text.badge-num { fill: #fff; font-family: 'Inter', sans-serif; font-size: 6px; font-weight: 800; }
 .writing-svg-wrapper .pen-dot { fill: var(--ink); stroke: #fff; stroke-width: 1.2; }
 
-/* Skeleton Shimmer Halus Khusus Saat Memuat SVG Goresan */
 .stroke-skeleton {
   width: 68%;
   height: 68%;
@@ -1744,56 +1789,47 @@ body.page-leaving .main-viewport {
    HOVER EFFECTS (HANYA PERANGKAT POINTER HALUS / DESKTOP)
    ========================================================================= */
 @media (hover: hover) {
-  .nav-back-circle:hover {
-    background: var(--pastel-matcha);
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0px 0px var(--shadow-color);
-  }
-  .nav-link:hover {
-    background: var(--pastel-amber);
-    border-color: var(--border-ink);
-    box-shadow: var(--shadow-hard-sm);
-    color: var(--ink-badge);
-    transform: translate(-1px, -1px);
-  }
-  .theme-toggle-btn:hover {
-    background: var(--pastel-sky);
-    transform: translate(1px, 1px);
-    box-shadow: 1px 1px 0px 0px var(--shadow-color);
-  }
+  .nav-back-circle:hover,
+  .theme-toggle-btn:hover,
   .icon-btn:hover {
-    background: var(--pastel-amber);
-    transform: translate(1px, 1px);
+    transform: translate(1.5px, 1.5px);
     box-shadow: 1px 1px 0px 0px var(--shadow-color);
+  }
+  .logo:hover {
+    opacity: 0.8;
+  }
+  .nav-link:not(.active):hover {
+    background: var(--surface-alt);
+    color: var(--ink);
   }
   .seg-btn:hover {
     color: var(--ink);
   }
   .search-item:hover {
-    background: var(--pastel-matcha);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
   }
   .btn:hover:not(:disabled) {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0px 0px var(--shadow-color);
   }
   .kana-box:hover:not(.kana-empty) {
-    background: var(--pastel-matcha);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
     transform: translate(-2px, -2px);
     box-shadow: 4px 4px 0px 0px var(--shadow-color);
   }
   .kana-box:hover:not(.kana-empty) .kana-char,
   .kana-box:hover:not(.kana-empty) .kana-romaji {
-    color: var(--ink-badge);
+    color: #111111;
   }
   .prompt-char:hover {
     transform: translate(-2px, -2px);
     box-shadow: var(--shadow-hard-lg);
   }
   .quiz-radio-option:hover:not(.disabled) {
-    background: var(--pastel-amber);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0px 0px var(--shadow-color);
   }
@@ -1807,7 +1843,7 @@ body.page-leaving .main-viewport {
   .vocab-row:hover .vocab-col-word,
   .vocab-row:hover .vocab-col-romaji,
   .vocab-row:hover .vocab-col-meaning {
-    color: var(--ink-badge);
+    color: #111111;
   }
   .intro-char-box:hover {
     transform: scale(1.02);
@@ -1819,19 +1855,15 @@ body.page-leaving .main-viewport {
   }
   .stroke-legend-pill:hover {
     transform: translateY(-1px);
-    background: var(--pastel-matcha);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
   }
 }
 
 /* =========================================================================
-   RESPONSIVE BREAKPOINTS
+   RESPONSIVE BREAKPOINTS (HEADBAR 1 BARIS + SPACE LEGA DI HP)
    ========================================================================= */
 @media (max-width: 820px) {
-  .nav-crumb {
-    display: none;
-  }
-
   .quiz-stage {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1857,37 +1889,67 @@ body.page-leaving .main-viewport {
 
 @media (max-width: 640px) {
   .fixed-topbar {
-    top: 10px;
-    margin-top: 10px;
-    padding: 0 10px;
+    top: 12px;
+    margin-top: 12px;
+    padding: 0 12px;
   }
 
   .topbar-capsule {
-    padding: 6px 10px;
-    gap: 6px;
+    padding: 7px 10px;
+    gap: 8px;
   }
 
   .fixed-topbar.is-scrolled .topbar-capsule {
-    padding: 5px 10px;
-  }
-
-  .logo {
-    display: none;
+    padding: 6px 10px;
   }
 
   .nav-back-circle,
   .theme-toggle-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+
+  .logo-icon-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .logo-icon-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .logo-word {
+    font-size: 1.38rem;
+  }
+
+  /* Space Lega antara Headbar & Navigasi Kana Dojo di HP */
+  .main-viewport {
+    padding: 22px 12px 48px;
+  }
+
+  .kana-nav-bar {
+    margin-bottom: 18px;
+  }
+
+  .main-nav {
+    width: 100%;
+    max-width: 380px;
+    justify-content: space-between;
   }
 
   .nav-link {
-    padding: 7px 11px;
+    flex: 1;
+    padding: 7px 10px;
     font-size: 0.78rem;
-  }
-
-  .main-viewport {
-    padding: 16px 10px 48px;
+    text-align: center;
   }
 
   .search-box {
@@ -1950,6 +2012,16 @@ body.page-leaving .main-viewport {
 
   .modal-char-QuickNav .btn {
     flex: 1;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo-icon-badge {
+    width: 26px;
+    height: 26px;
+  }
+  .logo-word {
+    font-size: 1.2rem;
   }
 }
 

@@ -12,7 +12,8 @@
 }
 
 /* =========================================================================
-   NAKAMAGAKKOU — UNIFIED 8-BLOCK BENTO + JFT + LIGHTWEIGHT LOADER
+   NAKAMAGAKKOU — 8-BLOCK BENTO NEO-BRUTALISM MINIMALIS & ELEGAN
+   Headbar Kapsul (Brand di Tengah) · Filter Semua & Aktif di Bawah Headbar
    ========================================================================= */
 :root {
   --bg: #FDFBF7;
@@ -21,30 +22,33 @@
   --surface-soft: #F6F3EC;
   --ink: #111111;
   --ink-badge: #111111;
-  --dim: #5A5A5A;
-  --dot-grid: #1111111a;
-  --dashed-line: #DEDAD0;
+  --dim: #5A5E66;
+  --dot-grid: #11111116;
+  --dashed-line: #E2DDD3;
 
-  /* Palet Kategori 8 Blok Neo-Brutalism */
-  --c-matcha: #DCFCE7;
-  --c-sky: #E0F2FE;
-  --c-amber: #FEF3C7;
-  --c-lavender: #E9D5FF;
-  --c-rose: #FFE4E6;
-  --c-teal: #CCFBF1;
-  --c-peach: #FFEDD5;
-  --c-lime: #ECFCCB;
-  --green-brand: #15803D;
+  /* Kuning Utama (Tegas & Konsisten) */
+  --bar-amber: #FDE047;
+  --c-amber: #FEF08A;
 
-  /* Border & Hard Shadows */
+  /* Palet Kategori 8 Blok: Pucat / Pale Pastel di Mode Cerah */
+  --c-matcha: #EAF8EE;
+  --c-sky: #EBF5FE;
+  --c-lavender: #F3EEFF;
+  --c-rose: #FFECEF;
+  --c-teal: #E6FAF6;
+  --c-peach: #FFF3E6;
+  --c-lime: #F3FCE6;
+  --green-brand: #3A7652;
+
+  /* Border & Hard Shadows (Neo-Brutalism) */
   --border-color: #111111;
   --shadow-color: #111111;
-  --border: 2.5px solid var(--border-color);
+  --border: 2px solid var(--border-color);
   --border-sm: 2px solid var(--border-color);
-  --shadow: 5px 5px 0px 0px var(--shadow-color);
+  --shadow: 4px 4px 0px 0px var(--shadow-color);
   --shadow-sm: 3px 3px 0px 0px var(--shadow-color);
-  --shadow-hover: 8px 8px 0px 0px var(--shadow-color);
-  --shadow-lg: 8px 8px 0px 0px var(--shadow-color);
+  --shadow-hover: 7px 7px 0px 0px var(--shadow-color);
+  --shadow-lg: 6px 6px 0px 0px var(--shadow-color);
 
   --radius-card: 24px;
   --radius-icon: 16px;
@@ -61,14 +65,16 @@ html[data-theme="dark"] {
   --surface-glass: rgba(26, 29, 36, 0.9);
   --surface-soft: #222630;
   --ink: #F3F4F6;
-  --ink-badge: #111111;
+  --ink-badge: #0F1115;
   --dim: #9CA3AF;
-  --dot-grid: #ffffff14;
+  --dot-grid: #ffffff12;
   --dashed-line: #2E3440;
+
+  --bar-amber: #FDE047;
+  --c-amber: #FDE047;
 
   --c-matcha: #86EFAC;
   --c-sky: #7DD3FC;
-  --c-amber: #FDE047;
   --c-lavender: #D8B4FE;
   --c-rose: #FDA4AF;
   --c-teal: #5EEAD4;
@@ -126,12 +132,12 @@ body.cinema-mode {
 }
 
 :focus-visible {
-  outline: 3px solid var(--green-brand);
+  outline: 3px solid var(--bar-amber);
   outline-offset: 2px;
 }
 
 /* =========================================================================
-   LOADING RINGAN & LUCU (PURE CSS + SVG)
+   LOADING RINGAN & LUCU
    ========================================================================= */
 .entry-loader {
   position: fixed;
@@ -162,7 +168,7 @@ body.cinema-mode {
   width: 74px;
   height: 74px;
   border-radius: 22px;
-  background: #FDE047;
+  background: var(--bar-amber);
   border: 2.5px solid var(--border-color);
   box-shadow: var(--shadow);
   display: grid;
@@ -227,24 +233,21 @@ body.cinema-mode {
   0%, 100% { transform: translateY(0) scaleX(1.04) scaleY(0.96); }
   45% { transform: translateY(-13px) scaleX(0.96) scaleY(1.05); }
 }
-
 @keyframes shadowPulse {
   0%, 100% { transform: scaleX(1.05); opacity: 0.2; }
   45% { transform: scaleX(0.72); opacity: 0.08; }
 }
-
 @keyframes mascotBlink {
   0%, 42%, 52%, 100% { transform: scaleY(1); }
   47% { transform: scaleY(0.15); }
 }
-
 @keyframes dotHop {
   0%, 100% { transform: translateY(0); opacity: 0.45; }
   50% { transform: translateY(-4px); opacity: 1; }
 }
 
 /* =========================================================================
-   AMBIENT SUBTLE GLOW (RINGAN UNTUK GPU)
+   AMBIENT SUBTLE GLOW
    ========================================================================= */
 .sun {
   position: fixed;
@@ -256,16 +259,16 @@ body.cinema-mode {
   margin: -26vmin 0 0 -26vmin;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(254, 243, 199, 0.55), transparent 68%);
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.22), transparent 68%);
   filter: blur(32px);
   transition: transform 0.4s var(--ease), background 0.3s ease;
 }
 html[data-theme="dark"] .sun {
-  background: radial-gradient(circle, rgba(34, 197, 94, 0.1), rgba(56, 189, 248, 0.04), transparent 68%);
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.06), rgba(74, 222, 128, 0.03), transparent 68%);
 }
 
 /* =========================================================================
-   TOPBAR KAPSUL NEO-BRUTALISM (TERISI, SEIMBANG & SHRINK ON SCROLL)
+   TOPBAR KAPSUL NEO-BRUTALISM (BRAND DI TENGAH, TOMBOL LINGKARAN KUNING)
    ========================================================================= */
 .fixed-topbar {
   position: fixed;
@@ -280,7 +283,7 @@ html[data-theme="dark"] .sun {
 }
 
 .fixed-topbar.is-scrolled {
-  transform: translate3d(0, -6px, 0);
+  transform: translate3d(0, -5px, 0);
 }
 
 .topbar-capsule {
@@ -288,12 +291,11 @@ html[data-theme="dark"] .sun {
   max-width: 1120px;
   margin: 0 auto;
   padding: 9px 14px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px;
-  border-radius: 20px;
+  border-radius: 999px;
   background: var(--surface);
   border: var(--border);
   box-shadow: var(--shadow);
@@ -312,54 +314,111 @@ html[data-theme="dark"] .sun {
   display: flex;
   align-items: center;
   gap: 10px;
+  justify-self: start;
   min-width: 0;
 }
 
-.nav-back-circle {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  min-height: 42px;
-  border-radius: 12px;
+.topbar-brand-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  min-width: 0;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: end;
+  flex-shrink: 0;
+}
+
+/* Tombol Back, Suara & Tema: Lingkaran Kuning Neo-Brutalism */
+.nav-back-circle,
+.sound-toggle-btn,
+.theme-toggle-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--ink-badge);
-  background: var(--c-amber);
+  background: var(--bar-amber);
+  color: #111111;
   border: var(--border-sm);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease, opacity 0.14s ease;
 }
-.nav-back-circle:active {
-  transform: translate(2px, 2px) scale(0.97);
+
+.nav-back-circle:active,
+.sound-toggle-btn:active,
+.theme-toggle-btn:active {
+  transform: translate(2px, 2px) scale(0.96);
   box-shadow: none;
 }
 
+.sound-toggle-btn .icon-sound-off { display: none; }
+.sound-toggle-btn.is-muted {
+  background: var(--surface-soft);
+  color: var(--dim);
+}
+.sound-toggle-btn.is-muted .icon-sound-on { display: none; }
+.sound-toggle-btn.is-muted .icon-sound-off { display: block; }
+
+.theme-toggle-btn .icon-sun { display: none; }
+.theme-toggle-btn .icon-moon { display: block; }
+html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
+
+/* Brand Nakama Gakkou — Ikon Torii + Serif Elegan di Tengah */
 .logo {
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   text-decoration: none;
   color: var(--ink);
-  min-height: 42px;
+  min-height: 40px;
   border-radius: 10px;
   transition: opacity 0.15s ease;
 }
 .logo:active {
   opacity: 0.78;
 }
+
+.logo-icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--bar-amber);
+  color: #111111;
+  border: var(--border-sm);
+  box-shadow: 2px 2px 0px var(--shadow-color);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
 .logo-word {
-  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.38rem, 2.6vw, 1.72rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: 0.015em;
+  line-height: 1;
   white-space: nowrap;
+  color: var(--ink);
 }
 .logo-word b {
-  color: var(--green-brand);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--ink);
 }
 
 .nav-crumb {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 700;
   padding: 4px 12px;
   border-radius: 99px;
@@ -369,23 +428,75 @@ html[data-theme="dark"] .sun {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 180px;
+  max-width: 150px;
 }
 
-/* Tengah: Filter Pills */
-.topbar-center {
+.chapter-trigger-btn {
+  min-height: 40px;
+  background: var(--bar-amber);
+  color: #111111;
+  border: var(--border-sm);
+  box-shadow: var(--shadow-sm);
+  padding: 5px 10px 5px 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
+}
+.chapter-trigger-btn:active {
+  transform: translate(2px, 2px) scale(0.97);
+  box-shadow: none;
+}
+.trigger-label { font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
+.trigger-icon-wrap {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid #111111;
+  color: #111111;
+  display: grid;
+  place-items: center;
+}
+
+/* =========================================================================
+   MAIN LAYOUT & FILTER SEMUA / AKTIF (DI BAWAH HEADBAR)
+   ========================================================================= */
+main {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 106px 20px 44px;
+}
+
+.view {
+  display: none;
+  width: 100%;
+}
+.view.active {
+  display: block;
+}
+
+.main-filter-bar {
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 22px;
 }
 
 .filter-pills {
   display: inline-flex;
   align-items: center;
-  background: var(--bg);
+  background: var(--surface);
   border: var(--border-sm);
-  border-radius: 12px;
-  padding: 3px;
+  box-shadow: var(--shadow-sm);
+  border-radius: 999px;
+  padding: 4px;
   gap: 4px;
 }
 
@@ -395,14 +506,14 @@ html[data-theme="dark"] .sun {
   justify-content: center;
   gap: 6px;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--ink);
   background: transparent;
   border: 2px solid transparent;
-  padding: 5px 12px;
-  min-height: 34px;
-  border-radius: 8px;
+  padding: 6px 16px;
+  min-height: 36px;
+  border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.12s var(--ease), background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
@@ -411,8 +522,8 @@ html[data-theme="dark"] .sun {
   transform: scale(0.96);
 }
 .filter-pill.active {
-  background: var(--c-matcha);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border-color: var(--border-color);
   box-shadow: 2px 2px 0px 0px var(--shadow-color);
 }
@@ -420,7 +531,7 @@ html[data-theme="dark"] .sun {
 .pill-count {
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border-radius: 99px;
   background: var(--surface-soft);
   color: var(--dim);
@@ -433,119 +544,8 @@ html[data-theme="dark"] .sun {
   border-color: #111111;
 }
 
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
-/* Tombol Suara Efek Klik */
-.sound-toggle-btn {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  min-height: 42px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--c-sky);
-  color: var(--ink-badge);
-  border: var(--border-sm);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
-}
-.sound-toggle-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
-  box-shadow: none;
-}
-.sound-toggle-btn .icon-sound-off { display: none; }
-.sound-toggle-btn.is-muted {
-  background: var(--surface-soft);
-  color: var(--dim);
-}
-.sound-toggle-btn.is-muted .icon-sound-on { display: none; }
-.sound-toggle-btn.is-muted .icon-sound-off { display: block; }
-
-.theme-toggle-btn {
-  width: 42px;
-  height: 42px;
-  min-width: 42px;
-  min-height: 42px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: var(--c-lavender);
-  color: var(--ink-badge);
-  border: var(--border-sm);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
-}
-.theme-toggle-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
-  box-shadow: none;
-}
-.theme-toggle-btn .icon-sun { display: none; }
-.theme-toggle-btn .icon-moon { display: block; }
-html[data-theme="dark"] .theme-toggle-btn { background: var(--c-amber); }
-html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
-html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
-
-.chapter-trigger-btn {
-  min-height: 42px;
-  background: var(--c-matcha);
-  color: var(--ink-badge);
-  border: var(--border-sm);
-  box-shadow: var(--shadow-sm);
-  padding: 6px 12px 6px 14px;
-  border-radius: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-family: inherit;
-  transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease), background-color 0.14s ease;
-}
-.chapter-trigger-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
-  box-shadow: none;
-}
-.trigger-label { font-size: 0.92rem; font-weight: 700; white-space: nowrap; }
-.trigger-icon-wrap {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #FFFFFF;
-  border: 2px solid var(--ink-badge);
-  color: var(--ink-badge);
-  display: grid;
-  place-items: center;
-}
-
 /* =========================================================================
-   MAIN LAYOUT & VIEW SWITCHING (INSTAN TANPA TRANSISI IN/OUT)
-   ========================================================================= */
-main {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 96px 20px 40px;
-}
-
-.view {
-  display: none;
-  width: 100%;
-}
-.view.active {
-  display: block;
-}
-
-/* =========================================================================
-   BENTO GRID 8 BLOK & SPOTLIGHT CARDS
+   BENTO GRID 8 BLOK & SPOTLIGHT CARDS (NEO-BRUTALISM CLEAN)
    ========================================================================= */
 .bento-grid {
   display: grid;
@@ -584,7 +584,7 @@ main {
   background: var(--surface);
   border: var(--border);
   border-radius: var(--radius-card);
-  min-height: 225px;
+  min-height: 222px;
   padding: 20px;
   box-shadow: var(--shadow);
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.2s var(--ease), background-color 0.24s ease;
@@ -618,9 +618,9 @@ main {
 
 /* Kartu Terkunci */
 .neo-card.is-locked {
-  opacity: 0.62;
+  opacity: 0.6;
   cursor: not-allowed;
-  filter: grayscale(0.25);
+  filter: grayscale(0.22);
 }
 .neo-card.is-locked .card-index::after {
   content: " • SEGERA";
@@ -640,21 +640,21 @@ main {
   position: relative;
   z-index: 1;
   align-self: flex-start;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 99px;
   background: var(--accent);
   color: var(--ink-badge);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid var(--border-color);
 }
 
 .icon-box {
   position: relative;
   z-index: 1;
-  width: 76px;
-  height: 76px;
+  width: 74px;
+  height: 74px;
   margin: 12px auto;
   border-radius: var(--radius-icon);
   background: var(--accent);
@@ -665,8 +665,8 @@ main {
   transition: transform 0.22s var(--ease), box-shadow 0.2s var(--ease);
 }
 .icon-box svg {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   color: var(--ink-badge);
 }
 
@@ -682,7 +682,7 @@ main {
 }
 
 .card-title {
-  font-size: clamp(1.12rem, 2vw, 1.28rem);
+  font-size: clamp(1.1rem, 2vw, 1.26rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -693,7 +693,7 @@ main {
   height: 36px;
   min-width: 36px;
   min-height: 36px;
-  border-radius: 10px;
+  border-radius: 50%;
   background: var(--bg);
   color: var(--ink);
   border: 2px solid var(--border-color);
@@ -703,41 +703,31 @@ main {
   transition: transform 0.2s var(--ease), background-color 0.18s ease, color 0.18s ease;
 }
 .card-arrow svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Efek Hover Hanya untuk Perangkat Pointer Halus */
 @media (hover: hover) {
-  .nav-back-circle:hover {
-    background: var(--c-matcha);
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px 0px var(--shadow-color);
+  .nav-back-circle:hover,
+  .sound-toggle-btn:hover,
+  .theme-toggle-btn:hover,
+  .chapter-trigger-btn:hover {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-color);
+  }
+  .logo:hover {
+    opacity: 0.8;
   }
   .filter-pill:not(.active):hover {
-    background: var(--surface);
-  }
-  .sound-toggle-btn:hover {
-    background: var(--c-amber);
-    color: var(--ink-badge);
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px 0px var(--shadow-color);
-  }
-  .theme-toggle-btn:hover {
-    background: var(--c-sky);
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px 0px var(--shadow-color);
-  }
-  .chapter-trigger-btn:hover {
-    background: var(--c-amber);
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px 0px var(--shadow-color);
+    background: var(--surface-soft);
   }
   .neo-card:not(.is-locked):hover {
+    transform: translate(-1.5px, -1.5px);
     box-shadow: var(--shadow-hover);
   }
   .neo-card:not(.is-locked):hover::before {
-    opacity: 0.26;
+    opacity: 0.34;
   }
   html[data-theme="dark"] .neo-card:not(.is-locked):hover::before {
     opacity: 0.12;
@@ -746,25 +736,25 @@ main {
     transform: scale(1.05) rotate(-2deg);
   }
   .neo-card:not(.is-locked):hover .card-arrow {
-    background: var(--accent);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
     transform: translate(2px, -2px);
   }
   .jft-cta-btn:hover {
-    background: var(--c-amber);
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0px 0px var(--shadow-color);
+    background: var(--bar-amber);
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-color);
   }
 }
 
-/* Touch & Press Feedback di Desktop dan Mobile */
+/* Touch & Press Feedback */
 .neo-card:not(.is-locked):active {
   transform: translate(2px, 2px) scale(0.985) !important;
   box-shadow: 2px 2px 0px 0px var(--shadow-color) !important;
 }
 .neo-card:not(.is-locked):active .card-arrow {
-  background: var(--accent);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
 }
 
 /* =========================================================================
@@ -797,8 +787,8 @@ main {
   letter-spacing: 0.06em;
   padding: 4px 12px;
   border-radius: 99px;
-  background: var(--c-lime);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: 2px solid var(--border-color);
 }
 
@@ -837,7 +827,7 @@ main {
   gap: 10px;
 }
 .jft-module-card.active-module {
-  outline: 3px solid var(--green-brand);
+  outline: 3px solid var(--bar-amber);
   outline-offset: 2px;
 }
 
@@ -889,8 +879,8 @@ main {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  background: var(--c-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: 2px solid var(--border-color);
   padding: 2px 10px;
   border-radius: 99px;
@@ -907,10 +897,10 @@ main {
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  background: var(--c-matcha);
-  color: var(--ink-badge);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--bar-amber);
+  color: #111111;
   border: var(--border-sm);
   box-shadow: var(--shadow-sm);
   text-decoration: none;
@@ -947,7 +937,7 @@ main {
 }
 
 /* =========================================================================
-   SLIDER CAROUSEL KARTU BAB (TETAP UTUH)
+   SLIDER CAROUSEL KARTU BAB
    ========================================================================= */
 .flashcard-stage {
   position: relative;
@@ -964,7 +954,7 @@ main {
   height: 52px;
   min-width: 48px;
   min-height: 48px;
-  border-radius: 16px;
+  border-radius: 50%;
   z-index: 25;
   background: var(--surface);
   border: var(--border);
@@ -1122,7 +1112,7 @@ main {
 .action-icon-circle {
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: 50%;
   background: var(--bg);
   color: var(--ink);
   display: grid;
@@ -1133,8 +1123,8 @@ main {
 
 @media (hover: hover) {
   .nav-arrow-btn:hover {
-    background: var(--c-amber);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
     transform: translate(2px, 2px);
     box-shadow: var(--shadow-sm);
   }
@@ -1153,8 +1143,8 @@ main {
     transform: scale(1.05) rotate(-2deg);
   }
   .chapter-flashcard.active:hover .action-icon-circle {
-    background: var(--card-accent);
-    color: var(--ink-badge);
+    background: var(--bar-amber);
+    color: #111111;
     transform: translate(2px, -2px);
   }
 }
@@ -1167,6 +1157,8 @@ main {
   inset: 0;
   z-index: 100;
   background: rgba(10, 11, 14, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1204,6 +1196,8 @@ main {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--dashed-line);
 }
 
 .modal-tag {
@@ -1211,8 +1205,8 @@ main {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  background: var(--c-amber);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   border: 2px solid var(--border-color);
   padding: 2px 10px;
   border-radius: 99px;
@@ -1220,28 +1214,30 @@ main {
 }
 
 .modal-title {
-  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.45rem, 3vw, 1.8rem);
   font-weight: 700;
   color: var(--ink);
+  line-height: 1.05;
 }
 
 .modal-close-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
   border: var(--border-sm);
   box-shadow: var(--shadow-sm);
-  background: var(--c-rose);
-  color: var(--ink-badge);
+  background: var(--bar-amber);
+  color: #111111;
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease);
 }
 .modal-close-btn:active {
-  transform: translate(2px, 2px) scale(0.97);
+  transform: translate(2px, 2px) scale(0.96);
   box-shadow: none;
 }
 
@@ -1276,17 +1272,17 @@ main {
 
 @media (hover: hover) {
   .modal-close-btn:hover {
-    transform: translate(1px, 1px);
+    transform: translate(1.5px, 1.5px);
     box-shadow: 1px 1px 0px 0px var(--shadow-color);
   }
   .chapter-grid-item:hover {
-    background: var(--c-amber);
+    background: var(--bar-amber);
     transform: translate(1px, 1px);
     box-shadow: 2px 2px 0px 0px var(--shadow-color);
   }
   .chapter-grid-item:hover .cgi-num,
   .chapter-grid-item:hover .cgi-label {
-    color: var(--ink-badge);
+    color: #111111;
   }
 }
 
@@ -1305,17 +1301,17 @@ main {
 }
 
 .chapter-grid-item.active {
-  background: var(--c-matcha);
-  box-shadow: inset 0 0 0 1px var(--ink-badge);
+  background: var(--bar-amber);
+  box-shadow: inset 0 0 0 1px #111111;
   transform: translate(2px, 2px);
 }
 .chapter-grid-item.active .cgi-num,
 .chapter-grid-item.active .cgi-label {
-  color: var(--ink-badge);
+  color: #111111;
 }
 
 /* =========================================================================
-   RESPONSIVE DESIGN BREAKPOINTS
+   RESPONSIVE DESIGN BREAKPOINTS (HEADBAR SATU BARIS + SPACE LEGA DI HP)
    ========================================================================= */
 @media (max-width: 1024px) {
   .grid-8 {
@@ -1331,24 +1327,14 @@ main {
 
 @media (max-width: 768px) {
   .fixed-topbar { padding: 0 14px; top: 12px; }
-  .topbar-capsule { padding: 8px 12px; border-radius: 16px; gap: 8px; }
+  .topbar-capsule { padding: 8px 12px; gap: 8px; }
   .fixed-topbar.is-scrolled .topbar-capsule { padding: 6px 12px; }
 
-  .topbar-center {
-    order: 3;
-    width: 100%;
-    padding-top: 8px;
-    border-top: 2px dashed var(--dashed-line);
-  }
-  .filter-pills {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .filter-pill {
-    flex: 1;
-  }
+  main { padding: 98px 14px 36px; }
 
-  main { padding: 146px 14px 32px; }
+  .main-filter-bar {
+    margin-bottom: 18px;
+  }
 
   .grid-8,
   .grid-6,
@@ -1386,22 +1372,66 @@ main {
   body.cinema-mode {
     overflow-y: auto;
   }
+
+  .fixed-topbar {
+    top: 12px;
+    padding: 0 12px;
+  }
+  .topbar-capsule {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+
+  /* Space lega antara headbar dan filter/menu di HP */
   main {
-    padding: 140px 14px 28px;
+    padding: 96px 14px 32px;
   }
 
   .sound-toggle-btn,
   .theme-toggle-btn,
   .nav-back-circle {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    min-height: 38px;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
   }
 
+  .topbar-right {
+    gap: 7px;
+  }
+
+  .logo {
+    gap: 7px;
+  }
+  .logo-icon-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+  }
+  .logo-icon-badge svg {
+    width: 15px;
+    height: 15px;
+  }
+  .logo-word {
+    font-size: 1.32rem;
+  }
+
+  .nav-crumb {
+    display: none !important;
+  }
+
+  .main-filter-bar {
+    margin-bottom: 16px;
+  }
+  .filter-pills {
+    width: 100%;
+    max-width: 320px;
+    justify-content: space-between;
+  }
   .filter-pill {
-    font-size: 0.78rem;
-    padding: 5px 8px;
+    flex: 1;
+    font-size: 0.8rem;
+    padding: 5px 10px;
   }
 
   .grid-8 {
@@ -1451,7 +1481,6 @@ main {
     height: 32px;
     min-width: 32px;
     min-height: 32px;
-    border-radius: 9px;
   }
 
   #viewKanji .neo-card,
@@ -1499,14 +1528,8 @@ main {
     justify-content: center;
   }
 
-  .nav-crumb {
-    max-width: 110px;
-    font-size: 0.74rem;
-    padding: 3px 9px;
-  }
-
   .flashcard-stage { gap: 8px; }
-  .nav-arrow-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 12px; }
+  .nav-arrow-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
   .carousel-container { height: 350px; }
   .chapter-flashcard { width: 235px; height: 330px; padding: 18px; }
   .chapter-flashcard.prev,
@@ -1516,16 +1539,25 @@ main {
   .modal-sheet { padding: 18px 14px; }
 }
 
-@media (max-width: 350px) {
+@media (max-width: 360px) {
   .topbar-capsule {
-    padding: 7px 10px;
-    gap: 8px;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .sound-toggle-btn,
+  .theme-toggle-btn,
+  .nav-back-circle {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    min-height: 33px;
+  }
+  .logo-icon-badge {
+    width: 25px;
+    height: 25px;
   }
   .logo-word {
-    font-size: 0.98rem;
-  }
-  .nav-crumb {
-    display: none !important;
+    font-size: 1.15rem;
   }
   .grid-8 {
     grid-template-columns: 1fr;

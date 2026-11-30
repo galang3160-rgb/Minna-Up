@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+JP:wght@600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <script>
@@ -23,46 +23,45 @@
   <!-- AMBIENT SUBTLE GLOW -->
   <div class="sun" id="sun" aria-hidden="true"></div>
 
-  <!-- TOPBAR FLOATING PILL + SHRINK ON SCROLL -->
+  <!-- TOPBAR FLOATING PILL + NAMA & IKON DI TENGAH -->
   <header class="fixed-topbar" id="fixedTopbar">
     <div class="topbar-capsule">
 
-      <!-- Kiri: Tombol Back & Brand -->
+      <!-- Kiri: Tombol Back Lingkaran Kuning -->
       <div class="topbar-left">
         <a href="../../index.html" id="navBackBtn" class="nav-back-circle" title="Kembali ke Menu Utama" aria-label="Kembali ke Menu Utama">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M19 12H5M12 19l-7-7 7-7"/>
           </svg>
         </a>
-        <a href="index.html" class="logo" id="brandHomeLink">
-          <span class="logo-word">Nakama<b>Gakkou</b></span>
+      </div>
+
+      <!-- Tengah: Ikon Bilangan + Nakama Gakkou -->
+      <div class="topbar-brand-center">
+        <a href="index.html" class="logo" id="brandHomeLink" aria-label="Nakama Gakkou">
+          <span class="logo-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="7" x2="20" y2="7"/>
+              <line x1="4" y1="12" x2="20" y2="12"/>
+              <line x1="4" y1="17" x2="20" y2="17"/>
+              <circle cx="9" cy="7" r="2.2" fill="currentColor"/>
+              <circle cx="15" cy="12" r="2.2" fill="currentColor"/>
+              <circle cx="10" cy="17" r="2.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="logo-word">Nakama <b>Gakkou</b></span>
         </a>
       </div>
 
-      <!-- Tengah: Filter Kategori Topik -->
-      <div class="topbar-center">
-        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter Topik Angka">
-          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
-            Semua <span class="pill-count" id="countAll">20</span>
-          </button>
-          <button type="button" class="filter-pill" data-filter="waktu" role="tab" aria-selected="false">
-            Waktu <span class="pill-count" id="countWaktu">7</span>
-          </button>
-          <button type="button" class="filter-pill" data-filter="satuan" role="tab" aria-selected="false">
-            Satuan <span class="pill-count" id="countSatuan">13</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Kanan: Badge N5 & Mode Malam -->
+      <!-- Kanan: Badge N5 & Mode Malam Lingkaran Kuning -->
       <div class="topbar-right">
         <span class="nav-info-pill" aria-label="JLPT N5 Angka">N5 • 数字</span>
 
         <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Ganti Tema" title="Ganti Mode Siang/Malam">
-          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/>
             <line x1="12" y1="21" x2="12" y2="23"/>
@@ -92,27 +91,41 @@
         <h1 class="stage-title">Bilangan &amp; Satuan</h1>
       </div>
 
-      <!-- Kolom Pencarian -->
-      <div class="search-bar-wrap">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="7"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-          </span>
-          <input
-            type="search"
-            id="topicSearchInput"
-            class="search-input"
-            placeholder="Cari topik, satuan, atau kanji..."
-            autocomplete="off"
-            aria-label="Cari topik bilangan dan satuan"
-          >
-          <button type="button" id="searchClearBtn" class="search-clear-btn hidden" aria-label="Hapus pencarian" title="Hapus">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6L6 18M6 6l12 12"/>
-            </svg>
+      <!-- Kontrol Pencarian & Filter Topik -->
+      <div class="stage-controls">
+        <div class="search-bar-wrap">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="topicSearchInput"
+              class="search-input"
+              placeholder="Cari topik, satuan, atau kanji..."
+              autocomplete="off"
+              aria-label="Cari topik bilangan dan satuan"
+            >
+            <button type="button" id="searchClearBtn" class="search-clear-btn hidden" aria-label="Hapus pencarian" title="Hapus">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="filterPills" role="tablist" aria-label="Filter Topik Angka">
+          <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+            Semua <span class="pill-count" id="countAll">20</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="waktu" role="tab" aria-selected="false">
+            Waktu <span class="pill-count" id="countWaktu">7</span>
+          </button>
+          <button type="button" class="filter-pill" data-filter="satuan" role="tab" aria-selected="false">
+            Satuan <span class="pill-count" id="countSatuan">13</span>
           </button>
         </div>
       </div>

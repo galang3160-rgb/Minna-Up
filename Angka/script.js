@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: "Waktu",       path: "waktu",       group: "waktu",  jp: "時間",   furi: "じかん",   romaji: "jikan" }
   ];
 
-  // Ikon SVG Garis Minimalis (Bukan Emoji)
+  // Ikon SVG Garis Minimalis
   const SVG_ATTR = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
 
   const TOPIC_ICONS = {
@@ -67,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentFilter = 'all';
   let searchQuery = '';
 
-  // Cache jumlah kosakata agar tidak fetch berulang saat search/filter
   const countCache = {};
 
   // Elemen DOM
@@ -223,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resetSearchBtn.addEventListener('click', resetSearchAndFilter);
   }
 
-  // === 6. RENDER 20 KARTU TOPIK (MODERN PUTIH + IKON SVG + TOMBOL MULAI) ===
+  // === 6. RENDER 20 KARTU TOPIK ===
   function matchesSearch(item, q) {
     if (!q) return true;
     const haystack = `${item.title} ${item.path} ${item.jp} ${item.furi} ${item.romaji} ${item.group}`.toLowerCase();
@@ -278,7 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      // Feedback tekan instan di layar sentuh tanpa menghambat navigasi
       const clearPressed = () => card.classList.remove('is-pressed');
       card.addEventListener('touchstart', () => card.classList.add('is-pressed'), { passive: true });
       card.addEventListener('touchend', clearPressed, { passive: true });
@@ -292,6 +290,5 @@ document.addEventListener('DOMContentLoaded', () => {
     topicGrid.appendChild(frag);
   }
 
-  // Render awal langsung tanpa delay
   renderTopicGrid();
 });

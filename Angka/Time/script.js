@@ -1,8 +1,9 @@
 /**
- * NAKAMA GAKKOU — BILANGAN & SATUAN CLEAN FLASHCARD ENGINE
- * - Koneksi Tetap: data/${item.path}.json, localStorage 'nihonggo:selected_category', ?topik=, Modal 22 Kategori.
- * - Modal Topik di-upgrade dengan tampilan karakter/satuan Jepang + judul.
- * - Bottom Dock: Ikon saja + tooltip melayang responsif untuk touchscreen (tap/geser) & mouse.
+ * NAKAMA GAKKOU — BILANGAN & SATUAN FLASHCARD & QUIZ ENGINE
+ * - Koneksi Tetap: data/${item.path}.json, localStorage 'nihonggo:selected_category', ?topik=, 22 Kategori.
+ * - Pilihan Ganda: Mode pilihan jawaban (Arti / Kanji / Furigana) + Toggle Furigana Soal.
+ * - Mengetik: Toggle Furigana Soal langsung di kartu soal.
+ * - Progres Visual Kuis: Bar progres tanpa angka, responsif saat soal dijawab.
  * - Tema sinkron ('nakama_theme' & 'themeN5'), Audio Engine v2.2, Shortcut Keyboard, & Swipe HP/iPad.
  */
 
@@ -190,9 +191,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let audioOn = true;
   let vocabZoomRem = 3.6;
 
+  // State Flashcard
   let isKanjiVisible = true;
   let isFuriVisible = true;
   let isReversedCard = false;
+
+  // State Kuis (Pilihan Ganda & Mengetik)
+  let mcTarget = 'arti';        // 'arti' | 'kanji' | 'furigana'
+  let isQuizFuriVisible = true; // Kontrol Furigana soal di Pilihan Ganda & Mengetik
 
   let quizPool = [], qi = 0, qScore = 0, answered = false, runId = 0, loadId = 0;
 
@@ -619,12 +625,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if ($('dataNotice')) $('dataNotice').hidden = true;
   };
 
-  // ---------- MODAL PILIHAN KATEGORI (UPGRADED DENGAN KANJI/SATUAN) ----------
+  // ---------- MODAL PILIHAN KATEGORI (2 KOLOM + IKON KANJI) ----------
   const modalGrid = $('modalCategoryGrid');
   const categoryModal = $('categoryModal');
   const openModalBtn = $('openCategoryModal');
   const closeModalBtn = $('closeCategoryModal');
-  const currentCategoryDisplay = $('currentCategoryDisplay');
   const gridButtons = [];
 
   if (modalGrid) {
@@ -666,13 +671,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateCategoryUI() {
-    if (currentCategoryDisplay) currentCategoryDisplay.textContent = currentCategory.title;
+    if (openModalBtn) {
+      openModalBtn.title = `Pilih Topik (${currentCategory.title})`;
+      openModalBtn.setAttribute('aria-label', `Pilih Topik: ${currentCategory.title}`);
+    }
     gridButtons.forEach(btn => {
       btn.classList.toggle('active', btn.dataset.path === currentCategory.path);
     });
   }
 
-  // ---------- KONTROL KARTU: KANJI, FURIGANA, ARAH, ACAK ----------
+  // ---------- KONTROL KARTU FLASHCARD: KANJI, FURIGANA, ARAH, ACAK ----------
   function updateCardVisibilityUI() {
     const container = $('carouselContainer');
     if (container) {
@@ -730,6 +738,69 @@ document.addEventListener('DOMContentLoaded', () => {
   $('toggleFuriBtn')?.addEventListener('click', toggleFuriVisibility);
   $('swapDirectionBtn')?.addEventListener('click', toggleCardDirection);
   $('shuffleBtn')?.addEventListener('click', handleShuffleCards);
+
+  // ---------- KONTROL FURIGANA SOAL KUIS (PILIHAN GANDA & MENGETIK) ----------
+  function updateQuizFuriUI() {
+    const labelText = isQuizFuriVisible ? 'Furigana: ON' : 'Furigana: OFF';
+
+    const mcBtn = $('btnMcToggleFuri');
+    if (mcBtn) {
+      mcBtn.hidden = (mcTarget === 'furigana');
+      mcBtn.classList.toggle('bg-sky', isQuizFuriVisible);
+      mcBtn.classList.toggle('bg-surface', !isQuizFuriVisible);
+    }
+    if ($('mcFuriDot')) $('mcFuriDot').classList.toggle('is-off', !isQuizFuriVisible);
+    if ($('mcFuriLabel')) $('mcFuriLabel').textContent = labelText;
+
+    const typingBtn = $('btnTypingToggleFuri');
+    if (typingBtn) {
+      typingBtn.classList.toggle('bg-sky', isQuizFuriVisible);
+      typingBtn.classList.toggle('bg-surface', !isQuizFuriVisible);
+    }
+    if ($('typingFuriDot')) $('typingFuriDot').classList.toggle('is-off', !isQuizFuriVisible);
+    if ($('typingFuriLabel')) $('typingFuriLabel').textContent = labelText;
+  }
+
+  function toggleQuizFuri() {
+    isQuizFuriVisible = !isQuizFuriVisible;
+    updateQuizFuriUI();
+    playTone('pop');
+
+    if (quizPool[qi]) {
+      if (mode === 'mc') {
+        renderMcPrompt(quizPool[qi]);
+      } else if (mode === 'typing') {
+        renderTypingPrompt(quizPool[qi]);
+      }
+    }
+  }
+
+  $('btnMcToggleFuri')?.addEventListener('click', toggleQuizFuri);
+  $('btnTypingToggleFuri')?.addEventListener('click', toggleQuizFuri);
+  updateQuizFuriUI();
+
+  // ---------- PILIHAN TARGET JAWABAN PILIHAN GANDA (ARTI / KANJI / FURIGANA) ----------
+  const mcTargetButtons = Array.from(document.querySelectorAll('#mcTargetSelector .seg-btn'));
+
+  function setMcTarget(target) {
+    if (!['arti', 'kanji', 'furigana'].includes(target)) return;
+    if (mcTarget === target) return;
+    mcTarget = target;
+
+    mcTargetButtons.forEach(btn => {
+      const active = btn.dataset.mcTarget === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    updateQuizFuriUI();
+    playTone('pop');
+    if (mode === 'mc') startQuiz('mc');
+  }
+
+  mcTargetButtons.forEach(btn => {
+    btn.addEventListener('click', () => setMcTarget(btn.dataset.mcTarget));
+  });
 
   // ---------- PEMBANGUNAN ANTREAN AWAL (TANPA DUPLIKASI) ----------
   function buildQueueFromSelection(list) {
@@ -1267,14 +1338,62 @@ document.addEventListener('DOMContentLoaded', () => {
     if (muted) muted.style.display = audioOn ? 'none' : 'block';
   });
 
-  // ---------- SISTEM KUIS ----------
-  function renderQuizPrompt(q, mainEl, subEl) {
+  // ---------- SISTEM KUIS (PROGRES VISUAL + MODE ARTI / KANJI / FURIGANA + OFF FURIGANA) ----------
+  function setQuizProgress(completedCount = qi) {
+    const fill = $('quizProgressFill');
+    if (!fill) return;
+    const pct = quizPool.length ? Math.min(100, (completedCount / quizPool.length) * 100) : 0;
+    fill.style.width = `${pct}%`;
+  }
+
+  function renderMcPrompt(q) {
+    const mainEl = $('mcQuestionText');
+    const subEl = $('mcQuestionSub');
     if (!mainEl) return;
-    if (q.hasKanji && isKanjiVisible) {
+
+    if (mcTarget === 'arti') {
+      // Soal Jepang -> Pilih Arti
+      if (q.hasKanji) {
+        mainEl.textContent = q.kanji;
+        if (subEl) {
+          subEl.textContent = isQuizFuriVisible ? q.furigana : '';
+          subEl.hidden = !isQuizFuriVisible;
+        }
+      } else {
+        mainEl.textContent = q.furigana;
+        if (subEl) {
+          subEl.textContent = '';
+          subEl.hidden = true;
+        }
+      }
+    } else if (mcTarget === 'kanji') {
+      // Soal Arti -> Pilih Kanji (Furigana jadi petunjuk bacaan opsional bila kata punya Kanji)
+      mainEl.textContent = q.arti;
+      if (subEl) {
+        const showHint = isQuizFuriVisible && q.hasKanji;
+        subEl.textContent = showHint ? q.furigana : '';
+        subEl.hidden = !showHint;
+      }
+    } else {
+      // mcTarget === 'furigana': Soal Kanji (atau Arti jika kana-only) -> Pilih Furigana
+      mainEl.textContent = q.hasKanji ? q.kanji : q.arti;
+      if (subEl) {
+        subEl.textContent = '';
+        subEl.hidden = true;
+      }
+    }
+  }
+
+  function renderTypingPrompt(q) {
+    const mainEl = $('typingQuestionText');
+    const subEl = $('typingQuestionSub');
+    if (!mainEl) return;
+
+    if (q.hasKanji) {
       mainEl.textContent = q.kanji;
       if (subEl) {
-        subEl.textContent = isFuriVisible ? q.furigana : '';
-        subEl.hidden = !isFuriVisible;
+        subEl.textContent = isQuizFuriVisible ? q.furigana : '';
+        subEl.hidden = !isQuizFuriVisible;
       }
     } else {
       mainEl.textContent = q.furigana;
@@ -1283,6 +1402,12 @@ document.addEventListener('DOMContentLoaded', () => {
         subEl.hidden = true;
       }
     }
+  }
+
+  function getMcOptionLabel(item) {
+    if (mcTarget === 'kanji') return item.kanji;
+    if (mcTarget === 'furigana') return item.furigana;
+    return item.arti;
   }
 
   function startQuiz(type) {
@@ -1297,32 +1422,22 @@ document.addEventListener('DOMContentLoaded', () => {
     qScore = 0;
     answered = false;
 
-    if ($('quizTitle')) {
-      $('quizTitle').textContent = type === 'mc'
-        ? `Pilihan Ganda · ${currentCategory.title}`
-        : `Mengetik · ${currentCategory.title}`;
-    }
-    if ($('quizProgressFill')) $('quizProgressFill').style.width = '0%';
+    updateQuizFuriUI();
+    setQuizProgress(0);
 
     if (type === 'mc') runMC();
     else if (type === 'typing') runTyping();
   }
 
-  function setQuizProgress() {
-    if ($('quizProgressFill')) $('quizProgressFill').style.width = `${(qi / quizPool.length) * 100}%`;
-    if ($('quizCounter')) $('quizCounter').textContent = `Soal ${qi + 1} / ${quizPool.length}`;
-    if ($('quizScore')) $('quizScore').textContent = `Benar ${qScore}`;
-  }
-
   function showResult(score, total) {
     runId++;
-    if ($('quizProgressFill')) $('quizProgressFill').style.width = '100%';
+    setQuizProgress(total);
     if ($('mode-mc')) $('mode-mc').hidden = true;
     if ($('mode-typing')) $('mode-typing').hidden = true;
     if ($('mode-result')) $('mode-result').hidden = false;
 
     if ($('resultScore')) $('resultScore').textContent = `Skor: ${score} / ${total}`;
-    const pct = Math.round((score / total) * 100);
+    const pct = total ? Math.round((score / total) * 100) : 0;
     if ($('resultRing')) $('resultRing').style.setProperty('--pct', pct);
     if ($('resultPct')) $('resultPct').textContent = pct + '%';
 
@@ -1334,10 +1449,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return showResult(qScore, quizPool.length);
     }
 
-    setQuizProgress();
+    setQuizProgress(qi);
     answered = false;
     const q = quizPool[qi];
-    renderQuizPrompt(q, $('mcQuestionText'), $('mcQuestionSub'));
+    renderMcPrompt(q);
 
     if ($('mcFeedback')) {
       $('mcFeedback').textContent = '';
@@ -1345,19 +1460,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if ($('btnMcNext')) $('btnMcNext').disabled = true;
 
-    const wrongs = shuffle(rawChapterVocab.filter(v => v.id !== q.id && v.arti !== q.arti)).slice(0, 3);
+    const correctLabel = getMcOptionLabel(q);
+    const seenLabels = new Set([correctLabel]);
+    const wrongs = [];
+
+    for (const candidate of shuffle(rawChapterVocab)) {
+      if (wrongs.length >= 3) break;
+      if (candidate.id === q.id) continue;
+      const label = getMcOptionLabel(candidate);
+      if (!label || seenLabels.has(label)) continue;
+      seenLabels.add(label);
+      wrongs.push(candidate);
+    }
+
     const optionsBox = $('mcOptions');
     if (!optionsBox) return;
     optionsBox.innerHTML = '';
 
+    const isJapaneseOption = mcTarget === 'kanji' || mcTarget === 'furigana';
     const frag = document.createDocumentFragment();
+
     shuffle([q, ...wrongs]).forEach((item, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-mc-option';
+      btn.className = `btn-mc-option${isJapaneseOption ? ' furigana-font' : ''}`;
       btn.dataset.key = ['A', 'B', 'C', 'D'][i];
       btn.dataset.id = item.id;
-      btn.textContent = item.arti;
+      btn.textContent = getMcOptionLabel(item);
 
       btn.addEventListener('click', () => {
         if (answered) return;
@@ -1379,13 +1508,13 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           btn.classList.add('wrong');
           if ($('mcFeedback')) {
-            $('mcFeedback').textContent = `✕ Jawaban: ${q.arti}`;
+            $('mcFeedback').textContent = `✕ Jawaban: ${correctLabel}`;
             $('mcFeedback').classList.add('wrong');
           }
           playTone('wrong');
         }
 
-        if ($('quizScore')) $('quizScore').textContent = `Benar ${qScore}`;
+        setQuizProgress(qi + 1);
         if ($('btnMcNext')) {
           $('btnMcNext').disabled = false;
           $('btnMcNext').focus();
@@ -1409,10 +1538,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return showResult(qScore, quizPool.length);
     }
 
-    setQuizProgress();
+    setQuizProgress(qi);
     answered = false;
     const q = quizPool[qi];
-    renderQuizPrompt(q, $('typingQuestionText'), $('typingQuestionSub'));
+    renderTypingPrompt(q);
 
     if ($('typingFeedback')) {
       $('typingFeedback').textContent = '';
@@ -1468,7 +1597,7 @@ document.addEventListener('DOMContentLoaded', () => {
       playTone('wrong');
     }
 
-    if ($('quizScore')) $('quizScore').textContent = `Benar ${qScore}`;
+    setQuizProgress(qi + 1);
     if ($('btnTypingNext')) {
       $('btnTypingNext').disabled = false;
       $('btnTypingNext').focus();
@@ -1496,12 +1625,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (categoryModal && categoryModal.classList.contains('open')) return;
     if (e.target.matches('input, textarea, select') || e.target.isContentEditable) return;
 
-    if (e.code === 'KeyJ') {
+    if (e.code === 'KeyJ' && mode === 'carousel') {
       e.preventDefault();
       toggleKanjiVisibility();
     } else if (e.code === 'KeyF') {
       e.preventDefault();
-      toggleFuriVisibility();
+      if (mode === 'carousel') toggleFuriVisibility();
+      else if (mode === 'mc' || mode === 'typing') toggleQuizFuri();
     } else if (mode === 'carousel') {
       if (e.code === 'KeyB') {
         e.preventDefault();
@@ -1635,7 +1765,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (loaderText) loaderText.textContent = `Menyiapkan ${initialCat.title}`;
 
-  // Tunggu data siap & durasi minimal loading selesai, lalu tutup loader
   const minDelay = new Promise(resolve => setTimeout(resolve, LOADER_ENTRY_DURATION));
   Promise.all([changeCategory(initialCat), minDelay]).then(() => {
     hideLoader(false);

@@ -1,5 +1,6 @@
 /* =========================================================================
-   NakamaGakkou — Neo-Brutalist 3D Kana Dojo (Refined Motion & Performance)
+   NakamaGakkou — Neo-Brutalist 3D Kana Dojo
+   Sinkron Loader Maskot (#entryLoader) & Tema (nakama_theme / themeN5)
    ========================================================================= */
 
 const SET_ORDER = ["seion", "dakuon", "handakuon", "youon"];
@@ -25,6 +26,79 @@ function debounce(fn, wait = 120) {
     timer = setTimeout(() => fn(...args), wait);
   };
 }
+
+/* ===================== LOADING SCREEN RINGAN (MASUK & KELUAR) ===================== */
+const LOADER_ENTRY_DURATION = 900;
+const LOADER_NAV_DURATION = 450;
+
+const entryLoader = document.getElementById("entryLoader");
+const loaderText = document.getElementById("loaderText");
+let isNavigatingOut = false;
+let navOutTimer = null;
+
+function showLoader(label = "Kana Dojo") {
+  if (!entryLoader) return;
+  if (loaderText) loaderText.textContent = label;
+  entryLoader.style.display = "grid";
+  entryLoader.classList.remove("is-done");
+}
+
+function hideLoader(immediate = false) {
+  if (!entryLoader) return;
+  entryLoader.classList.add("is-done");
+  if (immediate) {
+    entryLoader.style.display = "none";
+  } else {
+    setTimeout(() => {
+      if (entryLoader.classList.contains("is-done")) {
+        entryLoader.style.display = "none";
+      }
+    }, 240);
+  }
+}
+
+function restoreFromCache() {
+  clearTimeout(navOutTimer);
+  isNavigatingOut = false;
+  hideLoader(true);
+}
+
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) restoreFromCache();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && isNavigatingOut) {
+    restoreFromCache();
+  }
+});
+
+function navigateWithLoader(targetUrl, labelText = "Kembali") {
+  if (!targetUrl || isNavigatingOut) return;
+  isNavigatingOut = true;
+  clearTimeout(navOutTimer);
+
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+
+  playPopSound(520, 280);
+  showLoader(labelText);
+
+  navOutTimer = setTimeout(() => {
+    window.location.href = encodeURI(targetUrl);
+    setTimeout(restoreFromCache, 800);
+  }, LOADER_NAV_DURATION);
+}
+
+["backToMainWebBtn", "brandHomeLink"].forEach(id => {
+  const el = document.getElementById(id);
+  el?.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    navigateWithLoader(el.getAttribute("href"), "Kembali");
+  });
+});
 
 /* ===================== NAVBAR SHRINK ON SCROLL (PASSIVE + RAF) ===================== */
 const fixedTopbar = document.getElementById("fixedTopbar");
@@ -65,8 +139,10 @@ function playPopSound(freqStart = 580, freqEnd = 290) {
 }
 
 function initTheme() {
-  const savedTheme = localStorage.getItem("nakama_theme") || "light";
-  document.documentElement.setAttribute("data-theme", savedTheme);
+  const savedTheme = localStorage.getItem("nakama_theme") || localStorage.getItem("themeN5");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const theme = savedTheme === "dark" || (!savedTheme && prefersDark) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", theme);
 }
 
 function toggleTheme() {
@@ -74,6 +150,7 @@ function toggleTheme() {
   const next = current === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("nakama_theme", next);
+  localStorage.setItem("themeN5", next);
   playPopSound();
 }
 
@@ -82,51 +159,6 @@ const themeToggleBtn = document.getElementById("themeToggleBtn");
 if (themeToggleBtn) {
   themeToggleBtn.addEventListener("click", toggleTheme);
 }
-
-/* ===================== TRANSISI KELUAR KE WEB UTAMA (SINKRON) ===================== */
-const pageTransition = document.getElementById("pageTransition");
-const ptLabel = document.getElementById("ptLabel");
-let isNavigatingOut = false;
-let navOutTimer = null;
-
-function restoreFromCache() {
-  clearTimeout(navOutTimer);
-  isNavigatingOut = false;
-  document.body.classList.remove("page-leaving");
-  pageTransition?.classList.remove("active");
-}
-
-window.addEventListener("pageshow", restoreFromCache);
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") restoreFromCache();
-});
-
-function smoothExitToMain(targetUrl, labelText = "Menu Utama") {
-  if (!targetUrl || isNavigatingOut) return;
-  isNavigatingOut = true;
-  clearTimeout(navOutTimer);
-  playPopSound(520, 280);
-
-  if (pageTransition) {
-    if (ptLabel) ptLabel.textContent = labelText;
-    pageTransition.classList.add("active");
-  }
-  document.body.classList.add("page-leaving");
-
-  navOutTimer = setTimeout(() => {
-    window.location.href = encodeURI(targetUrl);
-    setTimeout(restoreFromCache, 600);
-  }, 240);
-}
-
-["backToMainWebBtn", "brandHomeLink"].forEach(id => {
-  const el = document.getElementById(id);
-  el?.addEventListener("click", (e) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    smoothExitToMain(el.getAttribute("href"), "Menu Utama");
-  });
-});
 
 /* ===================== DATASET BAWAAN (FALLBACK) ===================== */
 const BUILTIN_CHARACTERS = [
@@ -1752,10 +1784,13 @@ document.getElementById("vocabAudioBtn")?.addEventListener("click", (e) => {
   if (vocabList[vocabIndex]) speak(vocabList[vocabIndex].word, e.currentTarget);
 });
 
-/* ===================== INISIALISASI (LANGSUNG TABEL KANA) ===================== */
+/* ===================== INISIALISASI (LANGSUNG TABEL KANA + LOADER) ===================== */
 async function init() {
+  const minDelay = new Promise(resolve => setTimeout(resolve, LOADER_ENTRY_DURATION));
   await loadData();
   showView("learn", { category: "hiragana", set: "seion", initial: true });
+  await minDelay;
+  hideLoader(false);
 }
 
 init();

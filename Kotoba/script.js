@@ -1,6 +1,6 @@
 /* =========================================================================
    NAKAMAGAKKOU — 2-STAGE MATERIAL & CHAPTER SELECTOR (N5 - N1)
-   Refined Motion, Lenis Smooth Scroll, Mobile & iPad Touch Drag
+   Loader Maskot Ringan (#entryLoader) · Lenis Smooth Scroll · Touch Drag
    ========================================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -124,19 +124,76 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const HOME_ICON_SVG = `
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-      <polyline points="9 22 9 12 15 12 15 22"/>
-    </svg>
-  `;
-
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isModifiedClick = e => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
 
+  // === LOADING SCREEN RINGAN (MASUK, BUKA BAB & KEMBALI) ===
+  const LOADER_ENTRY_DURATION = 750;
+  const LOADER_NAV_DURATION   = 450;
+
+  const entryLoader = document.getElementById('entryLoader');
+  const loaderText = document.getElementById('loaderText');
+  let isNavigating = false;
+  let navTimeout = null;
+
+  function showLoader(label = 'Menyiapkan Materi') {
+    if (!entryLoader) return;
+    if (loaderText) loaderText.textContent = label;
+    entryLoader.style.display = 'grid';
+    entryLoader.classList.remove('is-done');
+  }
+
+  function hideLoader(immediate = false) {
+    if (!entryLoader) return;
+    entryLoader.classList.add('is-done');
+    if (immediate) {
+      entryLoader.style.display = 'none';
+    } else {
+      setTimeout(() => {
+        if (entryLoader.classList.contains('is-done')) {
+          entryLoader.style.display = 'none';
+        }
+      }, 240);
+    }
+  }
+
+  function restoreFromCache() {
+    clearTimeout(navTimeout);
+    isNavigating = false;
+    hideLoader(true);
+    document.querySelectorAll('.card-launching, .sibling-dimmed').forEach(el => {
+      el.classList.remove('card-launching', 'sibling-dimmed');
+    });
+  }
+
+  function navigateWithLoader(targetUrl, labelText = 'Kembali') {
+    if (!targetUrl || targetUrl === '#' || isNavigating) return;
+    isNavigating = true;
+    clearTimeout(navTimeout);
+
+    showLoader(labelText);
+
+    navTimeout = setTimeout(() => {
+      window.location.href = encodeURI(targetUrl);
+      setTimeout(restoreFromCache, 800);
+    }, LOADER_NAV_DURATION);
+  }
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+      restoreFromCache();
+      initFromUrlOrStorage();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && isNavigating) {
+      restoreFromCache();
+    }
+  });
+
   // === LENIS SMOOTH SCROLL (RINGAN, NATIVE TOUCH DI HP/IPAD, SAFE LIFECYCLE) ===
   let lenis = null;
-  let lenisRafId = null;
 
   if (!reduceMotion && typeof window.Lenis === 'function') {
     lenis = new window.Lenis({
@@ -148,9 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function lenisRaf(time) {
       lenis.raf(time);
-      lenisRafId = requestAnimationFrame(lenisRaf);
+      requestAnimationFrame(lenisRaf);
     }
-    lenisRafId = requestAnimationFrame(lenisRaf);
+    requestAnimationFrame(lenisRaf);
   }
 
   // === NAVBAR SHRINK ON SCROLL (PASSIVE + RAF) ===
@@ -201,15 +258,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let cards = [];
   let gridItems = [];
   let jumpPills = [];
-  let isNavigating = false;
-  let navTimeout = null;
   let stageTimer = null;
 
   // Elemen DOM
-  const pageTransition = document.getElementById('pageTransition');
-  const ptIconBox = document.getElementById('ptIconBox');
-  const ptLabel = document.getElementById('ptLabel');
-
   const bookSelectionStage = document.getElementById('bookSelectionStage');
   const bookBentoGrid = document.getElementById('bookBentoGrid');
   const stageLevelBadge = document.getElementById('stageLevelBadge');
@@ -236,10 +287,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextBtnMobile = document.getElementById('nextBtnMobile');
   const prevBtnMobile = document.getElementById('prevBtnMobile');
 
-  // === 0. TEMA SIANG / MALAM ===
+  // === 0. TEMA SIANG / MALAM (SINKRON nakama_theme & themeN5) ===
   const htmlEl = document.documentElement;
   const themeToggleBtn = document.getElementById('themeToggleBtn');
-  const savedTheme = localStorage.getItem('nakama_theme');
+  const savedTheme = localStorage.getItem('nakama_theme') || localStorage.getItem('themeN5');
 
   if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     htmlEl.setAttribute('data-theme', 'dark');
@@ -252,6 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       htmlEl.setAttribute('data-theme', nextTheme);
       localStorage.setItem('nakama_theme', nextTheme);
+      localStorage.setItem('themeN5', nextTheme);
       playPopSound();
     });
   }
@@ -263,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.2 6.6L22 9.7l-5 4.9 1.2 6.9L12 18.2 5.8 21.5 7 14.6 2 9.7l6.8-1.1L12 2z"/></svg>`
   ];
 
-  // === HELPER ANIMASI STAGGER & TIRAI PINDAH HALAMAN ===
+  // === HELPER ANIMASI STAGGER ===
   function runStaggerIn(containerEl) {
     if (!containerEl) return;
     const targets = containerEl.querySelectorAll('.stagger-item, .book-bento-card');
@@ -274,47 +326,6 @@ document.addEventListener('DOMContentLoaded', () => {
       el.classList.add('stagger-animate');
     });
   }
-
-  function restoreFromCache() {
-    clearTimeout(navTimeout);
-    isNavigating = false;
-    document.body.classList.remove('page-leaving');
-    pageTransition?.classList.remove('active');
-    document.querySelectorAll('.card-launching, .sibling-dimmed').forEach(el => {
-      el.classList.remove('card-launching', 'sibling-dimmed');
-    });
-  }
-
-  function smoothNavigate(targetUrl, labelText = 'Memuat...', iconHtml = HOME_ICON_SVG) {
-    if (!targetUrl || targetUrl === '#' || isNavigating) return;
-    isNavigating = true;
-    clearTimeout(navTimeout);
-
-    if (pageTransition) {
-      if (ptLabel) ptLabel.textContent = labelText;
-      if (ptIconBox) ptIconBox.innerHTML = iconHtml;
-      pageTransition.classList.add('active');
-    }
-    document.body.classList.add('page-leaving');
-
-    navTimeout = setTimeout(() => {
-      window.location.href = encodeURI(targetUrl);
-      setTimeout(restoreFromCache, 600);
-    }, 240);
-  }
-
-  window.addEventListener('pageshow', (e) => {
-    restoreFromCache();
-    if (e.persisted) {
-      initFromUrlOrStorage();
-    }
-  });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      restoreFromCache();
-    }
-  });
 
   // === 1. LEVEL PILLS & NAVIGASI ===
   function updateLevelPills() {
@@ -355,7 +366,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showBookSelectionStage(true);
       } else {
         playPopSound(520, 280);
-        smoothNavigate(this.getAttribute('href'), 'Menu Utama', HOME_ICON_SVG);
+        navigateWithLoader(this.getAttribute('href'), 'Kembali');
       }
     });
   }
@@ -558,10 +569,10 @@ document.addEventListener('DOMContentLoaded', () => {
           e.preventDefault();
           playPopSound(640, 360);
           this.classList.add('card-launching');
-          const label = `${book.title} • ${book.itemLabel} ${babNum}`;
+          const label = `Memuat ${book.itemLabel} ${babNum}`;
           setTimeout(() => {
-            smoothNavigate(this.getAttribute('href'), label, svgIcon);
-          }, 110);
+            navigateWithLoader(this.getAttribute('href'), label);
+          }, 90);
         }
       });
 
@@ -809,7 +820,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) {}
   }
 
-  // === 8. INISIALISASI DARI URL / LOCALSTORAGE ===
+  // === 8. INISIALISASI DARI URL / LOCALSTORAGE + TUTUP LOADER ===
   function initFromUrlOrStorage() {
     const params = new URLSearchParams(window.location.search);
     const paramLevel = normalizeLevel(params.get('level'));
@@ -826,4 +837,5 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initFromUrlOrStorage();
+  setTimeout(() => hideLoader(false), LOADER_ENTRY_DURATION);
 });
