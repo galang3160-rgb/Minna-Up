@@ -54,14 +54,14 @@ document.addEventListener('DOMContentLoaded', () => {
           desc: 'Materi buku Kaigo edisi Pink',
           iconKey: 'book',
           accent: 'accent-pink',
-          link: 'kategori/Kaigo Pink/index.html'
+          link: 'kategori/Kaigo/index.html'
         },
         {
           title: 'Kaigo Biru',
           desc: 'Materi buku Kaigo edisi Biru',
           iconKey: 'book',
           accent: 'accent-blue',
-          link: 'kategori/Kaigo Biru/index.html'
+          link: 'kategori/Kaigo/index.html'
         }
       ]
     },

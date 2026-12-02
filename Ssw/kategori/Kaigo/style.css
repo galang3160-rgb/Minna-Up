@@ -1,6 +1,6 @@
 /* =========================================================================
    NAKAMAGAKKOU — RUANG BELAJAR KOSAKATA KAIGO (BIRU & PINK)
-   Neo-Brutalism · Headbar Kapsul + Switcher Kaigo Modern (Oren -> Biru / Pink)
+   Neo-Brutalism · Switcher Kaigo Square + Status Dot + Dropdown Vertikal
    Mode Cerah: Selain Kuning Pucat Pastel · Mode Gelap: Gelap Pekat Kontras
    ========================================================================= */
 :root {
@@ -17,10 +17,20 @@
   --bar-amber: #FDE047;
   --c-amber: #FDE047;
 
-  /* Warna Switcher Kaigo */
-  --kaigo-orange: #FB923C;
-  --kaigo-biru: #38BDF8;
-  --kaigo-pink: #F472B6;
+  /* Palette Switcher Kaigo (Background, Teks & Dot Saling Menyesuaikan) */
+  --kaigo-default-bg: #FFFFFF;
+  --kaigo-default-ink: #111111;
+  --kaigo-default-dot: #94A3B8;
+
+  --kaigo-biru-bg: #E0F2FE;
+  --kaigo-biru-bg-hover: #BAE6FD;
+  --kaigo-biru-ink: #0369A1;
+  --kaigo-biru-dot: #0284C7;
+
+  --kaigo-pink-bg: #FCE7F3;
+  --kaigo-pink-bg-hover: #FBCFE8;
+  --kaigo-pink-ink: #BE185D;
+  --kaigo-pink-dot: #EC4899;
 
   /* Warna Selain Kuning: Pucat / Pastel di Mode Cerah */
   --c-matcha: #E8F8EE;
@@ -76,9 +86,20 @@ html[data-theme="dark"] {
   --bar-amber: #FDE047;
   --c-amber: #FDE047;
 
-  --kaigo-orange: #FB923C;
-  --kaigo-biru: #38BDF8;
-  --kaigo-pink: #F472B6;
+  /* Palette Switcher Kaigo Mode Gelap */
+  --kaigo-default-bg: #1A1D24;
+  --kaigo-default-ink: #F3F4F6;
+  --kaigo-default-dot: #9CA3AF;
+
+  --kaigo-biru-bg: #0C2D48;
+  --kaigo-biru-bg-hover: #123D61;
+  --kaigo-biru-ink: #7DD3FC;
+  --kaigo-biru-dot: #38BDF8;
+
+  --kaigo-pink-bg: #4A1530;
+  --kaigo-pink-bg-hover: #611C3F;
+  --kaigo-pink-ink: #F9A8D4;
+  --kaigo-pink-dot: #F472B6;
 
   /* Mode Gelap: Lebih Cerah & Kontras */
   --c-matcha: #7AE5B5;
@@ -474,7 +495,7 @@ html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
 html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 
 /* =========================================================================
-   SWITCHER KAIGO DI HEADBAR — MODERN NEO-BRUTALISM (OREN -> BIRU / PINK)
+   SWITCHER KAIGO DI HEADBAR — SQUARE + STATUS DOT + DROPDOWN VERTIKAL
    ========================================================================= */
 .kaigo-switcher {
   position: relative;
@@ -485,37 +506,38 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 
 .kaigo-trigger-btn {
   height: 40px;
-  padding: 0 13px 0 15px;
-  border-radius: 999px;
+  padding: 0 12px;
+  border-radius: 8px;
   border: var(--border);
-  box-shadow: var(--shadow-sm), inset 0 1.5px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: var(--shadow-sm);
   font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  letter-spacing: 0.015em;
-  color: #111111;
+  letter-spacing: 0.01em;
+  background: var(--kaigo-default-bg);
+  color: var(--kaigo-default-ink);
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
   transition:
-    transform 0.16s var(--ease),
-    box-shadow 0.16s var(--ease),
-    background 0.22s ease,
-    filter 0.16s ease;
+    transform 0.14s var(--ease),
+    box-shadow 0.14s var(--ease),
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-/* Indikator panah modern yang ikut berputar saat dibuka */
+/* Indikator panah mengikuti warna teks blok */
 .kaigo-trigger-btn::after {
   content: "";
   width: 6px;
   height: 6px;
-  border-right: 2.2px solid #111111;
-  border-bottom: 2.2px solid #111111;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
   transform: translateY(-1.5px) rotate(45deg);
-  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.2s var(--ease);
   flex-shrink: 0;
 }
 
@@ -524,60 +546,90 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
 }
 
 .kaigo-trigger-btn:active {
-  transform: translate(2px, 2px) scale(0.96);
+  transform: translate(2px, 2px) scale(0.97);
   box-shadow: none;
 }
 
-/* Warna Modern dengan Gradien Halus */
-.kaigo-trigger-btn.is-orange {
-  background: linear-gradient(135deg, #FDBA74 0%, #FB923C 100%);
+/* Titik bulat kecil di samping teks Kaigo */
+.kaigo-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--kaigo-default-dot);
+  border: 1.5px solid #111111;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+.kaigo-trigger-label {
+  line-height: 1;
+}
+
+/* State Default (Putih) */
+.kaigo-trigger-btn.is-orange,
+.kaigo-trigger-btn.is-default {
+  background: var(--kaigo-default-bg);
+  color: var(--kaigo-default-ink);
+}
+.kaigo-trigger-btn.is-orange .kaigo-status-dot,
+.kaigo-trigger-btn.is-default .kaigo-status-dot {
+  background: var(--kaigo-default-dot);
+}
+
+/* State Aktif Biru: latar biru lembut, teks biru tua, dot biru menyala */
 .kaigo-trigger-btn.is-biru {
-  background: linear-gradient(135deg, #7DD3FC 0%, #38BDF8 100%);
+  background: var(--kaigo-biru-bg);
+  color: var(--kaigo-biru-ink);
+}
+.kaigo-trigger-btn.is-biru .kaigo-status-dot {
+  background: var(--kaigo-biru-dot);
 }
 
+/* State Aktif Pink: latar pink lembut, teks pink tua, dot pink menyala */
 .kaigo-trigger-btn.is-pink {
-  background: linear-gradient(135deg, #F9A8D4 0%, #F472B6 100%);
+  background: var(--kaigo-pink-bg);
+  color: var(--kaigo-pink-ink);
+}
+.kaigo-trigger-btn.is-pink .kaigo-status-dot {
+  background: var(--kaigo-pink-dot);
 }
 
-/* Floating Popover Dropdown */
+/* Dropdown Vertikal ke Bawah */
 .kaigo-dropdown {
   position: absolute;
-  top: calc(100% + 12px);
+  top: calc(100% + 10px);
   right: 0;
   z-index: 95;
+  min-width: 162px;
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px;
-  border-radius: 18px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 10px;
   background: var(--surface);
   border: var(--border);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow);
   transform-origin: top right;
-  animation: kaigoPopover 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: kaigoDropdownIn 0.16s var(--ease);
 }
 
-/* Segitiga penunjuk atas popover */
 .kaigo-dropdown::before {
   content: "";
   position: absolute;
-  top: -7px;
-  right: 22px;
-  width: 12px;
-  height: 12px;
+  top: -6px;
+  right: 18px;
+  width: 10px;
+  height: 10px;
   background: var(--surface);
   border-top: var(--border);
   border-left: var(--border);
   transform: rotate(45deg);
-  border-top-left-radius: 3px;
 }
 
-@keyframes kaigoPopover {
+@keyframes kaigoDropdownIn {
   from {
     opacity: 0;
-    transform: translateY(-8px) scale(0.92);
+    transform: translateY(-6px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -585,48 +637,97 @@ html[data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
   }
 }
 
-/* Swatch Pilihan Warna Biru & Pink */
+/* Opsi Item Dropdown (Dot + Teks + Indikator Aktif) */
 .kaigo-color-opt {
-  width: 44px;
+  width: 100%;
   height: 38px;
-  border-radius: 12px;
-  border: var(--border);
-  box-shadow: 2.5px 2.5px 0px var(--shadow-color), inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1.5px solid transparent;
   cursor: pointer;
-  position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: left;
   transition:
-    transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.16s var(--ease),
-    filter 0.16s ease;
+    transform 0.12s var(--ease),
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.12s var(--ease);
 }
 
 .kaigo-color-opt:active {
-  transform: translate(2px, 2px) scale(0.94);
+  transform: translate(1.5px, 1.5px) scale(0.98);
   box-shadow: none;
 }
 
+.kaigo-opt-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.kaigo-opt-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #111111;
+  flex-shrink: 0;
+}
+
+.kaigo-opt-label {
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.kaigo-opt-check {
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.15s ease, transform 0.15s var(--ease);
+  flex-shrink: 0;
+}
+
+/* Opsi Kaigo Biru: latar biru, teks biru, dot biru */
 .kaigo-color-opt.is-biru {
-  background: linear-gradient(135deg, #93C5FD 0%, #38BDF8 55%, #0EA5E9 100%);
+  background: var(--kaigo-biru-bg);
+  color: var(--kaigo-biru-ink);
+}
+.kaigo-color-opt.is-biru .kaigo-opt-dot {
+  background: var(--kaigo-biru-dot);
 }
 
+/* Opsi Kaigo Pink: latar pink, teks pink, dot pink */
 .kaigo-color-opt.is-pink {
-  background: linear-gradient(135deg, #FBCFE8 0%, #F472B6 55%, #EC4899 100%);
+  background: var(--kaigo-pink-bg);
+  color: var(--kaigo-pink-ink);
+}
+.kaigo-color-opt.is-pink .kaigo-opt-dot {
+  background: var(--kaigo-pink-dot);
 }
 
-/* Centang modern saat terpilih */
+/* Kondisi Terpilih */
 .kaigo-color-opt.is-selected {
-  box-shadow: 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--ink);
+  border-color: var(--border-color);
+  box-shadow: 2px 2px 0px var(--shadow-color);
 }
-
-.kaigo-color-opt.is-selected::after {
-  content: "";
-  width: 7px;
-  height: 12px;
-  border-right: 2.8px solid #111111;
-  border-bottom: 2.8px solid #111111;
-  transform: translateY(-1.5px) rotate(45deg);
+.kaigo-color-opt.is-biru.is-selected {
+  background: var(--kaigo-biru-bg-hover);
+}
+.kaigo-color-opt.is-pink.is-selected {
+  background: var(--kaigo-pink-bg-hover);
+}
+.kaigo-color-opt.is-selected .kaigo-opt-check {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* =========================================================================
@@ -2022,16 +2123,15 @@ html[data-theme="dark"] .dock-tooltip::after {
   }
   .kaigo-trigger-btn:hover {
     transform: translate(1.5px, 1.5px);
-    box-shadow: 1.5px 1.5px 0px var(--shadow-color), inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
-    filter: saturate(1.06);
+    box-shadow: 1.5px 1.5px 0px var(--shadow-color);
   }
-  .kaigo-color-opt:hover {
-    transform: translateY(-2px) scale(1.04);
-    box-shadow: 3px 4px 0px var(--shadow-color), inset 0 1.5px 0 rgba(255, 255, 255, 0.6);
+  .kaigo-color-opt.is-biru:hover {
+    background: var(--kaigo-biru-bg-hover);
+    border-color: var(--border-color);
   }
-  .kaigo-color-opt.is-selected:hover {
-    transform: scale(1.03);
-    box-shadow: 0 0 0 2.5px var(--surface), 0 0 0 4.5px var(--ink);
+  .kaigo-color-opt.is-pink:hover {
+    background: var(--kaigo-pink-bg-hover);
+    border-color: var(--border-color);
   }
   .logo:hover {
     opacity: 0.8;
@@ -2222,26 +2322,34 @@ html[data-theme="dark"] .dock-tooltip::after {
   }
   .kaigo-trigger-btn {
     height: 36px;
-    padding: 0 10px 0 12px;
+    padding: 0 10px;
     font-size: 0.76rem;
-    gap: 5px;
+    border-radius: 7px;
+    gap: 6px;
+  }
+  .kaigo-status-dot,
+  .kaigo-opt-dot {
+    width: 8px;
+    height: 8px;
   }
   .kaigo-dropdown {
-    top: calc(100% + 10px);
-    padding: 7px;
-    gap: 8px;
-    border-radius: 15px;
+    top: calc(100% + 9px);
+    min-width: 148px;
+    padding: 6px;
+    gap: 5px;
+    border-radius: 9px;
   }
   .kaigo-dropdown::before {
-    right: 18px;
-    width: 10px;
-    height: 10px;
-    top: -6px;
+    right: 15px;
+    width: 9px;
+    height: 9px;
+    top: -5.5px;
   }
   .kaigo-color-opt {
-    width: 38px;
-    height: 33px;
-    border-radius: 10px;
+    height: 34px;
+    padding: 0 9px;
+    font-size: 0.76rem;
+    border-radius: 6px;
   }
   .logo-word {
     font-size: 1.38rem;
@@ -2398,7 +2506,7 @@ html[data-theme="dark"] .dock-tooltip::after {
   }
   .kaigo-trigger-btn {
     height: 34px;
-    padding: 0 8px 0 10px;
+    padding: 0 8px;
     font-size: 0.72rem;
   }
   .dock-item {

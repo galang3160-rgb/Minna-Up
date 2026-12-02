@@ -2,8 +2,8 @@
  * NAKAMA GAKKOU — RUANG BELAJAR KOSAKATA KAIGO (BIRU & PINK)
  * - Path JSON: Jenis/Kaigo Biru/Kaigo1.json & Jenis/Kaigo Pink/Kaigo1.json
  * - Jumlah bab dideteksi otomatis sesuai file JSON yang tersedia di masing-masing folder.
- * - Switcher Kaigo di Headbar: Awalnya oren ("Kaigo"), saat ditekan muncul blok biru & pink.
- * - Klik blok biru -> tombol berubah biru & memuat Kaigo Biru; klik blok pink -> berubah pink & memuat Kaigo Pink.
+ * - Switcher Kaigo di Headbar: Bentuk square dengan status dot, warna default putih,
+ *   dropdown vertikal berisi dot + teks ("Kaigo Biru" / "Kaigo Pink"), warna teks menyesuaikan latar.
  * - Kontrol atas flashcard: Kanji, Furigana, Acak, ID-JP, dan Size (−/+).
  */
 
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- STATE UTAMA ----------
   let currentJenis = 'biru'; // 'biru' | 'pink'
-  let hasPickedKaigoColor = false; // Awalnya tombol Kaigo berwarna oren
+  let hasPickedKaigoColor = false; // Awalnya tombol Kaigo berwarna putih
   let currentBab = 1;
   let rawChapterVocab = [];
   let selectedIds = new Set();
@@ -672,11 +672,38 @@ document.addEventListener('DOMContentLoaded', () => {
     if ($('dataNotice')) $('dataNotice').hidden = true;
   };
 
-  // ---------- SWITCHER KAIGO DI HEADBAR (OREN -> BLOK BIRU / PINK) ----------
+  // ---------- SWITCHER KAIGO DI HEADBAR (SQUARE + DOT + DROPDOWN VERTIKAL) ----------
   const kaigoSwitcher = $('kaigoSwitcher');
   const kaigoTriggerBtn = $('kaigoTriggerBtn');
   const kaigoDropdown = $('kaigoDropdown');
   const kaigoColorOpts = Array.from(document.querySelectorAll('.kaigo-color-opt'));
+
+  function initKaigoSwitcherMarkup() {
+    if (kaigoTriggerBtn) {
+      kaigoTriggerBtn.innerHTML = `
+        <span class="kaigo-status-dot" aria-hidden="true"></span>
+        <span class="kaigo-trigger-label">Kaigo</span>
+      `;
+    }
+
+    kaigoColorOpts.forEach(opt => {
+      const jenis = opt.dataset.kaigoJenis;
+      const cfg = KAIGO_CONFIG[jenis];
+      const label = cfg ? cfg.label : (jenis === 'pink' ? 'Kaigo Pink' : 'Kaigo Biru');
+      opt.innerHTML = `
+        <span class="kaigo-opt-left">
+          <span class="kaigo-opt-dot" aria-hidden="true"></span>
+          <span class="kaigo-opt-label">${esc(label)}</span>
+        </span>
+        <span class="kaigo-opt-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </span>
+      `;
+    });
+  }
+  initKaigoSwitcherMarkup();
 
   function openKaigoDropdown() {
     if (!kaigoDropdown || !kaigoTriggerBtn) return;
@@ -694,9 +721,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const cfg = getJenisCfg();
 
     if (kaigoTriggerBtn) {
-      kaigoTriggerBtn.classList.remove('is-orange', 'is-biru', 'is-pink');
+      kaigoTriggerBtn.classList.remove('is-orange', 'is-default', 'is-biru', 'is-pink');
       if (!hasPickedKaigoColor) {
-        kaigoTriggerBtn.classList.add('is-orange');
+        kaigoTriggerBtn.classList.add('is-default');
         kaigoTriggerBtn.title = 'Pilih Jenis Kaigo (Biru / Pink)';
       } else {
         kaigoTriggerBtn.classList.add(currentJenis === 'pink' ? 'is-pink' : 'is-biru');
@@ -707,6 +734,7 @@ document.addEventListener('DOMContentLoaded', () => {
     kaigoColorOpts.forEach(opt => {
       const selected = hasPickedKaigoColor && opt.dataset.kaigoJenis === currentJenis;
       opt.classList.toggle('is-selected', selected);
+      opt.setAttribute('aria-checked', selected ? 'true' : 'false');
     });
 
     if ($('modalTitle')) {
