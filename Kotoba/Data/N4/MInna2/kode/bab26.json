@@ -1,47 +1,248 @@
 [
-  { "kanji": "見ます", "furigana": "みます", "arti": "Melihat" },
-  { "kanji": "探します", "furigana": "さがします", "arti": "Mencari" },
-  { "kanji": "遅れます", "furigana": "おくれます", "arti": "Terlambat" },
-  { "kanji": "間に合います", "furigana": "まにあいます", "arti": "Sempat" },
-  { "kanji": "", "furigana": "やります", "arti": "Melakukan" },
-  { "kanji": "拾います", "furigana": "ひろいます", "arti": "Mengambil" },
-  { "kanji": "連絡します", "furigana": "れんらくします", "arti": "Menghubungi" },
-  { "kanji": "気分がいい", "furigana": "きぶんがいい", "arti": "Segar" },
-  { "kanji": "気分が悪い", "furigana": "きぶんがわるい", "arti": "Tidak enak badan" },
-  { "kanji": "運動会", "furigana": "うんどうかい", "arti": "Lomba olahraga" },
-  { "kanji": "盆踊り", "furigana": "ぼんおどり", "arti": "Tari Bon" },
-  { "kanji": "", "furigana": "フリーマーケット", "arti": "Pasar loak" },
-  { "kanji": "場所", "furigana": "ばしょ", "arti": "Tempat" },
-  { "kanji": "", "furigana": "ボランティア", "arti": "Sukarelawan" },
-  { "kanji": "財布", "furigana": "さいふ", "arti": "Dompet" },
-  { "kanji": "", "furigana": "ごみ", "arti": "Sampah" },
-  { "kanji": "国会議事堂", "furigana": "こっかいぎじどう", "arti": "Gedung Parlemen" },
-  { "kanji": "平日", "furigana": "へいじつ", "arti": "Hari kerja" },
-  { "kanji": "弁", "furigana": "べん", "arti": "Dialek" },
-  { "kanji": "今度", "furigana": "こんど", "arti": "Lain kali" },
-  { "kanji": "自分", "furigana": "じぶん", "arti": "Sendiri" },
-  { "kanji": "直接", "furigana": "ちょくせつ", "arti": "Langsung" },
-  { "kanji": "", "furigana": "いつでも", "arti": "Kapan saja" },
-  { "kanji": "", "furigana": "どこでも", "arti": "Di mana saja" },
-  { "kanji": "", "furigana": "だれでも", "arti": "Siapa saja" },
-  { "kanji": "", "furigana": "なんでも", "arti": "Apa saja" },
-  { "kanji": "", "furigana": "こんな", "arti": "Begini" },
-  { "kanji": "", "furigana": "そんな", "arti": "Begitu" },
-  { "kanji": "", "furigana": "あんな", "arti": "Begitu (jauh)" },
-  { "kanji": "片付けます", "furigana": "かたづけます", "arti": "Membereskan" },
-  { "kanji": "出します", "furigana": "だします", "arti": "Mengeluarkan" },
-  { "kanji": "燃えるごみ", "furigana": "もえるごみ", "arti": "Sampah bakar" },
-  { "kanji": "置き場", "furigana": "おきば", "arti": "Tempat sampah" },
-  { "kanji": "横", "furigana": "よこ", "arti": "Samping" },
-  { "kanji": "瓶", "furigana": "びん", "arti": "Botol" },
-  { "kanji": "缶", "furigana": "かん", "arti": "Kaleng" },
-  { "kanji": "", "furigana": "ガス", "arti": "Gas" },
-  { "kanji": "会社", "furigana": "かいしゃ", "arti": "Perusahaan" },
-  { "kanji": "宇宙", "furigana": "うちゅう", "arti": "Angkasa" },
-  { "kanji": "", "furigana": "さま", "arti": "Bapak/Ibu (Sdr)" },
-  { "kanji": "宇宙船", "furigana": "うちゅうせん", "arti": "Pesawat angkasa" },
-  { "kanji": "怖い", "furigana": "こわい", "arti": "Takut" },
-  { "kanji": "宇宙ステーション", "furigana": "うちゅうすてーしょん", "arti": "Stasiun angkasa" },
-  { "kanji": "違います", "furigana": "ちがいます", "arti": "Salah" },
-  { "kanji": "宇宙飛行士", "furigana": "うちゅうひこうし", "arti": "Astronot" }
+  {
+    "kanji": "見ます",
+    "furigana": "みます",
+    "arti": "Melihat",
+    "wajib": true
+  },
+  {
+    "kanji": "探します",
+    "furigana": "さがします",
+    "arti": "Mencari",
+    "wajib": true
+  },
+  {
+    "kanji": "遅れます",
+    "furigana": "おくれます",
+    "arti": "Terlambat",
+    "wajib": true
+  },
+  {
+    "kanji": "間に合います",
+    "furigana": "まにあいます",
+    "arti": "Sempat",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "やります",
+    "arti": "Melakukan"
+  },
+  {
+    "kanji": "拾います",
+    "furigana": "ひろいます",
+    "arti": "Mengambil",
+    "wajib": true
+  },
+  {
+    "kanji": "連絡します",
+    "furigana": "れんらくします",
+    "arti": "Menghubungi",
+    "wajib": true
+  },
+  {
+    "kanji": "気分がいい",
+    "furigana": "きぶんがいい",
+    "arti": "Segar"
+  },
+  {
+    "kanji": "気分が悪い",
+    "furigana": "きぶんがわるい",
+    "arti": "Tidak enak badan"
+  },
+  {
+    "kanji": "運動会",
+    "furigana": "うんどうかい",
+    "arti": "Lomba olahraga",
+    "wajib": true
+  },
+  {
+    "kanji": "盆踊り",
+    "furigana": "ぼんおどり",
+    "arti": "Tari Bon"
+  },
+  {
+    "kanji": "",
+    "furigana": "フリーマーケット",
+    "arti": "Pasar loak"
+  },
+  {
+    "kanji": "場所",
+    "furigana": "ばしょ",
+    "arti": "Tempat",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ボランティア",
+    "arti": "Sukarelawan"
+  },
+  {
+    "kanji": "財布",
+    "furigana": "さいふ",
+    "arti": "Dompet",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ごみ",
+    "arti": "Sampah"
+  },
+  {
+    "kanji": "国会議事堂",
+    "furigana": "こっかいぎじどう",
+    "arti": "Gedung Parlemen"
+  },
+  {
+    "kanji": "平日",
+    "furigana": "へいじつ",
+    "arti": "Hari kerja",
+    "wajib": true
+  },
+  {
+    "kanji": "弁",
+    "furigana": "べん",
+    "arti": "Dialek"
+  },
+  {
+    "kanji": "今度",
+    "furigana": "こんど",
+    "arti": "Lain kali",
+    "wajib": true
+  },
+  {
+    "kanji": "自分",
+    "furigana": "じぶん",
+    "arti": "Sendiri",
+    "wajib": true
+  },
+  {
+    "kanji": "直接",
+    "furigana": "ちょくせつ",
+    "arti": "Langsung",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "いつでも",
+    "arti": "Kapan saja"
+  },
+  {
+    "kanji": "",
+    "furigana": "どこでも",
+    "arti": "Di mana saja"
+  },
+  {
+    "kanji": "",
+    "furigana": "だれでも",
+    "arti": "Siapa saja"
+  },
+  {
+    "kanji": "",
+    "furigana": "なんでも",
+    "arti": "Apa saja"
+  },
+  {
+    "kanji": "",
+    "furigana": "こんな",
+    "arti": "Begini"
+  },
+  {
+    "kanji": "",
+    "furigana": "そんな",
+    "arti": "Begitu"
+  },
+  {
+    "kanji": "",
+    "furigana": "あんな",
+    "arti": "Begitu (jauh)"
+  },
+  {
+    "kanji": "片付けます",
+    "furigana": "かたづけます",
+    "arti": "Membereskan",
+    "wajib": true
+  },
+  {
+    "kanji": "出します",
+    "furigana": "だします",
+    "arti": "Mengeluarkan",
+    "wajib": true
+  },
+  {
+    "kanji": "燃えるごみ",
+    "furigana": "もえるごみ",
+    "arti": "Sampah bakar",
+    "wajib": true
+  },
+  {
+    "kanji": "置き場",
+    "furigana": "おきば",
+    "arti": "Tempat sampah",
+    "wajib": true
+  },
+  {
+    "kanji": "横",
+    "furigana": "よこ",
+    "arti": "Samping",
+    "wajib": true
+  },
+  {
+    "kanji": "瓶",
+    "furigana": "びん",
+    "arti": "Botol"
+  },
+  {
+    "kanji": "缶",
+    "furigana": "かん",
+    "arti": "Kaleng"
+  },
+  {
+    "kanji": "",
+    "furigana": "ガス",
+    "arti": "Gas"
+  },
+  {
+    "kanji": "会社",
+    "furigana": "かいしゃ",
+    "arti": "Perusahaan",
+    "wajib": true
+  },
+  {
+    "kanji": "宇宙",
+    "furigana": "うちゅう",
+    "arti": "Angkasa"
+  },
+  {
+    "kanji": "",
+    "furigana": "さま",
+    "arti": "Bapak/Ibu (Sdr)"
+  },
+  {
+    "kanji": "宇宙船",
+    "furigana": "うちゅうせん",
+    "arti": "Pesawat angkasa"
+  },
+  {
+    "kanji": "怖い",
+    "furigana": "こわい",
+    "arti": "Takut",
+    "wajib": true
+  },
+  {
+    "kanji": "宇宙ステーション",
+    "furigana": "うちゅうすてーしょん",
+    "arti": "Stasiun angkasa"
+  },
+  {
+    "kanji": "違います",
+    "furigana": "ちがいます",
+    "arti": "Salah",
+    "wajib": true
+  },
+  {
+    "kanji": "宇宙飛行士",
+    "furigana": "うちゅうひこうし",
+    "arti": "Astronot"
+  }
 ]

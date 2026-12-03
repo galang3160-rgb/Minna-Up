@@ -1,37 +1,204 @@
 [
-  { "kanji": "泣きます", "furigana": "なきます", "arti": "Menangis" },
-  { "kanji": "笑います", "furigana": "わらいます", "arti": "Tertawa" },
-  { "kanji": "眠ります", "furigana": "ねむります", "arti": "Tidur" },
-  { "kanji": "渇きます", "furigana": "かわきます", "arti": "Mengering" },
-  { "kanji": "濡れます", "furigana": "ぬれます", "arti": "Basah" },
-  { "kanji": "滑ります", "furigana": "すべります", "arti": "Licin" },
-  { "kanji": "起きます", "furigana": "おきます", "arti": "Terjadi" },
-  { "kanji": "調節します", "furigana": "ちょうせつします", "arti": "Mengontrol" },
-  { "kanji": "安全な", "furigana": "あんぜんな", "arti": "Aman" },
-  { "kanji": "危険な", "furigana": "きけんな", "arti": "Bahaya" },
-  { "kanji": "濃い", "furigana": "こい", "arti": "Kental" },
-  { "kanji": "薄い", "furigana": "うすい", "arti": "Tawar/Tipis" },
-  { "kanji": "厚い", "furigana": "あつい", "arti": "Tebal" },
-  { "kanji": "太い", "furigana": "ふとい", "arti": "Gemuk" },
-  { "kanji": "細い", "furigana": "ほそい", "arti": "Kurus" },
-  { "kanji": "空気", "furigana": "くうき", "arti": "Udara" },
-  { "kanji": "涙", "furigana": "なみだ", "arti": "Air mata" },
-  { "kanji": "和食", "furigana": "わしょく", "arti": "Masakan Jepang" },
-  { "kanji": "洋食", "furigana": "ようしょく", "arti": "Masakan Barat" },
-  { "kanji": "", "furigana": "おかず", "arti": "Lauk-pauk" },
-  { "kanji": "量", "furigana": "りょう", "arti": "Kuantitas" },
-  { "kanji": "～倍", "furigana": "～ばい", "arti": "~ kali" },
-  { "kanji": "", "furigana": "シングル", "arti": "Single" },
-  { "kanji": "", "furigana": "ツイン", "arti": "Twin" },
-  { "kanji": "洗濯物", "furigana": "せんたくもの", "arti": "Cucian" },
-  { "kanji": "嫌がります", "furigana": "いやがります", "arti": "Tidak mau" },
-  { "kanji": "", "furigana": "また", "arti": "Dan/Lalu" },
-  { "kanji": "", "furigana": "うまく", "arti": "Pandai" },
-  { "kanji": "順序", "furigana": "じゅんじょ", "arti": "Urutan" },
-  { "kanji": "安心", "furigana": "あんしん", "arti": "Kelegaan" },
-  { "kanji": "表現", "furigana": "ひょうげん", "arti": "Ungkapan" },
-  { "kanji": "例えば", "furigana": "たとえば", "arti": "Misalnya" },
-  { "kanji": "別れます", "furigana": "わかれます", "arti": "Berpisah" },
-  { "kanji": "", "furigana": "これら", "arti": "Itu" },
-  { "kanji": "縁起が悪い", "furigana": "えんぎがわるい", "arti": "Sial" }
+  {
+    "kanji": "泣きます",
+    "furigana": "なきます",
+    "arti": "Menangis",
+    "wajib": true
+  },
+  {
+    "kanji": "笑います",
+    "furigana": "わらいます",
+    "arti": "Tertawa",
+    "wajib": true
+  },
+  {
+    "kanji": "眠ります",
+    "furigana": "ねむります",
+    "arti": "Tidur",
+    "wajib": true
+  },
+  {
+    "kanji": "渇きます",
+    "furigana": "かわきます",
+    "arti": "Mengering",
+    "wajib": true
+  },
+  {
+    "kanji": "濡れます",
+    "furigana": "ぬれます",
+    "arti": "Basah",
+    "wajib": true
+  },
+  {
+    "kanji": "滑ります",
+    "furigana": "すべります",
+    "arti": "Licin",
+    "wajib": true
+  },
+  {
+    "kanji": "起きます",
+    "furigana": "おきます",
+    "arti": "Terjadi",
+    "wajib": true
+  },
+  {
+    "kanji": "調節します",
+    "furigana": "ちょうせつします",
+    "arti": "Mengontrol",
+    "wajib": true
+  },
+  {
+    "kanji": "安全な",
+    "furigana": "あんぜんな",
+    "arti": "Aman",
+    "wajib": true
+  },
+  {
+    "kanji": "危険な",
+    "furigana": "きけんな",
+    "arti": "Bahaya",
+    "wajib": true
+  },
+  {
+    "kanji": "濃い",
+    "furigana": "こい",
+    "arti": "Kental",
+    "wajib": true
+  },
+  {
+    "kanji": "薄い",
+    "furigana": "うすい",
+    "arti": "Tawar/Tipis",
+    "wajib": true
+  },
+  {
+    "kanji": "厚い",
+    "furigana": "あつい",
+    "arti": "Tebal",
+    "wajib": true
+  },
+  {
+    "kanji": "太い",
+    "furigana": "ふとい",
+    "arti": "Gemuk",
+    "wajib": true
+  },
+  {
+    "kanji": "細い",
+    "furigana": "ほそい",
+    "arti": "Kurus",
+    "wajib": true
+  },
+  {
+    "kanji": "空気",
+    "furigana": "くうき",
+    "arti": "Udara",
+    "wajib": true
+  },
+  {
+    "kanji": "涙",
+    "furigana": "なみだ",
+    "arti": "Air mata",
+    "wajib": true
+  },
+  {
+    "kanji": "和食",
+    "furigana": "わしょく",
+    "arti": "Masakan Jepang",
+    "wajib": true
+  },
+  {
+    "kanji": "洋食",
+    "furigana": "ようしょく",
+    "arti": "Masakan Barat",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "おかず",
+    "arti": "Lauk-pauk"
+  },
+  {
+    "kanji": "量",
+    "furigana": "りょう",
+    "arti": "Kuantitas",
+    "wajib": true
+  },
+  {
+    "kanji": "～倍",
+    "furigana": "～ばい",
+    "arti": "~ kali"
+  },
+  {
+    "kanji": "",
+    "furigana": "シングル",
+    "arti": "Single"
+  },
+  {
+    "kanji": "",
+    "furigana": "ツイン",
+    "arti": "Twin"
+  },
+  {
+    "kanji": "洗濯物",
+    "furigana": "せんたくもの",
+    "arti": "Cucian",
+    "wajib": true
+  },
+  {
+    "kanji": "嫌がります",
+    "furigana": "いやがります",
+    "arti": "Tidak mau",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "また",
+    "arti": "Dan/Lalu"
+  },
+  {
+    "kanji": "",
+    "furigana": "うまく",
+    "arti": "Pandai"
+  },
+  {
+    "kanji": "順序",
+    "furigana": "じゅんじょ",
+    "arti": "Urutan",
+    "wajib": true
+  },
+  {
+    "kanji": "安心",
+    "furigana": "あんしん",
+    "arti": "Kelegaan",
+    "wajib": true
+  },
+  {
+    "kanji": "表現",
+    "furigana": "ひょうげん",
+    "arti": "Ungkapan",
+    "wajib": true
+  },
+  {
+    "kanji": "例えば",
+    "furigana": "たとえば",
+    "arti": "Misalnya",
+    "wajib": true
+  },
+  {
+    "kanji": "別れます",
+    "furigana": "わかれます",
+    "arti": "Berpisah",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "これら",
+    "arti": "Itu"
+  },
+  {
+    "kanji": "縁起が悪い",
+    "furigana": "えんぎがわるい",
+    "arti": "Sial"
+  }
 ]

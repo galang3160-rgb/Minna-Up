@@ -1,27 +1,17 @@
 /**
-- NAKAMA GAKKOU — SOUMATOME LEARNING ENGINE + STATUS HAFALAN + JP VOICE ENGINE v2
-- Membaca: kode/soumatome1.json, kode/soumatome2.json, dst.
-- Interval Pengulangan "Belum": 1 menit -> 5 menit -> 15 menit (tanpa notif pop-up)
- *
-- AUDIO v2 (disamakan persis dengan engine Bab 1-25):
--  - selectBestJapaneseVoice(): skor fleksibel (bahasa + kualitas + perkiraan gender), bukan daftar nama saja
--  - voiceschanged + retry berkala agar voice tidak gagal dimuat saat halaman pertama dibuka
--  - speakJapanese(text): satu kanal audio, antrean dibatalkan otomatis -> tidak ada suara ganda
--  - Arsitektur AI TTS opsional via endpoint proxy milik Anda (API key HANYA di server, bukan di frontend)
--  - Jika endpoint kosong / gagal -> otomatis memakai SpeechSynthesis browser
- *
-- KONFIGURASI TTS EKSTERNAL (opsional) — pilih salah satu, sebelum script ini dimuat:
--   <meta name="nakama-tts-endpoint" content="/api/tts">
--   atau  <script>window.NAKAMA_TTS_CONFIG = { endpoint: '/api/tts', voiceId: '', style: 'cute' };</script>
- *
-- KONTRAK ENDPOINT:
--   POST  { text, lang: 'ja-JP', gender: 'female', style, voiceId }
--   Balasan salah satu: audio biner (Content-Type: audio/*)  ATAU  JSON { audioUrl } / { audioBase64, mimeType }
+ * NAKAMA GAKKOU — RUANG BELAJAR KOSAKATA (SOUMATOME) + FITUR WAJIB
+ * - Koneksi Tetap: kode/soumatome1.json, kode/soumatome2.json, dst. (auto-scan Part),
+ *   localStorage 'nakama:soumatome_part', 'nakama:soumatome_hafalan_v1', ?part=.
+ * - Fitur Wajib: membaca properti `"wajib": true` di JSON.
+ *   Tersedia sebagai toggle langsung di atas Flashcard (Tombol W) & filter cepat di Pilih Kata.
+ * - Pilihan Ganda: Mode pilihan jawaban (Arti / Kanji / Furigana) + Toggle Furigana Soal.
+ * - Mengetik: Toggle Furigana Soal langsung di kartu soal.
+ * - Audio Engine v2.2, Shortcut Keyboard, & Swipe HP/iPad.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   const $ = id => document.getElementById(id);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const shuffle = a => {
     const r = [...a];
     for (let i = r.length - 1; i > 0; i--) {
@@ -31,20 +21,154 @@ document.addEventListener('DOMContentLoaded', () => {
     return r;
   };
 
+  function debounce(fn, wait = 120) {
+    let t = null;
+    return (...args) => {
+      clearTimeout(t);
+      t = setTimeout(() => fn(...args), wait);
+    };
+  }
+
   const KANJI_REGEX = /[\u4e00-\u9faf\u3400-\u4dbf々]/;
   const JP_CHAR_REGEX = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf\u3400-\u4dbf々]/;
 
-  // ---------- KONFIGURASI PATH FILE SOUMATOME ----------
+  // ---------- DURASI LOADING SCREEN (MS) ----------
+  const LOADER_ENTRY_DURATION = 900;
+  const LOADER_NAV_DURATION   = 450;
+
+  // ---------- LOADING SCREEN RINGAN & ANTI STUCK (BFCACHE) ----------
+  const entryLoader = $('entryLoader');
+  const loaderText = $('loaderText');
+  let isNavigatingOut = false;
+  let navOutTimer = null;
+
+  function showLoader(label = 'Menyiapkan Materi') {
+    if (!entryLoader) return;
+    if (loaderText) loaderText.textContent = label;
+    entryLoader.style.display = 'grid';
+    entryLoader.classList.remove('is-done');
+  }
+
+  function hideLoader(immediate = false) {
+    if (!entryLoader) return;
+    entryLoader.classList.add('is-done');
+    if (immediate) {
+      entryLoader.style.display = 'none';
+    } else {
+      setTimeout(() => {
+        if (entryLoader.classList.contains('is-done')) {
+          entryLoader.style.display = 'none';
+        }
+      }, 240);
+    }
+  }
+
+  function restoreFromCache() {
+    clearTimeout(navOutTimer);
+    isNavigatingOut = false;
+    hideLoader(true);
+  }
+
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) restoreFromCache();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && isNavigatingOut) {
+      restoreFromCache();
+    }
+  });
+
+  function navigateWithLoader(targetUrl, useHistoryBack = false, label = 'Kembali') {
+    if (isNavigatingOut) return;
+    isNavigatingOut = true;
+    clearTimeout(navOutTimer);
+    stopSpeech();
+
+    showLoader(label);
+
+    navOutTimer = setTimeout(() => {
+      if (useHistoryBack && window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = targetUrl;
+      }
+      setTimeout(restoreFromCache, 800);
+    }, LOADER_NAV_DURATION);
+  }
+
+  // ---------- KONFIGURASI PATH FILE SOUMATOME (TIDAK DIUBAH) ----------
   const DATA_PATH = n => `kode/soumatome${n}.json`;
   const SAVE_KEY = 'nakama:soumatome_part';
   const THEME_KEY = 'nakama_theme';
   const HAFALAN_KEY = 'nakama:soumatome_hafalan_v1';
 
-  // Interval Spaced Repetition dalam menit (1 menit, 5 menit, 15 menit)
-  const SR_INTERVALS_MIN = [1, 5, 15];
-
   const partDataCache = new Map();
   let availableParts = [];
+
+  // ---------- TEMA SIANG / MALAM ----------
+  const htmlEl = document.documentElement;
+  const themeToggleBtn = $('themeToggleBtn');
+
+  function applyTheme(theme) {
+    htmlEl.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+      localStorage.setItem('nakama:theme', theme);
+    } catch (e) {}
+  }
+
+  let savedTheme = 'light';
+  try {
+    savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem('nakama:theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) {}
+  applyTheme(savedTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      playTone('pop');
+    });
+  }
+
+  // ---------- CUSTOM UKURAN TEKS FLASHCARD (- / +) ----------
+  const FC_SCALE_KEY = 'nakama:fc_scale';
+  const FC_MIN_SCALE = 0.65;
+  const FC_MAX_SCALE = 1.35;
+  const FC_STEP_SCALE = 0.1;
+
+  let fcScale = parseFloat(localStorage.getItem(FC_SCALE_KEY)) || 1.0;
+  fcScale = Math.max(FC_MIN_SCALE, Math.min(FC_MAX_SCALE, fcScale));
+
+  const btnCardZoomOut = $('btnCardZoomOut');
+  const btnCardZoomIn = $('btnCardZoomIn');
+
+  function applyFlashcardScale() {
+    document.documentElement.style.setProperty('--fc-scale', fcScale.toFixed(2));
+    try { localStorage.setItem(FC_SCALE_KEY, fcScale.toFixed(2)); } catch (e) {}
+    if (btnCardZoomOut) btnCardZoomOut.disabled = fcScale <= FC_MIN_SCALE + 0.01;
+    if (btnCardZoomIn) btnCardZoomIn.disabled = fcScale >= FC_MAX_SCALE - 0.01;
+  }
+
+  btnCardZoomOut?.addEventListener('click', () => {
+    if (fcScale > FC_MIN_SCALE) {
+      fcScale = Math.max(FC_MIN_SCALE, +(fcScale - FC_STEP_SCALE).toFixed(2));
+      applyFlashcardScale();
+      playTone('pop');
+    }
+  });
+
+  btnCardZoomIn?.addEventListener('click', () => {
+    if (fcScale < FC_MAX_SCALE) {
+      fcScale = Math.min(FC_MAX_SCALE, +(fcScale + FC_STEP_SCALE).toFixed(2));
+      applyFlashcardScale();
+      playTone('pop');
+    }
+  });
+
+  applyFlashcardScale();
 
   // ---------- STATE UTAMA ----------
   let currentPart = 1;
@@ -55,11 +179,33 @@ document.addEventListener('DOMContentLoaded', () => {
   let audioOn = true;
   let vocabZoomRem = 3.6;
 
+  // State Flashcard
+  let isWajibOnly = false;
   let isKanjiVisible = true;
   let isFuriVisible = true;
   let isReversedCard = false;
 
+  // State Kuis (Pilihan Ganda & Mengetik)
+  let mcTarget = 'arti';        // 'arti' | 'kanji' | 'furigana'
+  let isQuizFuriVisible = true;
+
   let quizPool = [], qi = 0, qScore = 0, answered = false, runId = 0, loadId = 0;
+
+  // ---------- COMPACT TOPBAR SAAT SCROLL LIST ----------
+  const fixedTopbar = $('fixedTopbar');
+  const checklistGridEl = $('checklistGrid');
+  if (fixedTopbar && checklistGridEl) {
+    let listTicking = false;
+    checklistGridEl.addEventListener('scroll', () => {
+      if (!listTicking) {
+        listTicking = true;
+        requestAnimationFrame(() => {
+          fixedTopbar.classList.toggle('is-compact', checklistGridEl.scrollTop > 16);
+          listTicking = false;
+        });
+      }
+    }, { passive: true });
+  }
 
   // ---------- PENYIMPANAN STATUS HAFALAN (LOCALSTORAGE) ----------
   let hafalanStore = {};
@@ -90,54 +236,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function isItemMastered(item) {
     const rec = getItemHafalan(item);
-    return rec && rec.status === 'sudah';
-  }
-
-  function isItemDue(item, now = Date.now()) {
-    const rec = getItemHafalan(item);
-    return rec && rec.status === 'belum' && rec.nextReview && rec.nextReview <= now;
+    return !!(rec && rec.status === 'sudah');
   }
 
   function updateHafalanSummary() {
     const summaryEl = $('hafalanSummary');
     if (!summaryEl) return;
-    const total = rawChapterVocab.length;
-    const masteredCount = rawChapterVocab.filter(isItemMastered).length;
-    summaryEl.textContent = `Hafal: ${masteredCount} / ${total}`;
-  }
-
-  // ---------- FITUR DARK MODE / LIGHT MODE ----------
-  const btnThemeToggle = $('btnThemeToggle');
-
-  function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-      localStorage.setItem('nakama:theme', theme);
-    } catch (e) {}
-  }
-
-  let savedTheme = 'light';
-  try {
-    savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem('nakama:theme') ||
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  } catch (e) {}
-  applyTheme(savedTheme);
-
-  if (btnThemeToggle) {
-    btnThemeToggle.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-      applyTheme(current === 'dark' ? 'light' : 'dark');
-      playTone('pop');
-    });
+    const pool = isWajibOnly ? rawChapterVocab.filter(v => v.wajib) : rawChapterVocab;
+    const total = pool.length;
+    const masteredCount = pool.filter(isItemMastered).length;
+    summaryEl.textContent = isWajibOnly
+      ? `Wajib Hafal: ${masteredCount} / ${total}`
+      : `Hafal: ${masteredCount} / ${total}`;
   }
 
   // =====================================================================
-  //  AUDIO ENGINE v2 — SUARA JEPANG (SpeechSynthesis + opsi AI TTS via proxy)
+  //  AUDIO ENGINE v2.2 — KUALITAS TINGGI UNTUK IPAD, TABLET & KOMPUTER
   // =====================================================================
   let actx = null;
+  const isAppleDevice = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  const isAppleTouch = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-  // ---- Konfigurasi TTS eksternal (tanpa secret di frontend) ----
   const TTS_CONFIG = (() => {
     const meta = document.querySelector('meta[name="nakama-tts-endpoint"]');
     const user = window.NAKAMA_TTS_CONFIG || {};
@@ -146,23 +266,19 @@ document.addEventListener('DOMContentLoaded', () => {
       voiceId: user.voiceId || '',
       style: user.style || 'cute',
       timeoutMs: user.timeoutMs || 6000,
-      cacheMax: user.cacheMax || 80,
+      cacheMax: user.cacheMax || 100,
       failCooldownMs: user.failCooldownMs || 60000
     };
   })();
 
-  // ---- State suara ----
   let jpVoice = null;
   let jpVoiceInfo = { tier: 'none', femaleHint: 'unknown', name: '' };
   let voiceRetryTimers = [];
 
-  // Petunjuk gender dari nama/URI voice. Browser TIDAK menyediakan properti gender,
-  // jadi ini hanya heuristik; hasilnya bisa meleset di perangkat tertentu.
-  const FEMALE_HINT = /(female|woman|girl|kyoko|o-?ren|haruka|ayumi|sayaka|nanami|aoi|mayu|shiori|mizuki|ichika|momo|sakura|yui|hina|ja-jp-x-(htm|jab)|google (日本語|japanese))/;
-  const MALE_HINT = /(\bmale\b|\bman\b|keita|otoya|ichiro|daichi|naoki|hattori|takumi|kenji|ryo\b|ja-jp-x-(jac|jad))/;
-
-  // Kata kunci kualitas (bukan jaminan, hanya indikator)
-  const QUALITY_HIGH = /(neural|natural|premium|enhanced|high[\s-]?quality|wavenet|studio|online|siri)/;
+  const FEMALE_HINT = /(female|woman|girl|kyoko|o-?ren|haruka|ayumi|sayaka|nanami|aoi|mayu|shiori|mizuki|ichika|momo|sakura|yui|hina|ja-jp-x-(htm|jab|jaf)|google (日本語|japanese))/;
+  const MALE_HINT = /(\bmale\b|\bman\b|keita|otoya|ichiro|daichi|naoki|hattori|takumi|kenji|ryo\b|ja-jp-x-(jac|jad|jae))/;
+  const QUALITY_ULTRA = /(neural|natural|premium|enhanced|wavenet|studio|siri)/;
+  const QUALITY_HIGH = /(online|network|high[\s-]?quality)/;
   const QUALITY_LOW = /(compact|espeak|novelty|robot)/;
 
   const normLang = l => String(l || '').toLowerCase().replace('_', '-');
@@ -172,32 +288,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const lang = normLang(v.lang);
     let s = 0;
 
-    // Bahasa
     if (lang === 'ja-jp') s += 60;
     else if (lang.startsWith('ja')) s += 45;
     else return -Infinity;
 
-    // Perkiraan gender (cewek diutamakan)
     const looksFemale = FEMALE_HINT.test(name);
     const looksMale = MALE_HINT.test(name);
-    if (looksMale && !looksFemale) s -= 200;
-    else if (looksFemale) s += 90;
+    if (looksMale && !looksFemale) s -= 220;
+    else if (looksFemale) s += 100;
 
-    // Kualitas
-    if (QUALITY_HIGH.test(name)) s += 70;
-    if (QUALITY_LOW.test(name)) s -= 60;
-    if (!v.localService) s += 25;            // voice online/jaringan umumnya lebih natural
-    if (/microsoft/.test(name) && /online|natural/.test(name)) s += 30;
-    if (/google/.test(name)) s += 20;
-    if (v.default) s += 3;
+    if (QUALITY_ULTRA.test(name)) s += 95;
+    else if (QUALITY_HIGH.test(name)) s += 65;
+    if (QUALITY_LOW.test(name)) s -= 70;
+
+    if (!v.localService) s += 30;
+    if (/nanami/.test(name) && /online|natural/.test(name)) s += 45;
+    if (/kyoko/.test(name) && /premium|enhanced/.test(name)) s += 45;
+    if (/google/.test(name)) s += 25;
+    if (v.default) s += 4;
 
     return s;
   }
 
   function tierOf(v) {
     const name = `${v.name || ''} ${v.voiceURI || ''}`.toLowerCase();
-    if (QUALITY_HIGH.test(name)) return 'high';
-    if (!v.localService) return 'good';
+    if (QUALITY_ULTRA.test(name)) return 'ultra';
+    if (QUALITY_HIGH.test(name) || !v.localService) return 'high';
     return 'basic';
   }
 
@@ -224,8 +340,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return jpVoice;
   }
 
-  // Muat voice dengan benar: langsung, via voiceschanged, dan retry berkala
-  // (Chrome sering mengisi daftar voice secara asinkron).
   function initVoices() {
     if (!('speechSynthesis' in window)) return;
     const synth = window.speechSynthesis;
@@ -239,52 +353,48 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     voiceRetryTimers.forEach(clearTimeout);
-    voiceRetryTimers = [250, 600, 1200, 2500, 5000].map(ms =>
+    voiceRetryTimers = [200, 600, 1400, 2800].map(ms =>
       setTimeout(() => { if (!jpVoice) selectBestJapaneseVoice(); }, ms)
     );
   }
   initVoices();
 
-  // Gesture pertama pengguna: segarkan daftar voice (membantu Chrome Android)
   window.addEventListener('pointerdown', () => {
     if (!jpVoice) selectBestJapaneseVoice();
   }, { once: true, passive: true });
 
-  // ---- Profil suara: lembut, jernih, sedikit tinggi tapi tetap natural ----
   function getVoiceProfile() {
-    if (jpVoiceInfo.tier === 'high') {
-      // Voice neural/natural sudah ekspresif: jangan dipaksa terlalu tinggi
-      return { rate: 0.92, pitch: 1.08, volume: 1.0 };
-    }
     if (jpVoiceInfo.femaleHint === 'male') {
-      // Hanya voice cowok yang tersedia: naikkan pitch sedikit (hasil tetap terbatas)
-      return { rate: 0.93, pitch: 1.35, volume: 1.0 };
+      return { rate: 0.92, pitch: 1.22, volume: 1.0 };
     }
-    return { rate: 0.9, pitch: 1.18, volume: 1.0 };
+    if (jpVoiceInfo.tier === 'ultra') {
+      return { rate: 0.94, pitch: 1.02, volume: 1.0 };
+    }
+    if (jpVoiceInfo.tier === 'high' || isAppleDevice) {
+      return { rate: 0.91, pitch: 1.05, volume: 1.0 };
+    }
+    return { rate: 0.9, pitch: 1.08, volume: 1.0 };
   }
 
-  // ---- Persiapan teks agar pelafalan lebih akurat ----
-  // Pemanggil sudah mengirim furigana (bacaan), jadi kanji tidak salah dibaca.
   function prepareSpeechText(text) {
     let t = String(text == null ? '' : text)
-      .replace(/[（(][^）)]*[）)]/g, ' ')   // buang keterangan dalam kurung
-      .replace(/[〜～~]/g, '')               // tanda "sampai/pola"
-      .replace(/[\/／]/g, '、')              // pemisah varian -> jeda
+      .replace(/[（(][^）)]*[）)]/g, ' ')
+      .replace(/[〜～~]/g, '')
+      .replace(/[\/／]/g, '、')
       .replace(/\s+/g, ' ')
       .trim();
     if (!t) return '';
-    if (!/[。！？!?、.]$/.test(t)) t += '。';  // akhiran memberi intonasi turun yang natural
+    if (!/[。！？!?、.]$/.test(t)) t += '。';
     return t;
   }
 
-  // ---- Kanal audio tunggal (anti suara ganda) ----
   let speakToken = 0;
-  let currentUtterance = null;      // referensi agar tidak di-GC (bug Chrome)
-  let audioEl = null;               // satu elemen <audio> dipakai ulang
+  let currentUtterance = null;
+  let audioEl = null;
   let remoteAbort = null;
   let remoteFailUntil = 0;
   let lastSpoken = { text: '', at: 0 };
-  const remoteCache = new Map();    // teks -> URL audio
+  const remoteCache = new Map();
 
   function stopPlayback() {
     if (remoteAbort) { try { remoteAbort.abort(); } catch (e) {} remoteAbort = null; }
@@ -370,12 +480,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (remoteAbort === ctrl) remoteAbort = null;
     }
 
-    if (token !== speakToken || !audioOn) return;   // sudah digantikan permintaan baru
+    if (token !== speakToken || !audioOn) return;
 
     if (!audioEl) audioEl = new Audio();
     audioEl.src = url;
     audioEl.volume = 1.0;
-    await audioEl.play();                           // gagal -> fallback ke browser TTS
+    await audioEl.play();
   }
 
   function speakWithBrowser(text, token) {
@@ -383,10 +493,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const synth = window.speechSynthesis;
     if (!jpVoice) selectBestJapaneseVoice();
 
-    try { synth.cancel(); } catch (e) {}
+    const wasSpeaking = synth.speaking || synth.pending;
+    if (wasSpeaking) {
+      try { synth.cancel(); } catch (e) {}
+    }
 
-    // Jeda singkat setelah cancel() mencegah Chrome menelan utterance berikutnya
-    setTimeout(() => {
+    const doSpeak = () => {
       if (token !== speakToken || !audioOn) return;
 
       const ut = new SpeechSynthesisUtterance(text);
@@ -404,40 +516,45 @@ document.addEventListener('DOMContentLoaded', () => {
       currentUtterance = ut;
       try { if (synth.paused) synth.resume(); } catch (e) {}
       synth.speak(ut);
-    }, 60);
+    };
+
+    if (isAppleTouch || !wasSpeaking) {
+      doSpeak();
+    } else {
+      setTimeout(doSpeak, 40);
+    }
   }
 
-  // API publik lama dipertahankan: speakJapanese(text)
   function speakJapanese(text) {
     if (!audioOn || !text) return;
 
     const spoken = prepareSpeechText(text);
     if (!spoken) return;
 
-    // Abaikan ketukan beruntun untuk teks yang sama (<250 ms)
     const t = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     if (spoken === lastSpoken.text && t - lastSpoken.at < 250) return;
     lastSpoken = { text: spoken, at: t };
 
-    stopPlayback();                 // hentikan suara sebelumnya -> tidak ada tumpang tindih
+    if (remoteAbort) { try { remoteAbort.abort(); } catch (e) {} remoteAbort = null; }
+    if (audioEl) { try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {} }
+
     const token = ++speakToken;
 
     if (remoteAvailable()) {
+      if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
       speakWithRemote(spoken, token).catch(() => {
-        if (token !== speakToken) return;                 // sengaja dibatalkan
+        if (token !== speakToken) return;
         remoteFailUntil = Date.now() + TTS_CONFIG.failCooldownMs;
-        speakWithBrowser(spoken, token);                  // fallback otomatis
+        speakWithBrowser(spoken, token);
       });
     } else {
       speakWithBrowser(spoken, token);
     }
   }
 
-  // Hentikan suara saat tab disembunyikan / halaman ditutup
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeech(); });
   window.addEventListener('pagehide', stopSpeech);
 
-  // Info diagnostik (opsional, untuk Console): NakamaVoice.info()
   window.NakamaVoice = {
     info: () => ({
       voice: jpVoiceInfo.name || '(tidak ada voice Jepang terdeteksi)',
@@ -452,13 +569,13 @@ document.addEventListener('DOMContentLoaded', () => {
     stop: stopSpeech
   };
 
-  // ---------- EFEK BUNYI UI (WEB AUDIO) ----------
+  // ---------- EFEK SUARA UI ----------
   const TONES = {
-    pop: ['sine', 560, 290, 0.08, 0.1],
-    correct: ['sine', 580, 1160, 0.18, 0.16],
-    wrong: ['sawtooth', 280, 150, 0.18, 0.12],
+    pop: ['sine', 560, 290, 0.08, 0.09],
+    correct: ['sine', 580, 1160, 0.16, 0.14],
+    wrong: ['sawtooth', 280, 150, 0.16, 0.1],
     flip: ['sine', 420, 240, 0.07, 0.08],
-    win: ['triangle', 523, 1046, 0.35, 0.16]
+    win: ['triangle', 523, 1046, 0.3, 0.14]
   };
 
   function playTone(type) {
@@ -485,165 +602,136 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
   }
 
-  // ---------- VISUAL FX ----------
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
-
-  if (!reduce) {
-    const sun = $('sun');
-    if (sun && fine) {
-      addEventListener('pointermove', e => {
-        sun.style.transform = `translate(${(e.clientX / innerWidth - 0.5) * -30}px, ${(e.clientY / innerHeight - 0.5) * -30}px)`;
-      });
-    }
-
-    const fx = $('fx');
-    const sparkColors = ['#D8F5E0', '#DFF2FE', '#FEF0C7', '#EDE4FF'];
-    addEventListener('pointerdown', e => {
-      if (!fx || e.target.closest('button, input, a')) return;
-      const pulse = document.createElement('div');
-      pulse.className = 'pulse';
-      pulse.style.left = e.clientX + 'px';
-      pulse.style.top = e.clientY + 'px';
-      pulse.onanimationend = () => pulse.remove();
-      fx.appendChild(pulse);
-
-      for (let i = 0; i < 4; i++) {
-        const angle = (Math.PI * 2 * i) / 4 + Math.random() * 0.5;
-        const dist = 32 + Math.random() * 40;
-        const sp = document.createElement('span');
-        sp.className = 'spark';
-        sp.style.left = e.clientX + 'px';
-        sp.style.top = e.clientY + 'px';
-        sp.style.background = sparkColors[i % sparkColors.length];
-        sp.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        sp.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
-        sp.style.setProperty('--r', `${(Math.random() - 0.5) * 160}deg`);
-        sp.onanimationend = () => sp.remove();
-        fx.appendChild(sp);
-      }
-    });
-
-    const canvas = $('mouseTrail');
-    if (canvas && fine) {
-      const cctx = canvas.getContext('2d');
-      const resizeCanvas = () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      };
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-
-      let mx = -100, my = -100, x = mx, y = my;
-      const pts = [];
-
-      window.addEventListener('pointermove', e => {
-        mx = e.clientX;
-        my = e.clientY;
-      });
-
-      (function drawTrail() {
-        x += (mx - x) * 0.32;
-        y += (my - y) * 0.32;
-        pts.push({ x, y });
-        if (pts.length > 14) pts.shift();
-
-        cctx.clearRect(0, 0, canvas.width, canvas.height);
-        cctx.lineCap = 'round';
-        cctx.lineJoin = 'round';
-
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        for (let i = 1; i < pts.length; i++) {
-          const t = i / pts.length;
-          cctx.strokeStyle = isDark ? `rgba(110, 231, 183, ${t * 0.24})` : `rgba(21, 128, 61, ${t * 0.18})`;
-          cctx.lineWidth = t * 8;
-          cctx.beginPath();
-          cctx.moveTo(pts[i - 1].x, pts[i - 1].y);
-          cctx.lineTo(pts[i].x, pts[i].y);
-          cctx.stroke();
-        }
-        requestAnimationFrame(drawTrail);
-      })();
-    }
-  }
-
-  // ---------- NOTIFIKASI STATUS DATA (HANYA UNTUK ERROR / PERINGATAN) ----------
+  // ---------- NOTIFIKASI STATUS DATA ----------
   let noticeTimer = null;
   function showNotice(msg, autoHide = 0) {
     const n = $('dataNotice');
+    if (!n) return;
     clearTimeout(noticeTimer);
     n.textContent = msg;
     n.hidden = false;
     if (autoHide) noticeTimer = setTimeout(() => { n.hidden = true; }, autoHide);
   }
-  const hideNotice = () => { clearTimeout(noticeTimer); $('dataNotice').hidden = true; };
+  const hideNotice = () => {
+    clearTimeout(noticeTimer);
+    if ($('dataNotice')) $('dataNotice').hidden = true;
+  };
 
-  // ---------- MODAL PILIH PART SOUMATOME ----------
+  // ---------- MODAL PILIH PART SOUMATOME (2 KOLOM ELEGAN) ----------
   const modalGrid = $('modalChapterGrid');
   const chapterModal = $('chapterModal');
   const openModalBtn = $('openChapterModal');
   const closeModalBtn = $('closeChapterModal');
-  const currentChapterDisplay = $('currentChapterDisplay');
   let gridButtons = [];
 
   function buildModalButtons(parts) {
+    if (!modalGrid) return;
     modalGrid.innerHTML = '';
     gridButtons = [];
 
+    const frag = document.createDocumentFragment();
     parts.forEach(partNum => {
+      const padded = partNum < 10 ? `0${partNum}` : `${partNum}`;
+
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'chapter-grid-item';
+      btn.className = 'category-card-btn';
       btn.dataset.part = partNum;
       btn.innerHTML = `
-        <span class="cgi-num">Part ${partNum}</span>
-        <span class="cgi-label">SOUMATOME</span>
+        <span class="cat-jp-box">${padded}</span>
+        <span class="cat-text-wrap">
+          <span class="cat-title">Part ${partNum}</span>
+          <span class="cat-sub">Soumatome</span>
+        </span>
       `;
 
       btn.addEventListener('click', () => {
+        playTone('pop');
         changePart(partNum);
         closeModal();
       });
 
-      modalGrid.appendChild(btn);
+      frag.appendChild(btn);
       gridButtons.push(btn);
     });
+    modalGrid.appendChild(frag);
 
     updatePartUI();
   }
 
-  function openModal() { chapterModal.classList.add('open'); }
-  function closeModal() { chapterModal.classList.remove('open'); }
+  function openModal() { if (chapterModal) chapterModal.classList.add('open'); }
+  function closeModal() { if (chapterModal) chapterModal.classList.remove('open'); }
 
-  openModalBtn.addEventListener('click', openModal);
-  closeModalBtn.addEventListener('click', closeModal);
-  chapterModal.addEventListener('click', e => {
-    if (e.target === chapterModal) closeModal();
-  });
+  if (openModalBtn) openModalBtn.addEventListener('click', openModal);
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+  if (chapterModal) {
+    chapterModal.addEventListener('click', e => {
+      if (e.target === chapterModal) closeModal();
+    });
+  }
 
   function updatePartUI() {
-    currentChapterDisplay.textContent = `Part ${currentPart}`;
+    const padded = currentPart < 10 ? `0${currentPart}` : `${currentPart}`;
     document.title = `Nakama Gakkou — Part ${currentPart}`;
+    if (openModalBtn) {
+      openModalBtn.title = `Pilih Part Soumatome (Part ${padded})`;
+      openModalBtn.setAttribute('aria-label', `Pilih Part Soumatome: Part ${padded}`);
+    }
     gridButtons.forEach(btn => {
       btn.classList.toggle('active', parseInt(btn.dataset.part, 10) === currentPart);
     });
   }
 
-  // ---------- KONTROL KARTU: KANJI, FURIGANA, ARAH, ACAK ----------
+  // ---------- KONTROL KARTU FLASHCARD: WAJIB, KANJI, FURIGANA, ARAH, ACAK ----------
+  function updateWajibUI() {
+    const btn = $('toggleWajibBtn');
+    const dot = $('wajibStatusDot');
+    const lbl = $('toggleWajibLabel');
+    if (lbl) lbl.textContent = isWajibOnly ? 'Wajib: ON' : 'Wajib: OFF';
+    if (dot) dot.classList.toggle('is-off', !isWajibOnly);
+    if (btn) {
+      btn.classList.toggle('bg-amber', isWajibOnly);
+      btn.classList.toggle('bg-surface', !isWajibOnly);
+    }
+  }
+
+  function toggleWajibOnly() {
+    if (!isWajibOnly) {
+      const wajibItems = rawChapterVocab.filter(v => v.wajib);
+      if (!wajibItems.length) {
+        showNotice(`Part ${currentPart} belum memiliki kosakata wajib.`, 3000);
+        playTone('wrong');
+        return;
+      }
+    }
+    isWajibOnly = !isWajibOnly;
+    updateWajibUI();
+    playTone('pop');
+    syncActiveVocab(0);
+  }
+
   function updateCardVisibilityUI() {
     const container = $('carouselContainer');
-    container.classList.toggle('kanji-off', !isKanjiVisible);
-    container.classList.toggle('furi-off', !isFuriVisible);
+    if (container) {
+      container.classList.toggle('kanji-off', !isKanjiVisible);
+      container.classList.toggle('furi-off', !isFuriVisible);
+    }
 
-    $('toggleKanjiLabel').textContent = isKanjiVisible ? 'Kanji: ON' : 'Kanji: OFF';
-    $('kanjiStatusDot').classList.toggle('is-off', !isKanjiVisible);
-    $('toggleKanjiBtn').classList.toggle('bg-matcha', isKanjiVisible);
-    $('toggleKanjiBtn').classList.toggle('bg-surface', !isKanjiVisible);
+    if ($('toggleKanjiLabel')) $('toggleKanjiLabel').textContent = isKanjiVisible ? 'Kanji: ON' : 'Kanji: OFF';
+    if ($('kanjiStatusDot')) $('kanjiStatusDot').classList.toggle('is-off', !isKanjiVisible);
+    if ($('toggleKanjiBtn')) {
+      $('toggleKanjiBtn').classList.toggle('bg-matcha', isKanjiVisible);
+      $('toggleKanjiBtn').classList.toggle('bg-surface', !isKanjiVisible);
+    }
 
-    $('toggleFuriLabel').textContent = isFuriVisible ? 'Furigana: ON' : 'Furigana: OFF';
-    $('furiStatusDot').classList.toggle('is-off', !isFuriVisible);
-    $('toggleFuriBtn').classList.toggle('bg-sky', isFuriVisible);
-    $('toggleFuriBtn').classList.toggle('bg-surface', !isFuriVisible);
+    if ($('toggleFuriLabel')) $('toggleFuriLabel').textContent = isFuriVisible ? 'Furigana: ON' : 'Furigana: OFF';
+    if ($('furiStatusDot')) $('furiStatusDot').classList.toggle('is-off', !isFuriVisible);
+    if ($('toggleFuriBtn')) {
+      $('toggleFuriBtn').classList.toggle('bg-sky', isFuriVisible);
+      $('toggleFuriBtn').classList.toggle('bg-surface', !isFuriVisible);
+    }
+
+    updateWajibUI();
   }
 
   function toggleKanjiVisibility() {
@@ -662,53 +750,122 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function toggleCardDirection() {
     isReversedCard = !isReversedCard;
-    $('swapDirectionLabel').textContent = isReversedCard ? 'JP ➔ ID' : 'ID ➔ JP';
-    Carousel.render(Carousel.index);
+    if ($('swapDirectionLabel')) {
+      $('swapDirectionLabel').textContent = isReversedCard ? 'JP ➔ ID' : 'ID ➔ JP';
+    }
+    Carousel.render();
     playTone('flip');
   }
 
   function handleShuffleCards() {
     if (activeVocab.length <= 1) return;
     activeVocab = shuffle(activeVocab);
-    Carousel.render(0);
+    Carousel.index = 0;
+    Carousel.render();
     playTone('pop');
   }
 
-  $('toggleKanjiBtn').addEventListener('click', toggleKanjiVisibility);
-  $('toggleFuriBtn').addEventListener('click', toggleFuriVisibility);
-  $('swapDirectionBtn').addEventListener('click', toggleCardDirection);
-  $('shuffleBtn').addEventListener('click', handleShuffleCards);
+  $('toggleWajibBtn')?.addEventListener('click', toggleWajibOnly);
+  $('toggleKanjiBtn')?.addEventListener('click', toggleKanjiVisibility);
+  $('toggleFuriBtn')?.addEventListener('click', toggleFuriVisibility);
+  $('swapDirectionBtn')?.addEventListener('click', toggleCardDirection);
+  $('shuffleBtn')?.addEventListener('click', handleShuffleCards);
 
-  // ---------- PRIORITAS ANTREAN SPACED REPETITION ----------
-  function prioritizeVocab(list) {
-    const now = Date.now();
-    return [...list].sort((a, b) => {
-      const aDue = isItemDue(a, now) ? 1 : 0;
-      const bDue = isItemDue(b, now) ? 1 : 0;
-      if (aDue !== bDue) return bDue - aDue;
+  // ---------- KONTROL FURIGANA SOAL KUIS (PILIHAN GANDA & MENGETIK) ----------
+  function updateQuizFuriUI() {
+    const labelText = isQuizFuriVisible ? 'Furigana: ON' : 'Furigana: OFF';
 
-      const recA = getItemHafalan(a);
-      const recB = getItemHafalan(b);
-      const aBelum = recA && recA.status === 'belum' ? 1 : 0;
-      const bBelum = recB && recB.status === 'belum' ? 1 : 0;
+    const mcBtn = $('btnMcToggleFuri');
+    if (mcBtn) {
+      mcBtn.hidden = (mcTarget === 'furigana');
+      mcBtn.classList.toggle('bg-sky', isQuizFuriVisible);
+      mcBtn.classList.toggle('bg-surface', !isQuizFuriVisible);
+    }
+    if ($('mcFuriDot')) $('mcFuriDot').classList.toggle('is-off', !isQuizFuriVisible);
+    if ($('mcFuriLabel')) $('mcFuriLabel').textContent = labelText;
 
-      if (aBelum && bBelum) {
-        return (recA.nextReview || 0) - (recB.nextReview || 0);
-      }
-      return a.id - b.id;
-    });
+    const typingBtn = $('btnTypingToggleFuri');
+    if (typingBtn) {
+      typingBtn.classList.toggle('bg-sky', isQuizFuriVisible);
+      typingBtn.classList.toggle('bg-surface', !isQuizFuriVisible);
+    }
+    if ($('typingFuriDot')) $('typingFuriDot').classList.toggle('is-off', !isQuizFuriVisible);
+    if ($('typingFuriLabel')) $('typingFuriLabel').textContent = labelText;
   }
 
-  // ---------- PENCARIAN & CHECKLIST ----------
+  function toggleQuizFuri() {
+    isQuizFuriVisible = !isQuizFuriVisible;
+    updateQuizFuriUI();
+    playTone('pop');
+
+    if (quizPool[qi]) {
+      if (mode === 'mc') {
+        renderMcPrompt(quizPool[qi]);
+      } else if (mode === 'typing') {
+        renderTypingPrompt(quizPool[qi]);
+      }
+    }
+  }
+
+  $('btnMcToggleFuri')?.addEventListener('click', toggleQuizFuri);
+  $('btnTypingToggleFuri')?.addEventListener('click', toggleQuizFuri);
+  updateQuizFuriUI();
+
+  // ---------- PILIHAN TARGET JAWABAN PILIHAN GANDA (ARTI / KANJI / FURIGANA) ----------
+  const mcTargetButtons = Array.from(document.querySelectorAll('#mcTargetSelector .seg-btn'));
+
+  function setMcTarget(target) {
+    if (!['arti', 'kanji', 'furigana'].includes(target)) return;
+    if (mcTarget === target) return;
+    mcTarget = target;
+
+    mcTargetButtons.forEach(btn => {
+      const active = btn.dataset.mcTarget === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    updateQuizFuriUI();
+    playTone('pop');
+    if (mode === 'mc') startQuiz('mc');
+  }
+
+  mcTargetButtons.forEach(btn => {
+    btn.addEventListener('click', () => setMcTarget(btn.dataset.mcTarget));
+  });
+
+  // ---------- PEMBANGUNAN ANTREAN AWAL (TANPA DUPLIKASI) ----------
+  function buildQueueFromSelection(list) {
+    const seen = new Set();
+    const fresh = [];
+    const again = [];
+
+    list.forEach(item => {
+      if (seen.has(item.id)) return;
+      seen.add(item.id);
+      const rec = getItemHafalan(item);
+      if (rec && rec.status === 'belum') {
+        again.push({ item, order: rec.updatedAt || 0 });
+      } else {
+        fresh.push(item);
+      }
+    });
+
+    again.sort((a, b) => a.order - b.order);
+    return [...fresh, ...again.map(x => x.item)];
+  }
+
+  // ---------- PENCARIAN (DEBOUNCED) & CHECKLIST ----------
   const searchInput = $('searchInput');
   const btnClearSearch = $('btnClearSearch');
 
   function syncActiveVocab(preserveIndex = 0) {
-    const query = searchInput.value.trim().toLowerCase();
-    btnClearSearch.hidden = !query;
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    if (btnClearSearch) btnClearSearch.hidden = !query;
 
     const filtered = rawChapterVocab.filter(item => {
       if (!selectedIds.has(item.id)) return false;
+      if (isWajibOnly && !item.wajib) return false;
       if (!query) return true;
       const arti = (item.arti || '').toLowerCase();
       const furi = (item.furigana || '').toLowerCase();
@@ -716,13 +873,16 @@ document.addEventListener('DOMContentLoaded', () => {
       return arti.includes(query) || furi.includes(query) || kanji.includes(query);
     });
 
-    activeVocab = prioritizeVocab(filtered);
+    activeVocab = buildQueueFromSelection(filtered);
 
-    $('selectedCountBadge').textContent = `${selectedIds.size} / ${rawChapterVocab.length} Terpilih`;
+    if ($('selectedCountBadge')) {
+      $('selectedCountBadge').textContent = `${selectedIds.size} / ${rawChapterVocab.length} Terpilih`;
+    }
     updateHafalanSummary();
 
     if (mode === 'carousel') {
-      Carousel.render(preserveIndex);
+      Carousel.index = activeVocab.length ? Math.max(0, Math.min(preserveIndex, activeVocab.length - 1)) : 0;
+      Carousel.render();
     } else if (mode === 'list') {
       renderChecklist();
     } else if (mode === 'mc' || mode === 'typing') {
@@ -736,8 +896,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  searchInput.addEventListener('input', () => syncActiveVocab(0));
-  btnClearSearch.addEventListener('click', () => {
+  searchInput?.addEventListener('input', debounce(() => syncActiveVocab(0), 120));
+  btnClearSearch?.addEventListener('click', () => {
     searchInput.value = '';
     syncActiveVocab(0);
     searchInput.focus();
@@ -745,9 +905,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderChecklist() {
     const grid = $('checklistGrid');
-    grid.innerHTML = '';
+    if (!grid) return;
 
-    const query = searchInput.value.trim().toLowerCase();
+    const query = (searchInput?.value || '').trim().toLowerCase();
     const listToShow = !query
       ? rawChapterVocab
       : rawChapterVocab.filter(item =>
@@ -756,6 +916,7 @@ document.addEventListener('DOMContentLoaded', () => {
           item.kanji.toLowerCase().includes(query)
         );
 
+    const frag = document.createDocumentFragment();
     listToShow.forEach(item => {
       const isChecked = selectedIds.has(item.id);
       const mastered = isItemMastered(item);
@@ -765,7 +926,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const mainJp = item.hasKanji ? item.kanji : item.furigana;
       const subJp = item.hasKanji ? item.furigana : '';
 
-      const badgeHtml = mastered
+      const wajibBadgeHtml = item.wajib
+        ? `<span class="tile-type-badge is-wajib">★ Wajib</span>`
+        : '';
+
+      const statusBadgeHtml = mastered
         ? `<span class="tile-type-badge is-mastered">Hafal</span>`
         : `<span class="tile-type-badge ${item.hasKanji ? 'is-kanji' : 'is-kana'}">${item.hasKanji ? 'Kanji' : 'Kana'}</span>`;
 
@@ -777,9 +942,12 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="tile-jp">
             <span class="tile-kanji furigana-font">${esc(mainJp)}</span>
             ${subJp ? `<span class="tile-furi furigana-font">${esc(subJp)}</span>` : ''}
-            ${badgeHtml}
           </div>
           <span class="tile-arti">${esc(item.arti)}</span>
+        </div>
+        <div class="tile-badges">
+          ${wajibBadgeHtml}
+          ${statusBadgeHtml}
         </div>
       `;
 
@@ -800,21 +968,27 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
         playTone('pop');
-        $('selectedCountBadge').textContent = `${selectedIds.size} / ${rawChapterVocab.length} Terpilih`;
-        const q = searchInput.value.trim().toLowerCase();
-        activeVocab = prioritizeVocab(
+        if ($('selectedCountBadge')) {
+          $('selectedCountBadge').textContent = `${selectedIds.size} / ${rawChapterVocab.length} Terpilih`;
+        }
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        activeVocab = buildQueueFromSelection(
           rawChapterVocab.filter(v =>
             selectedIds.has(v.id) &&
+            (!isWajibOnly || v.wajib) &&
             (!q || v.arti.toLowerCase().includes(q) || v.furigana.toLowerCase().includes(q) || v.kanji.toLowerCase().includes(q))
           )
         );
       });
 
-      grid.appendChild(tile);
+      frag.appendChild(tile);
     });
+
+    grid.innerHTML = '';
+    grid.appendChild(frag);
   }
 
-  $('selectAllBtn').addEventListener('click', () => {
+  $('selectAllBtn')?.addEventListener('click', () => {
     const store = getPartStore();
     rawChapterVocab.forEach(v => {
       selectedIds.add(v.id);
@@ -822,39 +996,67 @@ document.addEventListener('DOMContentLoaded', () => {
       if (store[k] && store[k].status === 'sudah') delete store[k];
     });
     saveHafalanStore();
+    isWajibOnly = false;
+    updateWajibUI();
     playTone('pop');
     syncActiveVocab(0);
   });
 
-  $('selectKanjiOnlyBtn').addEventListener('click', () => {
+  $('selectWajibOnlyBtn')?.addEventListener('click', () => {
+    const wajibItems = rawChapterVocab.filter(v => v.wajib);
+    if (!wajibItems.length) {
+      showNotice(`Part ${currentPart} belum memiliki kosakata wajib.`, 3000);
+      playTone('wrong');
+      return;
+    }
+    const store = getPartStore();
+    wajibItems.forEach(v => {
+      const k = getItemKey(v);
+      if (store[k] && store[k].status === 'sudah') delete store[k];
+    });
+    saveHafalanStore();
+    selectedIds = new Set(wajibItems.map(v => v.id));
+    isWajibOnly = true;
+    updateWajibUI();
+    playTone('pop');
+    syncActiveVocab(0);
+  });
+
+  $('selectKanjiOnlyBtn')?.addEventListener('click', () => {
     const kanjiItems = rawChapterVocab.filter(v => v.hasKanji);
     if (!kanjiItems.length) {
       showNotice(`Part ${currentPart} tidak memiliki kosakata ber-Kanji.`, 3000);
       return;
     }
+    isWajibOnly = false;
+    updateWajibUI();
     selectedIds = new Set(kanjiItems.map(v => v.id));
     playTone('pop');
     syncActiveVocab(0);
   });
 
-  $('selectKanaOnlyBtn').addEventListener('click', () => {
+  $('selectKanaOnlyBtn')?.addEventListener('click', () => {
     const kanaItems = rawChapterVocab.filter(v => !v.hasKanji);
     if (!kanaItems.length) {
       showNotice(`Semua kosakata di Part ${currentPart} mengandung Kanji.`, 3000);
       return;
     }
+    isWajibOnly = false;
+    updateWajibUI();
     selectedIds = new Set(kanaItems.map(v => v.id));
     playTone('pop');
     syncActiveVocab(0);
   });
 
-  $('deselectAllBtn').addEventListener('click', () => {
+  $('deselectAllBtn')?.addEventListener('click', () => {
+    isWajibOnly = false;
+    updateWajibUI();
     selectedIds.clear();
     playTone('pop');
     syncActiveVocab(0);
   });
 
-  // ---------- AKSI STATUS HAFALAN: "SUDAH" & "BELUM" (TANPA NOTIF) ----------
+  // ---------- AKSI STATUS HAFALAN (LANGSUNG & BERSIH) ----------
   const btnStatusBelum = $('btnStatusBelum');
   const btnStatusSudah = $('btnStatusSudah');
 
@@ -872,8 +1074,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const store = getPartStore();
     store[getItemKey(item)] = {
       status: 'sudah',
-      level: 0,
-      nextReview: null,
       updatedAt: Date.now()
     };
     saveHafalanStore();
@@ -881,8 +1081,14 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedIds.delete(item.id);
     playTone('correct');
 
-    const nextIdx = Math.min(Carousel.index, Math.max(0, activeVocab.length - 2));
-    syncActiveVocab(nextIdx);
+    activeVocab.splice(Carousel.index, 1);
+    Carousel.index = activeVocab.length ? Math.min(Carousel.index, activeVocab.length - 1) : 0;
+
+    if ($('selectedCountBadge')) {
+      $('selectedCountBadge').textContent = `${selectedIds.size} / ${rawChapterVocab.length} Terpilih`;
+    }
+    updateHafalanSummary();
+    Carousel.render();
   }
 
   function markCurrentBelum() {
@@ -891,18 +1097,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!item) return;
 
     const store = getPartStore();
-    const key = getItemKey(item);
-    const prev = store[key];
-
-    const nextLevel = (prev && prev.status === 'belum')
-      ? Math.min((prev.level || 0) + 1, SR_INTERVALS_MIN.length - 1)
-      : 0;
-    const delayMin = SR_INTERVALS_MIN[nextLevel];
-
-    store[key] = {
+    store[getItemKey(item)] = {
       status: 'belum',
-      level: nextLevel,
-      nextReview: Date.now() + delayMin * 60 * 1000,
       updatedAt: Date.now()
     };
     saveHafalanStore();
@@ -913,266 +1109,249 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeVocab.length > 1) {
       const [moved] = activeVocab.splice(Carousel.index, 1);
       activeVocab.push(moved);
-      const nextIdx = Carousel.index >= activeVocab.length ? 0 : Carousel.index;
-      Carousel.render(nextIdx);
-    } else {
-      Carousel.render(0);
+      if (Carousel.index >= activeVocab.length) Carousel.index = 0;
     }
+    Carousel.render();
   }
 
   btnStatusSudah?.addEventListener('click', markCurrentSudah);
   btnStatusBelum?.addEventListener('click', markCurrentBelum);
 
-  // Pemeriksa Otomatis Spaced Repetition (tanpa notif pop-up)
-  setInterval(() => {
-    if (mode !== 'carousel' || !activeVocab.length) return;
-    const now = Date.now();
-    const dueIdx = activeVocab.findIndex((item, idx) => idx !== Carousel.index && isItemDue(item, now));
-    if (dueIdx !== -1) {
-      const [dueItem] = activeVocab.splice(dueIdx, 1);
-      const insertPos = Math.min(Carousel.index + 1, activeVocab.length);
-      activeVocab.splice(insertPos, 0, dueItem);
-
-      const currentCardEl = $('carouselContainer')?.children[Carousel.index];
-      const isFlipped = currentCardEl && currentCardEl.classList.contains('is-flipped');
-      if (!isFlipped) {
-        Carousel.render(insertPos);
-      }
-    }
-  }, 5000);
-
-  // ---------- FLASHCARD KOSAKATA INTERAKTIF ----------
-  function buildJapaneseContentHTML(v, includeSubArti = false) {
+  // ---------- FLASHCARD ENGINE ----------
+  function buildJapaneseContentHTML(v) {
     if (v.hasKanji) {
       return `
         <span class="c-kanji furigana-font">${esc(v.kanji)}</span>
         <span class="c-furigana-pill furigana-font">${esc(v.furigana)}</span>
-        ${includeSubArti ? `<span class="c-arti-sub">${esc(v.arti)}</span>` : ''}
       `;
     }
-    return `
-      <span class="c-kana-only furigana-font">${esc(v.furigana)}</span>
-      ${includeSubArti ? `<span class="c-arti-sub">${esc(v.arti)}</span>` : ''}
-    `;
+    return `<span class="c-kana-only furigana-font">${esc(v.furigana)}</span>`;
   }
+
+  let wasSwiping = false;
 
   const Carousel = {
     index: 0,
-    render(startIndex = 0) {
+    activeCardEl: null,
+
+    render() {
       const container = $('carouselContainer');
-      container.innerHTML = '';
+      if (!container) return;
+      const n = activeVocab.length;
+      if ($('carouselCounter')) {
+        $('carouselCounter').textContent = n ? `${Math.min(this.index + 1, n)} / ${n}` : '0 / 0';
+      }
       updateCardVisibilityUI();
       updateStatusButtonsState();
 
-      if (!activeVocab.length) {
-        $('carouselCounter').textContent = '0 / 0';
-        const allDone = rawChapterVocab.length > 0 && rawChapterVocab.every(isItemMastered);
-        container.innerHTML = `
-          <div class="chapter-flashcard center">
-            <div class="carousel-card-inner">
-              <div class="carousel-face front">
-                <div class="face-top-bar"><span class="c-tag">${allDone ? 'Selesai' : 'Info'}</span></div>
-                <div class="face-center-content"><span class="c-arti">${allDone ? 'Semua Sudah Hafal!' : 'Tidak Ada Kata Aktif'}</span></div>
-                <div class="face-bottom-hint">${allDone ? 'Buka "Pilih Kata" untuk mengulang materi lagi' : 'Pilih kata di menu "Pilih Kata" atau ubah pencarian'}</div>
-              </div>
-            </div>
-          </div>`;
-        return;
-      }
+      container.innerHTML = '';
 
-      const now = Date.now();
-      activeVocab.forEach((v, i) => {
+      if (!n) {
+        const pool = isWajibOnly ? rawChapterVocab.filter(v => v.wajib) : rawChapterVocab;
+        const allDone = pool.length > 0 && pool.every(isItemMastered);
         const card = document.createElement('div');
-        card.className = `chapter-flashcard hidden ${v.hasKanji ? 'has-kanji' : 'kana-only-card'}`;
-
-        const rec = getItemHafalan(v);
-        const srBadge = (rec && rec.status === 'belum')
-          ? `<span class="sr-badge">${rec.nextReview <= now ? 'Ulang Sekarang' : 'Perlu Diulang'}</span>`
-          : '';
-
-        const frontTag = isReversedCard ? 'Bahasa Jepang' : 'Bahasa Indonesia';
-        const backTag = isReversedCard ? 'Bahasa Indonesia' : 'Bahasa Jepang';
-
-        const frontContent = isReversedCard
-          ? buildJapaneseContentHTML(v, false)
-          : `<span class="c-arti">${esc(v.arti)}</span>`;
-
-        const backContent = isReversedCard
-          ? `<span class="c-arti">${esc(v.arti)}</span>`
-          : buildJapaneseContentHTML(v, true);
-
-        const frontHint = isReversedCard
-          ? 'Ketuk kartu untuk melihat arti &rarr;'
-          : 'Ketuk kartu untuk melihat bahasa Jepang &rarr;';
-
+        card.className = 'chapter-flashcard';
         card.innerHTML = `
           <div class="carousel-card-inner">
             <div class="carousel-face front">
-              <div class="face-top-bar">
-                <div class="face-tags-left">
-                  <span class="c-tag">${frontTag}</span>
-                  ${srBadge}
-                </div>
-                <button type="button" class="btn-card-speak" data-speak="${esc(v.furigana)}" title="Dengarkan Bahasa Jepang">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                  </svg>
-                </button>
-              </div>
-              <div class="face-center-content">
-                ${frontContent}
-              </div>
-              <div class="face-bottom-hint">${frontHint}</div>
+              <div class="face-top-bar"><span class="c-tag">${allDone ? 'Selesai' : 'Info'}</span></div>
+              <div class="face-center-content"><span class="c-arti">${allDone ? (isWajibOnly ? 'Semua Kata Wajib Hafal!' : 'Semua Sudah Hafal!') : 'Tidak Ada Kata Aktif'}</span></div>
+              <div class="face-bottom-hint">${allDone ? 'Buka "Pilih Kata" untuk mengulang materi lagi' : 'Pilih kata di menu "Pilih Kata" atau matikan filter'}</div>
             </div>
-
-            <div class="carousel-face back">
-              <div class="face-top-bar">
-                <div class="face-tags-left">
-                  <span class="c-tag">${backTag}</span>
-                  ${srBadge}
-                </div>
-                <button type="button" class="btn-card-speak" data-speak="${esc(v.furigana)}" title="Dengarkan Pengucapan">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-                  </svg>
-                </button>
-              </div>
-              <div class="face-center-content">
-                ${backContent}
-              </div>
-              <div class="face-bottom-hint">Ketuk untuk membalik kartu</div>
-            </div>
-          </div>
-        `;
-
-        card.querySelectorAll('.btn-card-speak').forEach(btn => {
-          btn.addEventListener('click', e => {
-            e.stopPropagation();
-            speakJapanese(btn.dataset.speak);
-          });
-        });
-
-        card.addEventListener('click', () => {
-          if (i === this.index) {
-            const willFlipToBack = !card.classList.contains('is-flipped');
-            card.classList.toggle('is-flipped');
-            playTone('flip');
-            if (willFlipToBack) speakJapanese(v.furigana);
-          } else {
-            this.index = i;
-            this.update();
-            playTone('pop');
-          }
-        });
-
+          </div>`;
         container.appendChild(card);
+        this.activeCardEl = card;
+        return;
+      }
+
+      this.index = Math.max(0, Math.min(this.index, n - 1));
+      const v = activeVocab[this.index];
+
+      const rec = getItemHafalan(v);
+      const wajibBadge = v.wajib ? `<span class="wajib-badge">★ Wajib</span>` : '';
+      const srBadge = (rec && rec.status === 'belum')
+        ? `<span class="sr-badge">Perlu Diulang</span>`
+        : '';
+
+      const frontTag = isReversedCard ? 'Bahasa Jepang' : 'Bahasa Indonesia';
+      const backTag = isReversedCard ? 'Bahasa Indonesia' : 'Bahasa Jepang';
+
+      const frontContent = isReversedCard
+        ? buildJapaneseContentHTML(v)
+        : `<span class="c-arti">${esc(v.arti)}</span>`;
+
+      const backContent = isReversedCard
+        ? `<span class="c-arti">${esc(v.arti)}</span>`
+        : buildJapaneseContentHTML(v);
+
+      const frontHint = isReversedCard
+        ? 'Ketuk kartu untuk melihat arti &rarr;'
+        : 'Ketuk kartu untuk melihat bahasa Jepang &rarr;';
+
+      const card = document.createElement('div');
+      card.className = `chapter-flashcard ${v.hasKanji ? 'has-kanji' : 'kana-only-card'}`;
+
+      card.innerHTML = `
+        <div class="carousel-card-inner">
+          <div class="carousel-face front">
+            <div class="face-top-bar">
+              <div class="face-tags-left">
+                <span class="c-tag">${frontTag}</span>
+                ${wajibBadge}
+                ${srBadge}
+              </div>
+              <button type="button" class="btn-card-speak" data-speak="${esc(v.furigana)}" title="Dengarkan Bahasa Jepang" aria-label="Dengarkan Bahasa Jepang">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+            </div>
+            <div class="face-center-content">
+              ${frontContent}
+            </div>
+            <div class="face-bottom-hint">${frontHint}</div>
+          </div>
+
+          <div class="carousel-face back">
+            <div class="face-top-bar">
+              <div class="face-tags-left">
+                <span class="c-tag">${backTag}</span>
+                ${wajibBadge}
+                ${srBadge}
+              </div>
+              <button type="button" class="btn-card-speak" data-speak="${esc(v.furigana)}" title="Dengarkan Pengucapan" aria-label="Dengarkan Pengucapan">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+            </div>
+            <div class="face-center-content">
+              ${backContent}
+            </div>
+            <div class="face-bottom-hint">Ketuk untuk membalik kartu</div>
+          </div>
+        </div>
+      `;
+
+      card.querySelectorAll('.btn-card-speak').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          speakJapanese(btn.dataset.speak);
+        });
       });
 
-      this.index = Math.max(0, Math.min(startIndex, activeVocab.length - 1));
-      this.update();
-    },
-    update() {
-      const cards = $('carouselContainer').children;
-      const n = activeVocab.length;
-      $('carouselCounter').textContent = n ? `${Math.min(this.index + 1, n)} / ${n}` : '0 / 0';
-      updateStatusButtonsState();
-      if (!n) return;
-
-      [...cards].forEach((c, i) => {
-        c.style.transform = '';
-        if (i === this.index) {
-          c.classList.remove('hidden');
-          c.classList.add('center');
-        } else {
-          c.classList.remove('center', 'is-flipped');
-          c.classList.add('hidden');
-        }
+      card.addEventListener('click', () => {
+        if (wasSwiping) return;
+        const willFlipToBack = !card.classList.contains('is-flipped');
+        card.classList.add('is-flipping');
+        card.classList.toggle('is-flipped');
+        playTone('flip');
+        if (willFlipToBack) speakJapanese(v.furigana);
+        setTimeout(() => card.classList.remove('is-flipping'), 420);
       });
+
+      container.appendChild(card);
+      this.activeCardEl = card;
     },
+
     flipCurrent() {
-      if (!activeVocab.length) return;
-      const cards = $('carouselContainer').children;
-      const activeCard = cards[this.index];
-      if (activeCard) activeCard.click();
+      if (!activeVocab.length || !this.activeCardEl) return;
+      this.activeCardEl.click();
     },
+
     go(dir) {
-      if (!activeVocab.length) return;
+      if (activeVocab.length <= 1) return;
       this.index = (this.index + dir + activeVocab.length) % activeVocab.length;
-      this.update();
       playTone('pop');
+      this.render();
     }
   };
 
-  $('btnCarouselNext').addEventListener('click', () => Carousel.go(1));
-  $('btnCarouselPrev').addEventListener('click', () => Carousel.go(-1));
-
-  // Swipe Jari Kiri/Kanan di Flashcard HP
+  // ---------- SWIPE DETECTOR DI HP & IPAD ----------
   let touchStartX = 0;
-  let touchDeltaX = 0;
+  let touchStartY = 0;
   const carouselEl = $('carouselContainer');
 
   if (carouselEl) {
     carouselEl.addEventListener('touchstart', e => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchDeltaX = 0;
+      if (e.touches.length !== 1 || activeVocab.length <= 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      wasSwiping = false;
     }, { passive: true });
 
-    carouselEl.addEventListener('touchmove', e => {
-      const activeCard = carouselEl.children[Carousel.index];
-      if (!activeCard) return;
-      touchDeltaX = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(touchDeltaX) > 10) {
-        const clamped = Math.max(-70, Math.min(70, touchDeltaX * 0.45));
-        activeCard.style.transform = `translateX(${clamped}px) rotate(${clamped * 0.05}deg)`;
-      }
-    }, { passive: true });
+    carouselEl.addEventListener('touchend', e => {
+      if (activeVocab.length <= 1 || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
 
-    carouselEl.addEventListener('touchend', () => {
-      const activeCard = carouselEl.children[Carousel.index];
-      if (activeCard) activeCard.style.transform = '';
-      if (Math.abs(touchDeltaX) > 40) {
-        if (touchDeltaX < 0) Carousel.go(1);
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        wasSwiping = true;
+        setTimeout(() => { wasSwiping = false; }, 80);
+        if (dx < 0) Carousel.go(1);
         else Carousel.go(-1);
       }
-      touchDeltaX = 0;
     }, { passive: true });
   }
 
-  // ---------- ZOOM UKURAN TEKS ----------
+  // ---------- ZOOM UKURAN TEKS KUIS ----------
   function updateVocabFontSize() {
     document.documentElement.style.setProperty('--vocab-font-size', `${vocabZoomRem}rem`);
   }
-  $('btnZoomIn').addEventListener('click', () => {
+  $('btnZoomIn')?.addEventListener('click', () => {
     if (vocabZoomRem < 5.0) { vocabZoomRem = +(vocabZoomRem + 0.3).toFixed(1); updateVocabFontSize(); }
   });
-  $('btnZoomOut').addEventListener('click', () => {
+  $('btnZoomOut')?.addEventListener('click', () => {
     if (vocabZoomRem > 2.0) { vocabZoomRem = +(vocabZoomRem - 0.3).toFixed(1); updateVocabFontSize(); }
   });
 
   $('btnMcSpeak')?.addEventListener('click', () => { if (quizPool[qi]) speakJapanese(quizPool[qi].furigana); });
   $('btnTypingSpeak')?.addEventListener('click', () => { if (quizPool[qi]) speakJapanese(quizPool[qi].furigana); });
 
-  // ---------- NAVIGASI MODE PEMBELAJARAN ----------
+  // ---------- NAVIGASI MODE PEMBELAJARAN + TOOLTIP TOUCHSCREEN & MOUSE ----------
+  const dockItems = Array.from(document.querySelectorAll('.dock-item'));
+  const bottomNav = $('bottomCapsuleNav');
+  const mainStage = $('mainStage');
+  let dockTipTimer = null;
+
+  function clearDockTips() {
+    clearTimeout(dockTipTimer);
+    dockItems.forEach(item => item.classList.remove('show-tip'));
+  }
+
+  function showDockTip(el, autoHideMs = 0) {
+    clearDockTips();
+    if (!el) return;
+    el.classList.add('show-tip');
+    if (autoHideMs > 0) {
+      dockTipTimer = setTimeout(() => {
+        el.classList.remove('show-tip');
+      }, autoHideMs);
+    }
+  }
+
   function setMode(newMode) {
     mode = newMode;
     runId++;
+    fixedTopbar?.classList.remove('is-compact');
+    if (mainStage) mainStage.scrollTop = 0;
 
-    document.querySelectorAll('.dock-item').forEach(btn => {
+    dockItems.forEach(btn => {
       btn.classList.toggle('active', btn.dataset.mode === newMode);
     });
 
-    $('mode-carousel').hidden = (newMode !== 'carousel');
-    $('mode-list').hidden = (newMode !== 'list');
-    $('mode-result').hidden = true;
-    $('quiz-global-header').hidden = (newMode !== 'mc' && newMode !== 'typing');
+    if ($('mode-carousel')) $('mode-carousel').hidden = (newMode !== 'carousel');
+    if ($('mode-list')) $('mode-list').hidden = (newMode !== 'list');
+    if ($('mode-result')) $('mode-result').hidden = true;
+    if ($('quiz-global-header')) $('quiz-global-header').hidden = (newMode !== 'mc' && newMode !== 'typing');
 
-    $('mode-mc').hidden = (newMode !== 'mc');
-    $('mode-typing').hidden = (newMode !== 'typing');
+    if ($('mode-mc')) $('mode-mc').hidden = (newMode !== 'mc');
+    if ($('mode-typing')) $('mode-typing').hidden = (newMode !== 'typing');
 
     if (newMode === 'carousel') {
-      Carousel.render(Carousel.index);
+      Carousel.render();
     } else if (newMode === 'list') {
       renderChecklist();
     } else {
@@ -1180,38 +1359,125 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  document.querySelectorAll('.dock-item').forEach(b => {
-    b.addEventListener('click', () => setMode(b.dataset.mode));
+  dockItems.forEach(btn => {
+    btn.addEventListener('touchstart', () => {
+      showDockTip(btn, 0);
+    }, { passive: true });
+
+    btn.addEventListener('touchend', () => {
+      showDockTip(btn, 950);
+    }, { passive: true });
+
+    btn.addEventListener('touchcancel', clearDockTips, { passive: true });
+
+    btn.addEventListener('click', () => {
+      playTone('pop');
+      setMode(btn.dataset.mode);
+    });
   });
 
-  $('btnBack').addEventListener('click', () => {
+  if (bottomNav) {
+    bottomNav.addEventListener('touchmove', (e) => {
+      if (!e.touches.length) return;
+      const touch = e.touches[0];
+      const hoveredEl = document.elementFromPoint(touch.clientX, touch.clientY)?.closest('.dock-item');
+      if (hoveredEl) showDockTip(hoveredEl, 0);
+      else clearDockTips();
+    }, { passive: true });
+  }
+
+  $('btnBack')?.addEventListener('click', () => {
     if (mode !== 'carousel') {
       setMode('carousel');
-    } else if (window.history.length > 1) {
-      window.history.back();
     } else {
-      window.location.href = '../index.html';
+      playTone('pop');
+      navigateWithLoader('../index.html', true, 'Kembali');
     }
   });
 
-  $('btnAudioToggle').addEventListener('click', function () {
-    audioOn = !audioOn;
-    if (!audioOn) stopSpeech();   // [AUDIO v2] matikan suara yang sedang berjalan saat OFF
-    this.querySelector('.icon-unmuted').style.display = audioOn ? 'block' : 'none';
-    this.querySelector('.icon-muted').style.display = audioOn ? 'none' : 'block';
+  document.querySelector('.logo')?.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    playTone('pop');
+    navigateWithLoader(this.getAttribute('href'), false, 'Kembali');
   });
 
-  // ---------- SISTEM KUIS ----------
-  function renderQuizPrompt(q, mainEl, subEl) {
-    if (q.hasKanji && isKanjiVisible) {
+  $('btnAudioToggle')?.addEventListener('click', function () {
+    audioOn = !audioOn;
+    if (!audioOn) stopSpeech();
+    const unmuted = this.querySelector('.icon-unmuted');
+    const muted = this.querySelector('.icon-muted');
+    if (unmuted) unmuted.style.display = audioOn ? 'block' : 'none';
+    if (muted) muted.style.display = audioOn ? 'none' : 'block';
+  });
+
+  // ---------- SISTEM KUIS (PROGRES VISUAL + MODE ARTI / KANJI / FURIGANA + OFF FURIGANA) ----------
+  function setQuizProgress(completedCount = qi) {
+    const fill = $('quizProgressFill');
+    if (!fill) return;
+    const pct = quizPool.length ? Math.min(100, (completedCount / quizPool.length) * 100) : 0;
+    fill.style.width = `${pct}%`;
+  }
+
+  function renderMcPrompt(q) {
+    const mainEl = $('mcQuestionText');
+    const subEl = $('mcQuestionSub');
+    if (!mainEl) return;
+
+    if (mcTarget === 'arti') {
+      if (q.hasKanji) {
+        mainEl.textContent = q.kanji;
+        if (subEl) {
+          subEl.textContent = isQuizFuriVisible ? q.furigana : '';
+          subEl.hidden = !isQuizFuriVisible;
+        }
+      } else {
+        mainEl.textContent = q.furigana;
+        if (subEl) {
+          subEl.textContent = '';
+          subEl.hidden = true;
+        }
+      }
+    } else if (mcTarget === 'kanji') {
+      mainEl.textContent = q.arti;
+      if (subEl) {
+        const showHint = isQuizFuriVisible && q.hasKanji;
+        subEl.textContent = showHint ? q.furigana : '';
+        subEl.hidden = !showHint;
+      }
+    } else {
+      mainEl.textContent = q.hasKanji ? q.kanji : q.arti;
+      if (subEl) {
+        subEl.textContent = '';
+        subEl.hidden = true;
+      }
+    }
+  }
+
+  function renderTypingPrompt(q) {
+    const mainEl = $('typingQuestionText');
+    const subEl = $('typingQuestionSub');
+    if (!mainEl) return;
+
+    if (q.hasKanji) {
       mainEl.textContent = q.kanji;
-      subEl.textContent = isFuriVisible ? q.furigana : '';
-      subEl.hidden = !isFuriVisible;
+      if (subEl) {
+        subEl.textContent = isQuizFuriVisible ? q.furigana : '';
+        subEl.hidden = !isQuizFuriVisible;
+      }
     } else {
       mainEl.textContent = q.furigana;
-      subEl.textContent = '';
-      subEl.hidden = true;
+      if (subEl) {
+        subEl.textContent = '';
+        subEl.hidden = true;
+      }
     }
+  }
+
+  function getMcOptionLabel(item) {
+    if (mcTarget === 'kanji') return item.kanji;
+    if (mcTarget === 'furigana') return item.furigana;
+    return item.arti;
   }
 
   function startQuiz(type) {
@@ -1226,30 +1492,24 @@ document.addEventListener('DOMContentLoaded', () => {
     qScore = 0;
     answered = false;
 
-    $('quizTitle').textContent = type === 'mc' ? `Pilihan Ganda · Part ${currentPart}` : `Mengetik · Part ${currentPart}`;
-    $('quizProgressFill').style.width = '0%';
+    updateQuizFuriUI();
+    setQuizProgress(0);
 
     if (type === 'mc') runMC();
     else if (type === 'typing') runTyping();
   }
 
-  function setQuizProgress() {
-    $('quizProgressFill').style.width = `${(qi / quizPool.length) * 100}%`;
-    $('quizCounter').textContent = `Soal ${qi + 1} / ${quizPool.length}`;
-    $('quizScore').textContent = `Benar ${qScore}`;
-  }
-
   function showResult(score, total) {
     runId++;
-    $('quizProgressFill').style.width = '100%';
-    $('mode-mc').hidden = true;
-    $('mode-typing').hidden = true;
-    $('mode-result').hidden = false;
+    setQuizProgress(total);
+    if ($('mode-mc')) $('mode-mc').hidden = true;
+    if ($('mode-typing')) $('mode-typing').hidden = true;
+    if ($('mode-result')) $('mode-result').hidden = false;
 
-    $('resultScore').textContent = `Skor: ${score} / ${total}`;
-    const pct = Math.round((score / total) * 100);
-    $('resultRing').style.setProperty('--pct', pct);
-    $('resultPct').textContent = pct + '%';
+    if ($('resultScore')) $('resultScore').textContent = `Skor: ${score} / ${total}`;
+    const pct = total ? Math.round((score / total) * 100) : 0;
+    if ($('resultRing')) $('resultRing').style.setProperty('--pct', pct);
+    if ($('resultPct')) $('resultPct').textContent = pct + '%';
 
     playTone('win');
   }
@@ -1259,26 +1519,44 @@ document.addEventListener('DOMContentLoaded', () => {
       return showResult(qScore, quizPool.length);
     }
 
-    setQuizProgress();
+    setQuizProgress(qi);
     answered = false;
     const q = quizPool[qi];
-    renderQuizPrompt(q, $('mcQuestionText'), $('mcQuestionSub'));
+    renderMcPrompt(q);
 
-    $('mcFeedback').textContent = '';
-    $('mcFeedback').className = 'feedback-text';
-    $('btnMcNext').disabled = true;
+    if ($('mcFeedback')) {
+      $('mcFeedback').textContent = '';
+      $('mcFeedback').className = 'feedback-text';
+    }
+    if ($('btnMcNext')) $('btnMcNext').disabled = true;
 
-    const wrongs = shuffle(rawChapterVocab.filter(v => v.id !== q.id && v.arti !== q.arti)).slice(0, 3);
+    const correctLabel = getMcOptionLabel(q);
+    const seenLabels = new Set([correctLabel]);
+    const wrongs = [];
+
+    for (const candidate of shuffle(rawChapterVocab)) {
+      if (wrongs.length >= 3) break;
+      if (candidate.id === q.id) continue;
+      const label = getMcOptionLabel(candidate);
+      if (!label || seenLabels.has(label)) continue;
+      seenLabels.add(label);
+      wrongs.push(candidate);
+    }
+
     const optionsBox = $('mcOptions');
+    if (!optionsBox) return;
     optionsBox.innerHTML = '';
+
+    const isJapaneseOption = mcTarget === 'kanji' || mcTarget === 'furigana';
+    const frag = document.createDocumentFragment();
 
     shuffle([q, ...wrongs]).forEach((item, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'btn-mc-option';
+      btn.className = `btn-mc-option${isJapaneseOption ? ' furigana-font' : ''}`;
       btn.dataset.key = ['A', 'B', 'C', 'D'][i];
       btn.dataset.id = item.id;
-      btn.textContent = item.arti;
+      btn.textContent = getMcOptionLabel(item);
 
       btn.addEventListener('click', () => {
         if (answered) return;
@@ -1291,27 +1569,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (item.id === q.id) {
           qScore++;
-          $('mcFeedback').textContent = '✓ Jawaban Benar!';
-          $('mcFeedback').classList.add('correct');
+          if ($('mcFeedback')) {
+            $('mcFeedback').textContent = `✓ Benar! (${q.furigana} = ${q.arti})`;
+            $('mcFeedback').classList.add('correct');
+          }
           playTone('correct');
           speakJapanese(q.furigana);
         } else {
           btn.classList.add('wrong');
-          $('mcFeedback').textContent = `✕ Jawaban: ${q.arti}`;
-          $('mcFeedback').classList.add('wrong');
+          if ($('mcFeedback')) {
+            $('mcFeedback').textContent = `✕ Jawaban: ${correctLabel}`;
+            $('mcFeedback').classList.add('wrong');
+          }
           playTone('wrong');
         }
 
-        $('quizScore').textContent = `Benar ${qScore}`;
-        $('btnMcNext').disabled = false;
-        $('btnMcNext').focus();
+        setQuizProgress(qi + 1);
+        if ($('btnMcNext')) {
+          $('btnMcNext').disabled = false;
+          $('btnMcNext').focus();
+        }
       });
 
-      optionsBox.appendChild(btn);
+      frag.appendChild(btn);
     });
+    optionsBox.appendChild(frag);
   }
 
-  $('btnMcNext').addEventListener('click', () => {
+  $('btnMcNext')?.addEventListener('click', () => {
     qi++;
     runMC();
   });
@@ -1323,21 +1608,24 @@ document.addEventListener('DOMContentLoaded', () => {
       return showResult(qScore, quizPool.length);
     }
 
-    setQuizProgress();
+    setQuizProgress(qi);
     answered = false;
     const q = quizPool[qi];
-    renderQuizPrompt(q, $('typingQuestionText'), $('typingQuestionSub'));
+    renderTypingPrompt(q);
 
-    $('typingFeedback').textContent = '';
-    $('typingFeedback').className = 'feedback-text';
+    if ($('typingFeedback')) {
+      $('typingFeedback').textContent = '';
+      $('typingFeedback').className = 'feedback-text';
+    }
 
     const input = $('typingInput');
+    if (!input) return;
     input.value = '';
     input.className = 'input-typing-field';
     input.disabled = false;
 
-    $('btnTypingCheck').disabled = false;
-    $('btnTypingNext').disabled = true;
+    if ($('btnTypingCheck')) $('btnTypingCheck').disabled = false;
+    if ($('btnTypingNext')) $('btnTypingNext').disabled = true;
 
     setTimeout(() => input.focus(), 60);
   }
@@ -1345,64 +1633,93 @@ document.addEventListener('DOMContentLoaded', () => {
   function checkTyping() {
     if (answered) return;
     const input = $('typingInput');
+    if (!input) return;
     const answer = normalize(input.value);
     if (!answer) return;
 
     answered = true;
     input.disabled = true;
-    $('btnTypingCheck').disabled = true;
+    if ($('btnTypingCheck')) $('btnTypingCheck').disabled = true;
 
     const q = quizPool[qi];
     const accepted = [
       normalize(q.arti),
       normalize(q.furigana),
-      ...q.arti.split(/[\/,]/).map(normalize)
+      ...q.arti.split(/[\/,]/).map(normalize),
+      ...q.furigana.split(/[\/,]/).map(normalize)
     ].filter(Boolean);
 
     if (accepted.includes(answer)) {
       qScore++;
       input.classList.add('correct');
-      $('typingFeedback').textContent = `✓ Benar! (${q.furigana} — ${q.arti})`;
-      $('typingFeedback').classList.add('correct');
+      if ($('typingFeedback')) {
+        $('typingFeedback').textContent = `✓ Benar! (${q.furigana} — ${q.arti})`;
+        $('typingFeedback').classList.add('correct');
+      }
       playTone('correct');
       speakJapanese(q.furigana);
     } else {
       input.classList.add('wrong');
-      $('typingFeedback').textContent = `Jawaban: ${q.arti} (${q.furigana})`;
-      $('typingFeedback').classList.add('wrong');
+      if ($('typingFeedback')) {
+        $('typingFeedback').textContent = `Jawaban: ${q.arti} (${q.furigana})`;
+        $('typingFeedback').classList.add('wrong');
+      }
       playTone('wrong');
     }
 
-    $('quizScore').textContent = `Benar ${qScore}`;
-    $('btnTypingNext').disabled = false;
-    $('btnTypingNext').focus();
+    setQuizProgress(qi + 1);
+    if ($('btnTypingNext')) {
+      $('btnTypingNext').disabled = false;
+      $('btnTypingNext').focus();
+    }
   }
 
-  $('btnTypingCheck').addEventListener('click', checkTyping);
-  $('typingInput').addEventListener('keydown', e => { if (e.key === 'Enter') checkTyping(); });
-  $('btnTypingNext').addEventListener('click', () => {
+  $('btnTypingCheck')?.addEventListener('click', checkTyping);
+  $('typingInput')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkTyping();
+  });
+  $('btnTypingNext')?.addEventListener('click', () => {
     qi++;
     runTyping();
   });
 
-  $('btnRetryQuiz').addEventListener('click', () => setMode(mode));
-  $('btnResultCards').addEventListener('click', () => setMode('carousel'));
+  $('btnRetryQuiz')?.addEventListener('click', () => setMode(mode));
+  $('btnResultCards')?.addEventListener('click', () => setMode('carousel'));
 
-  // Pintasan Keyboard Desktop
+  // Pintasan Keyboard Desktop / iPad Keyboard
+  // Flashcard: W = Wajib, B = Belum, K = Sudah, ArrowLeft/Right = Navigasi, Spasi = Flip, R = Acak, J = Kanji, F = Furigana
   window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeModal();
-    if (e.target.matches('input, textarea, select')) return;
+    if (e.key === 'Escape') {
+      closeModal();
+      return;
+    }
+    if (chapterModal && chapterModal.classList.contains('open')) return;
+    if (e.target.matches('input, textarea, select') || e.target.isContentEditable) return;
 
-    if (e.code === 'KeyK') {
+    if (e.code === 'KeyJ' && mode === 'carousel') {
       e.preventDefault();
       toggleKanjiVisibility();
+    } else if (e.code === 'KeyW' && mode === 'carousel') {
+      e.preventDefault();
+      toggleWajibOnly();
     } else if (e.code === 'KeyF') {
       e.preventDefault();
-      toggleFuriVisibility();
+      if (mode === 'carousel') toggleFuriVisibility();
+      else if (mode === 'mc' || mode === 'typing') toggleQuizFuri();
     } else if (mode === 'carousel') {
-      if (e.key === 'ArrowRight') Carousel.go(1);
-      else if (e.key === 'ArrowLeft') Carousel.go(-1);
-      else if (e.code === 'KeyR') {
+      if (e.code === 'KeyB') {
+        e.preventDefault();
+        markCurrentBelum();
+      } else if (e.code === 'KeyK') {
+        e.preventDefault();
+        markCurrentSudah();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        Carousel.go(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        Carousel.go(-1);
+      } else if (e.code === 'KeyR') {
         e.preventDefault();
         handleShuffleCards();
       } else if (e.key === ' ') {
@@ -1416,7 +1733,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // ---------- PARSER UNIVERSAL JSON SOUMATOME ----------
+  // ---------- PARSER UNIVERSAL JSON SOUMATOME (TIDAK DIUBAH + SUPPORT WAJIB) ----------
   function parseBracketedJapanese(str) {
     const match = str.match(/^(.+?)[（(\[](.+?)[）)\]]$/);
     if (match) {
@@ -1499,8 +1816,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const furigana = rawFuri || rawKanji;
         const kanji = rawKanji || furigana;
         const hasKanji = KANJI_REGEX.test(kanji);
+        const wajib = o.wajib === true || o.wajib === 1 || String(o.wajib || '').toLowerCase() === 'true';
 
-        return { kanji, furigana, arti, hasKanji };
+        return { kanji, furigana, arti, hasKanji, wajib };
       })
       .filter(v => v.furigana && v.arti)
       .map((v, idx) => ({ ...v, id: idx }));
@@ -1555,12 +1873,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const EMERGENCY_DATA = [
-    { kanji: '私', furigana: 'わたし', arti: 'Saya' },
-    { kanji: 'あなた', furigana: 'あなた', arti: 'Kamu / Anda' },
-    { kanji: '先生', furigana: 'せんせい', arti: 'Guru' },
-    { kanji: '学生', furigana: 'がくせい', arti: 'Siswa / Mahasiswa' },
-    { kanji: '会社員', furigana: 'かいしゃいん', arti: 'Karyawan Perusahaan' },
-    { kanji: '病院', furigana: 'びょういん', arti: 'Rumah Sakit' }
+    { kanji: '私', furigana: 'わたし', arti: 'Saya', wajib: true },
+    { kanji: 'あなた', furigana: 'あなた', arti: 'Kamu / Anda', wajib: false },
+    { kanji: '先生', furigana: 'せんせい', arti: 'Guru', wajib: true },
+    { kanji: '学生', furigana: 'がくせい', arti: 'Siswa / Mahasiswa', wajib: true },
+    { kanji: '会社員', furigana: 'かいしゃいん', arti: 'Karyawan Perusahaan', wajib: false },
+    { kanji: '病院', furigana: 'びょういん', arti: 'Rumah Sakit', wajib: true }
   ].map((v, idx) => ({
     ...v,
     hasKanji: KANJI_REGEX.test(v.kanji),
@@ -1587,6 +1905,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (failMsg) showNotice(failMsg, 5000);
     else hideNotice();
 
+    // Matikan mode Wajib otomatis jika part baru belum punya kata wajib
+    if (isWajibOnly && !rawChapterVocab.some(v => v.wajib)) {
+      isWajibOnly = false;
+      updateWajibUI();
+    }
+
     try {
       localStorage.setItem(SAVE_KEY, currentPart);
       const url = new URL(location.href);
@@ -1605,6 +1929,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- INISIALISASI AWAL ----------
   (async function init() {
+    const minDelay = new Promise(resolve => setTimeout(resolve, LOADER_ENTRY_DURATION));
     await scanAllAvailableParts();
 
     const validPart = v => {
@@ -1617,6 +1942,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(location.search);
     const initialPart = validPart(params.get('part')) || validPart(savedPart) || availableParts[0] || 1;
 
-    await changePart(initialPart);
+    if (loaderText) loaderText.textContent = `Menyiapkan Part ${initialPart}`;
+
+    await Promise.all([changePart(initialPart), minDelay]);
+    hideLoader(false);
   })();
 });

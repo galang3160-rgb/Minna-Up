@@ -1,43 +1,235 @@
 [
-  { "kanji": "咲きます", "furigana": "さきます", "arti": "Mekar" },
-  { "kanji": "変わります", "furigana": "かわります", "arti": "Berubah" },
-  { "kanji": "困ります", "furigana": "こまります", "arti": "Bingung" },
-  { "kanji": "付けます", "furigana": "つけます", "arti": "Memberi tanda" },
-  { "kanji": "治ります／直ります", "furigana": "なおります", "arti": "Sembuh/Baik" },
-  { "kanji": "", "furigana": "クリックします", "arti": "Klik" },
-  { "kanji": "入力します", "furigana": "にゅうりょくします", "arti": "Mengisi" },
-  { "kanji": "正しい", "furigana": "ただしい", "arti": "Benar" },
-  { "kanji": "向こう", "furigana": "むこう", "arti": "Seberang" },
-  { "kanji": "島", "furigana": "しま", "arti": "Pulau" },
-  { "kanji": "港", "furigana": "みなと", "arti": "Pelabuhan" },
-  { "kanji": "近所", "furigana": "きんじょ", "arti": "Tetangga" },
-  { "kanji": "屋上", "furigana": "おくじょう", "arti": "Loteng" },
-  { "kanji": "海外", "furigana": "かいがい", "arti": "Luar negeri" },
-  { "kanji": "山登り", "furigana": "やまのぼり", "arti": "Mendaki gunung" },
-  { "kanji": "歴史", "furigana": "れきし", "arti": "Sejarah" },
-  { "kanji": "機会", "furigana": "きかい", "arti": "Kesempatan" },
-  { "kanji": "許可", "furigana": "きょか", "arti": "Izin" },
-  { "kanji": "丸", "furigana": "まる", "arti": "Bulat" },
-  { "kanji": "振り仮名", "furigana": "ふりがな", "arti": "Furigana" },
-  { "kanji": "設備", "furigana": "せつび", "arti": "Fasilitas" },
-  { "kanji": "", "furigana": "レバー", "arti": "Tuas" },
-  { "kanji": "", "furigana": "キー", "arti": "Tombol" },
-  { "kanji": "", "furigana": "カーテン", "arti": "Gorden" },
-  { "kanji": "紐", "furigana": "ひも", "arti": "Tali" },
-  { "kanji": "炊飯器", "furigana": "すいはんき", "arti": "Rice cooker" },
-  { "kanji": "葉", "furigana": "は", "arti": "Daun" },
-  { "kanji": "昔", "furigana": "むかし", "arti": "Dulu" },
-  { "kanji": "", "furigana": "もっと", "arti": "Lebih" },
-  { "kanji": "", "furigana": "それなら", "arti": "Kalau begitu" },
-  { "kanji": "夜行バス", "furigana": "やこうバス", "arti": "Bus malam" },
-  { "kanji": "", "furigana": "さあ", "arti": "Yaa..." },
-  { "kanji": "旅行社", "furigana": "りょこうしゃ", "arti": "Agen travel" },
-  { "kanji": "詳しい", "furigana": "くわしい", "arti": "Teliti" },
-  { "kanji": "スキー場", "furigana": "スキーじょう", "arti": "Lapangan ski" },
-  { "kanji": "明るい", "furigana": "あかるい", "arti": "Terang" },
-  { "kanji": "付き合います", "furigana": "つきあいます", "arti": "Bergaul" },
-  { "kanji": "諺", "furigana": "ことわざ", "arti": "Pepatah" },
-  { "kanji": "関係", "furigana": "かんけい", "arti": "Hubungan" },
-  { "kanji": "仲良くします", "furigana": "なかよくします", "arti": "Akrab" },
-  { "kanji": "必要", "furigana": "ひつよう", "arti": "Perlu" }
+  {
+    "kanji": "咲きます",
+    "furigana": "さきます",
+    "arti": "Mekar",
+    "wajib": true
+  },
+  {
+    "kanji": "変わります",
+    "furigana": "かわります",
+    "arti": "Berubah",
+    "wajib": true
+  },
+  {
+    "kanji": "困ります",
+    "furigana": "こまります",
+    "arti": "Bingung",
+    "wajib": true
+  },
+  {
+    "kanji": "付けます",
+    "furigana": "つけます",
+    "arti": "Memberi tanda",
+    "wajib": true
+  },
+  {
+    "kanji": "治ります／直ります",
+    "furigana": "なおります",
+    "arti": "Sembuh/Baik",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "クリックします",
+    "arti": "Klik"
+  },
+  {
+    "kanji": "入力します",
+    "furigana": "にゅうりょくします",
+    "arti": "Mengisi",
+    "wajib": true
+  },
+  {
+    "kanji": "正しい",
+    "furigana": "ただしい",
+    "arti": "Benar",
+    "wajib": true
+  },
+  {
+    "kanji": "向こう",
+    "furigana": "むこう",
+    "arti": "Seberang",
+    "wajib": true
+  },
+  {
+    "kanji": "島",
+    "furigana": "しま",
+    "arti": "Pulau",
+    "wajib": true
+  },
+  {
+    "kanji": "港",
+    "furigana": "みなと",
+    "arti": "Pelabuhan",
+    "wajib": true
+  },
+  {
+    "kanji": "近所",
+    "furigana": "きんじょ",
+    "arti": "Tetangga",
+    "wajib": true
+  },
+  {
+    "kanji": "屋上",
+    "furigana": "おくじょう",
+    "arti": "Loteng",
+    "wajib": true
+  },
+  {
+    "kanji": "海外",
+    "furigana": "かいがい",
+    "arti": "Luar negeri",
+    "wajib": true
+  },
+  {
+    "kanji": "山登り",
+    "furigana": "やまのぼり",
+    "arti": "Mendaki gunung",
+    "wajib": true
+  },
+  {
+    "kanji": "歴史",
+    "furigana": "れきし",
+    "arti": "Sejarah",
+    "wajib": true
+  },
+  {
+    "kanji": "機会",
+    "furigana": "きかい",
+    "arti": "Kesempatan",
+    "wajib": true
+  },
+  {
+    "kanji": "許可",
+    "furigana": "きょか",
+    "arti": "Izin",
+    "wajib": true
+  },
+  {
+    "kanji": "丸",
+    "furigana": "まる",
+    "arti": "Bulat",
+    "wajib": true
+  },
+  {
+    "kanji": "振り仮名",
+    "furigana": "ふりがな",
+    "arti": "Furigana",
+    "wajib": true
+  },
+  {
+    "kanji": "設備",
+    "furigana": "せつび",
+    "arti": "Fasilitas",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "レバー",
+    "arti": "Tuas"
+  },
+  {
+    "kanji": "",
+    "furigana": "キー",
+    "arti": "Tombol"
+  },
+  {
+    "kanji": "",
+    "furigana": "カーテン",
+    "arti": "Gorden"
+  },
+  {
+    "kanji": "紐",
+    "furigana": "ひも",
+    "arti": "Tali"
+  },
+  {
+    "kanji": "炊飯器",
+    "furigana": "すいはんき",
+    "arti": "Rice cooker"
+  },
+  {
+    "kanji": "葉",
+    "furigana": "は",
+    "arti": "Daun",
+    "wajib": true
+  },
+  {
+    "kanji": "昔",
+    "furigana": "むかし",
+    "arti": "Dulu"
+  },
+  {
+    "kanji": "",
+    "furigana": "もっと",
+    "arti": "Lebih"
+  },
+  {
+    "kanji": "",
+    "furigana": "それなら",
+    "arti": "Kalau begitu"
+  },
+  {
+    "kanji": "夜行バス",
+    "furigana": "やこうバス",
+    "arti": "Bus malam"
+  },
+  {
+    "kanji": "",
+    "furigana": "さあ",
+    "arti": "Yaa..."
+  },
+  {
+    "kanji": "旅行社",
+    "furigana": "りょこうしゃ",
+    "arti": "Agen travel",
+    "wajib": true
+  },
+  {
+    "kanji": "詳しい",
+    "furigana": "くわしい",
+    "arti": "Teliti",
+    "wajib": true
+  },
+  {
+    "kanji": "スキー場",
+    "furigana": "スキーじょう",
+    "arti": "Lapangan ski"
+  },
+  {
+    "kanji": "明るい",
+    "furigana": "あかるい",
+    "arti": "Terang",
+    "wajib": true
+  },
+  {
+    "kanji": "付き合います",
+    "furigana": "つきあいます",
+    "arti": "Bergaul",
+    "wajib": true
+  },
+  {
+    "kanji": "諺",
+    "furigana": "ことわざ",
+    "arti": "Pepatah"
+  },
+  {
+    "kanji": "関係",
+    "furigana": "かんけい",
+    "arti": "Hubungan",
+    "wajib": true
+  },
+  {
+    "kanji": "仲良くします",
+    "furigana": "なかよくします",
+    "arti": "Akrab",
+    "wajib": true
+  },
+  {
+    "kanji": "必要",
+    "furigana": "ひつよう",
+    "arti": "Perlu",
+    "wajib": true
+  }
 ]

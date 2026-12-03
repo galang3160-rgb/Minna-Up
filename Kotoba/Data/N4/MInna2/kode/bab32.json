@@ -1,60 +1,330 @@
 [
-  { "kanji": "運動します", "furigana": "うんどうします", "arti": "Olahraga" },
-  { "kanji": "成功します", "furigana": "せいこうします", "arti": "Berhasil" },
-  { "kanji": "失敗します", "furigana": "しっぱいします", "arti": "Gagal" },
-  { "kanji": "合格します", "furigana": "ごうかくします", "arti": "Lulus" },
-  { "kanji": "止みます", "furigana": "やみます", "arti": "Berhenti" },
-  { "kanji": "晴れます", "furigana": "はれます", "arti": "Cerah" },
-  { "kanji": "曇ります", "furigana": "くもります", "arti": "Mendung" },
-  { "kanji": "続きます", "furigana": "つづきます", "arti": "Berlanjut" },
-  { "kanji": "引きます", "furigana": "ひきます", "arti": "Masuk angin" },
-  { "kanji": "冷やします", "furigana": "ひやします", "arti": "Mendinginkan" },
-  { "kanji": "混みます", "furigana": "こみます", "arti": "Macet" },
-  { "kanji": "空きます", "furigana": "すきます", "arti": "Sepi" },
-  { "kanji": "出ます", "furigana": "でます", "arti": "Ikut (lomba)" },
-  { "kanji": "出ます", "furigana": "でます", "arti": "Hadiri (pesta)" },
-  { "kanji": "無理をします", "furigana": "むりをします", "arti": "Memaksakan diri" },
-  { "kanji": "十分", "furigana": "じゅうぶん", "arti": "Cukup" },
-  { "kanji": "奇怪しい", "furigana": "おかしい", "arti": "Aneh" },
-  { "kanji": "煩い", "furigana": "うるさい", "arti": "Bising" },
-  { "kanji": "先生", "furigana": "せんせい", "arti": "Dokter" },
-  { "kanji": "火傷", "furigana": "やけど", "arti": "Luka bakar" },
-  { "kanji": "怪我", "furigana": "けが", "arti": "Luka" },
-  { "kanji": "咳", "furigana": "せき", "arti": "Batuk" },
-  { "kanji": "", "furigana": "インフルエンザ", "arti": "Influenza" },
-  { "kanji": "空", "furigana": "そら", "arti": "Langit" },
-  { "kanji": "太陽", "furigana": "たいよう", "arti": "Matahari" },
-  { "kanji": "星", "furigana": "ほし", "arti": "Bintang" },
-  { "kanji": "風", "furigana": "かぜ", "arti": "Angin" },
-  { "kanji": "東", "furigana": "ひがし", "arti": "Timur" },
-  { "kanji": "西", "furigana": "にし", "arti": "Barat" },
-  { "kanji": "南", "furigana": "みなみ", "arti": "Selatan" },
-  { "kanji": "北", "furigana": "きた", "arti": "Utara" },
-  { "kanji": "国際", "furigana": "こくさい", "arti": "Internasional" },
-  { "kanji": "水道", "furigana": "すいどう", "arti": "Air PAM" },
-  { "kanji": "", "furigana": "エンジン", "arti": "Mesin" },
-  { "kanji": "", "furigana": "チーム", "arti": "Regu" },
-  { "kanji": "今夜", "furigana": "こんや", "arti": "Nanti malam" },
-  { "kanji": "夕方", "furigana": "ゆうがた", "arti": "Sore" },
-  { "kanji": "前", "furigana": "まえ", "arti": "Sebelum" },
-  { "kanji": "遅く", "furigana": "おそく", "arti": "Kemalaman" },
-  { "kanji": "", "furigana": "こんなに", "arti": "Begini" },
-  { "kanji": "", "furigana": "そんなに", "arti": "Begitu" },
-  { "kanji": "", "furigana": "あんなに", "arti": "Begitu (jauh)" },
-  { "kanji": "", "furigana": "ヨーロッパ", "arti": "Eropa" },
-  { "kanji": "元気", "furigana": "げんき", "arti": "Sehat" },
-  { "kanji": "胃", "furigana": "い", "arti": "Lambung" },
-  { "kanji": "", "furigana": "ストレス", "arti": "Stres" },
-  { "kanji": "", "furigana": "それはいけませんね", "arti": "Sayang sekali" },
-  { "kanji": "星占い", "furigana": "ほしうらない", "arti": "Horoskop" },
-  { "kanji": "牡牛座", "furigana": "おうしざ", "arti": "Taurus" },
-  { "kanji": "働き過ぎ", "furigana": "はたらきすぎ", "arti": "Terlalu kerja" },
-  { "kanji": "困ります", "furigana": "こまります", "arti": "Bingung" },
-  { "kanji": "宝くじ", "furigana": "たからくじ", "arti": "Lotre" },
-  { "kanji": "当たります", "furigana": "あたります", "arti": "Menang lotre" },
-  { "kanji": "健康", "furigana": "けんこう", "arti": "Kesehatan" },
-  { "kanji": "恋愛", "furigana": "れんあい", "arti": "Asmara" },
-  { "kanji": "恋人", "furigana": "こいびと", "arti": "Pacar" },
-  { "kanji": "", "furigana": "ラッキーアイテム", "arti": "Benda mujur" },
-  { "kanji": "石", "furigana": "いし", "arti": "Batu" }
+  {
+    "kanji": "運動します",
+    "furigana": "うんどうします",
+    "arti": "Olahraga",
+    "wajib": true
+  },
+  {
+    "kanji": "成功します",
+    "furigana": "せいこうします",
+    "arti": "Berhasil",
+    "wajib": true
+  },
+  {
+    "kanji": "失敗します",
+    "furigana": "しっぱいします",
+    "arti": "Gagal",
+    "wajib": true
+  },
+  {
+    "kanji": "合格します",
+    "furigana": "ごうかくします",
+    "arti": "Lulus",
+    "wajib": true
+  },
+  {
+    "kanji": "止みます",
+    "furigana": "やみます",
+    "arti": "Berhenti",
+    "wajib": true
+  },
+  {
+    "kanji": "晴れます",
+    "furigana": "はれます",
+    "arti": "Cerah",
+    "wajib": true
+  },
+  {
+    "kanji": "曇ります",
+    "furigana": "くもります",
+    "arti": "Mendung",
+    "wajib": true
+  },
+  {
+    "kanji": "続きます",
+    "furigana": "つづきます",
+    "arti": "Berlanjut",
+    "wajib": true
+  },
+  {
+    "kanji": "引きます",
+    "furigana": "ひきます",
+    "arti": "Masuk angin",
+    "wajib": true
+  },
+  {
+    "kanji": "冷やします",
+    "furigana": "ひやします",
+    "arti": "Mendinginkan",
+    "wajib": true
+  },
+  {
+    "kanji": "混みます",
+    "furigana": "こみます",
+    "arti": "Macet",
+    "wajib": true
+  },
+  {
+    "kanji": "空きます",
+    "furigana": "すきます",
+    "arti": "Sepi",
+    "wajib": true
+  },
+  {
+    "kanji": "出ます",
+    "furigana": "でます",
+    "arti": "Ikut (lomba)",
+    "wajib": true
+  },
+  {
+    "kanji": "出ます",
+    "furigana": "でます",
+    "arti": "Hadiri (pesta)",
+    "wajib": true
+  },
+  {
+    "kanji": "無理をします",
+    "furigana": "むりをします",
+    "arti": "Memaksakan diri",
+    "wajib": true
+  },
+  {
+    "kanji": "十分",
+    "furigana": "じゅうぶん",
+    "arti": "Cukup",
+    "wajib": true
+  },
+  {
+    "kanji": "奇怪しい",
+    "furigana": "おかしい",
+    "arti": "Aneh"
+  },
+  {
+    "kanji": "煩い",
+    "furigana": "うるさい",
+    "arti": "Bising"
+  },
+  {
+    "kanji": "先生",
+    "furigana": "せんせい",
+    "arti": "Dokter",
+    "wajib": true
+  },
+  {
+    "kanji": "火傷",
+    "furigana": "やけど",
+    "arti": "Luka bakar"
+  },
+  {
+    "kanji": "怪我",
+    "furigana": "けが",
+    "arti": "Luka"
+  },
+  {
+    "kanji": "咳",
+    "furigana": "せき",
+    "arti": "Batuk"
+  },
+  {
+    "kanji": "",
+    "furigana": "インフルエンザ",
+    "arti": "Influenza"
+  },
+  {
+    "kanji": "空",
+    "furigana": "そら",
+    "arti": "Langit",
+    "wajib": true
+  },
+  {
+    "kanji": "太陽",
+    "furigana": "たいよう",
+    "arti": "Matahari",
+    "wajib": true
+  },
+  {
+    "kanji": "星",
+    "furigana": "ほし",
+    "arti": "Bintang",
+    "wajib": true
+  },
+  {
+    "kanji": "風",
+    "furigana": "かぜ",
+    "arti": "Angin",
+    "wajib": true
+  },
+  {
+    "kanji": "東",
+    "furigana": "ひがし",
+    "arti": "Timur",
+    "wajib": true
+  },
+  {
+    "kanji": "西",
+    "furigana": "にし",
+    "arti": "Barat",
+    "wajib": true
+  },
+  {
+    "kanji": "南",
+    "furigana": "みなみ",
+    "arti": "Selatan",
+    "wajib": true
+  },
+  {
+    "kanji": "北",
+    "furigana": "きた",
+    "arti": "Utara",
+    "wajib": true
+  },
+  {
+    "kanji": "国際",
+    "furigana": "こくさい",
+    "arti": "Internasional",
+    "wajib": true
+  },
+  {
+    "kanji": "水道",
+    "furigana": "すいどう",
+    "arti": "Air PAM",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "エンジン",
+    "arti": "Mesin"
+  },
+  {
+    "kanji": "",
+    "furigana": "チーム",
+    "arti": "Regu"
+  },
+  {
+    "kanji": "今夜",
+    "furigana": "こんや",
+    "arti": "Nanti malam",
+    "wajib": true
+  },
+  {
+    "kanji": "夕方",
+    "furigana": "ゆうがた",
+    "arti": "Sore",
+    "wajib": true
+  },
+  {
+    "kanji": "前",
+    "furigana": "まえ",
+    "arti": "Sebelum",
+    "wajib": true
+  },
+  {
+    "kanji": "遅く",
+    "furigana": "おそく",
+    "arti": "Kemalaman",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "こんなに",
+    "arti": "Begini"
+  },
+  {
+    "kanji": "",
+    "furigana": "そんなに",
+    "arti": "Begitu"
+  },
+  {
+    "kanji": "",
+    "furigana": "あんなに",
+    "arti": "Begitu (jauh)"
+  },
+  {
+    "kanji": "",
+    "furigana": "ヨーロッパ",
+    "arti": "Eropa"
+  },
+  {
+    "kanji": "元気",
+    "furigana": "げんき",
+    "arti": "Sehat",
+    "wajib": true
+  },
+  {
+    "kanji": "胃",
+    "furigana": "い",
+    "arti": "Lambung"
+  },
+  {
+    "kanji": "",
+    "furigana": "ストレス",
+    "arti": "Stres"
+  },
+  {
+    "kanji": "",
+    "furigana": "それはいけませんね",
+    "arti": "Sayang sekali"
+  },
+  {
+    "kanji": "星占い",
+    "furigana": "ほしうらない",
+    "arti": "Horoskop"
+  },
+  {
+    "kanji": "牡牛座",
+    "furigana": "おうしざ",
+    "arti": "Taurus"
+  },
+  {
+    "kanji": "働き過ぎ",
+    "furigana": "はたらきすぎ",
+    "arti": "Terlalu kerja",
+    "wajib": true
+  },
+  {
+    "kanji": "困ります",
+    "furigana": "こまります",
+    "arti": "Bingung",
+    "wajib": true
+  },
+  {
+    "kanji": "宝くじ",
+    "furigana": "たからくじ",
+    "arti": "Lotre"
+  },
+  {
+    "kanji": "当たります",
+    "furigana": "あたります",
+    "arti": "Menang lotre",
+    "wajib": true
+  },
+  {
+    "kanji": "健康",
+    "furigana": "けんこう",
+    "arti": "Kesehatan",
+    "wajib": true
+  },
+  {
+    "kanji": "恋愛",
+    "furigana": "れんあい",
+    "arti": "Asmara"
+  },
+  {
+    "kanji": "恋人",
+    "furigana": "こいびと",
+    "arti": "Pacar",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ラッキーアイテム",
+    "arti": "Benda mujur"
+  },
+  {
+    "kanji": "石",
+    "furigana": "いし",
+    "arti": "Batu",
+    "wajib": true
+  }
 ]

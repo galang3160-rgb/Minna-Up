@@ -1,52 +1,287 @@
 [
-  { "kanji": "開きます", "furigana": "あきます", "arti": "Terbuka" },
-  { "kanji": "閉まります", "furigana": "しまります", "arti": "Tertutup" },
-  { "kanji": "付きます", "furigana": "つきます", "arti": "Menyala" },
-  { "kanji": "消えます", "furigana": "きえます", "arti": "Padam" },
-  { "kanji": "壊れます", "furigana": "こわれます", "arti": "Rusak" },
-  { "kanji": "割れます", "furigana": "われます", "arti": "Pecah" },
-  { "kanji": "折れます", "furigana": "おれます", "arti": "Patah" },
-  { "kanji": "破れます", "furigana": "やぶれます", "arti": "Robek" },
-  { "kanji": "汚れます", "furigana": "よごれます", "arti": "Kotor" },
-  { "kanji": "付きます", "furigana": "つきます", "arti": "Terpasang" },
-  { "kanji": "外れます", "furigana": "はずれます", "arti": "Terlepas" },
-  { "kanji": "止まります", "furigana": "とまります", "arti": "Berhenti" },
-  { "kanji": "間違えます", "furigana": "まちがえます", "arti": "Keliru" },
-  { "kanji": "落とします", "furigana": "おとします", "arti": "Menjatuhkan" },
-  { "kanji": "掛かります", "furigana": "かかります", "arti": "Terkunci" },
-  { "kanji": "拭きます", "furigana": "ふきます", "arti": "Mengelap" },
-  { "kanji": "取り換えます", "furigana": "とりかえます", "arti": "Mengganti" },
-  { "kanji": "片付けます", "furigana": "かたづけます", "arti": "Membereskan" },
-  { "kanji": "お皿", "furigana": "おさら", "arti": "Piring" },
-  { "kanji": "お茶碗", "furigana": "おちゃわん", "arti": "Mangkuk" },
-  { "kanji": "", "furigana": "コップ", "arti": "Gelas" },
-  { "kanji": "", "furigana": "ガラス", "arti": "Kaca" },
-  { "kanji": "袋", "furigana": "ふくろ", "arti": "Kantong" },
-  { "kanji": "書類", "furigana": "しょるい", "arti": "Dokumen" },
-  { "kanji": "枝", "furigana": "えだ", "arti": "Ranting" },
-  { "kanji": "駅員", "furigana": "えきいん", "arti": "Petugas stasiun" },
-  { "kanji": "交番", "furigana": "こうばん", "arti": "Pos polisi" },
-  { "kanji": "", "furigana": "スピーチ", "arti": "Pidato" },
-  { "kanji": "返事", "furigana": "へんじ", "arti": "Jawaban" },
-  { "kanji": "", "furigana": "おさきにどうぞ", "arti": "Silakan duluan" },
-  { "kanji": "源氏物語", "furigana": "げんじものがたり", "arti": "Genji Monogatari" },
-  { "kanji": "今の電車", "furigana": "いまのでんしゃ", "arti": "Kereta tadi" },
-  { "kanji": "忘れ物", "furigana": "わすれもの", "arti": "Barang tertinggal" },
-  { "kanji": "", "furigana": "このくらい", "arti": "Segini" },
-  { "kanji": "～辺", "furigana": "～へん", "arti": "Sekitar ~" },
-  { "kanji": "覚えっていません", "furigana": "おぼえていません", "arti": "Lupa" },
-  { "kanji": "網棚", "furigana": "あみだな", "arti": "Rak bagasi" },
-  { "kanji": "確かに", "furigana": "たしかに", "arti": "Pastinya" },
-  { "kanji": "", "furigana": "ああ、よかった", "arti": "Syukurlah" },
-  { "kanji": "新宿", "furigana": "しんじゅく", "arti": "Shinjuku" },
-  { "kanji": "地震", "furigana": "じしん", "arti": "Gempa" },
-  { "kanji": "壁", "furigana": "かべ", "arti": "Dinding" },
-  { "kanji": "針", "furigana": "はり", "arti": "Jarum" },
-  { "kanji": "指します", "furigana": "さします", "arti": "Menunjuk" },
-  { "kanji": "駅前", "furigana": "えきまえ", "arti": "Depan stasiun" },
-  { "kanji": "倒れます", "furigana": "たおれます", "arti": "Jatuh/Roboh" },
-  { "kanji": "西", "furigana": "にし", "arti": "Barat" },
-  { "kanji": "～の方", "furigana": "～のほう", "arti": "Arah ~" },
-  { "kanji": "燃えます", "furigana": "もえます", "arti": "Terbakar" },
-  { "kanji": "", "furigana": "レポーター", "arti": "Reporter" }
+  {
+    "kanji": "開きます",
+    "furigana": "あきます",
+    "arti": "Terbuka",
+    "wajib": true
+  },
+  {
+    "kanji": "閉まります",
+    "furigana": "しまります",
+    "arti": "Tertutup",
+    "wajib": true
+  },
+  {
+    "kanji": "付きます",
+    "furigana": "つきます",
+    "arti": "Menyala",
+    "wajib": true
+  },
+  {
+    "kanji": "消えます",
+    "furigana": "きえます",
+    "arti": "Padam",
+    "wajib": true
+  },
+  {
+    "kanji": "壊れます",
+    "furigana": "こわれます",
+    "arti": "Rusak",
+    "wajib": true
+  },
+  {
+    "kanji": "割れます",
+    "furigana": "われます",
+    "arti": "Pecah",
+    "wajib": true
+  },
+  {
+    "kanji": "折れます",
+    "furigana": "おれます",
+    "arti": "Patah",
+    "wajib": true
+  },
+  {
+    "kanji": "破れます",
+    "furigana": "やぶれます",
+    "arti": "Robek",
+    "wajib": true
+  },
+  {
+    "kanji": "汚れます",
+    "furigana": "よごれます",
+    "arti": "Kotor",
+    "wajib": true
+  },
+  {
+    "kanji": "付きます",
+    "furigana": "つきます",
+    "arti": "Terpasang",
+    "wajib": true
+  },
+  {
+    "kanji": "外れます",
+    "furigana": "はずれます",
+    "arti": "Terlepas",
+    "wajib": true
+  },
+  {
+    "kanji": "止まります",
+    "furigana": "とまります",
+    "arti": "Berhenti",
+    "wajib": true
+  },
+  {
+    "kanji": "間違えます",
+    "furigana": "まちがえます",
+    "arti": "Keliru",
+    "wajib": true
+  },
+  {
+    "kanji": "落とします",
+    "furigana": "おとします",
+    "arti": "Menjatuhkan",
+    "wajib": true
+  },
+  {
+    "kanji": "掛かります",
+    "furigana": "かかります",
+    "arti": "Terkunci",
+    "wajib": true
+  },
+  {
+    "kanji": "拭きます",
+    "furigana": "ふきます",
+    "arti": "Mengelap",
+    "wajib": true
+  },
+  {
+    "kanji": "取り換えます",
+    "furigana": "とりかえます",
+    "arti": "Mengganti",
+    "wajib": true
+  },
+  {
+    "kanji": "片付けます",
+    "furigana": "かたづけます",
+    "arti": "Membereskan",
+    "wajib": true
+  },
+  {
+    "kanji": "お皿",
+    "furigana": "おさら",
+    "arti": "Piring",
+    "wajib": true
+  },
+  {
+    "kanji": "お茶碗",
+    "furigana": "おちゃわん",
+    "arti": "Mangkuk"
+  },
+  {
+    "kanji": "",
+    "furigana": "コップ",
+    "arti": "Gelas"
+  },
+  {
+    "kanji": "",
+    "furigana": "ガラス",
+    "arti": "Kaca"
+  },
+  {
+    "kanji": "袋",
+    "furigana": "ふくろ",
+    "arti": "Kantong",
+    "wajib": true
+  },
+  {
+    "kanji": "書類",
+    "furigana": "しょるい",
+    "arti": "Dokumen",
+    "wajib": true
+  },
+  {
+    "kanji": "枝",
+    "furigana": "えだ",
+    "arti": "Ranting"
+  },
+  {
+    "kanji": "駅員",
+    "furigana": "えきいん",
+    "arti": "Petugas stasiun",
+    "wajib": true
+  },
+  {
+    "kanji": "交番",
+    "furigana": "こうばん",
+    "arti": "Pos polisi",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "スピーチ",
+    "arti": "Pidato"
+  },
+  {
+    "kanji": "返事",
+    "furigana": "へんじ",
+    "arti": "Jawaban",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "おさきにどうぞ",
+    "arti": "Silakan duluan"
+  },
+  {
+    "kanji": "源氏物語",
+    "furigana": "げんじものがたり",
+    "arti": "Genji Monogatari"
+  },
+  {
+    "kanji": "今の電車",
+    "furigana": "いまのでんしゃ",
+    "arti": "Kereta tadi"
+  },
+  {
+    "kanji": "忘れ物",
+    "furigana": "わすれもの",
+    "arti": "Barang tertinggal",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "このくらい",
+    "arti": "Segini"
+  },
+  {
+    "kanji": "～辺",
+    "furigana": "～へん",
+    "arti": "Sekitar ~",
+    "wajib": true
+  },
+  {
+    "kanji": "覚えっていません",
+    "furigana": "おぼえていません",
+    "arti": "Lupa"
+  },
+  {
+    "kanji": "網棚",
+    "furigana": "あみだな",
+    "arti": "Rak bagasi"
+  },
+  {
+    "kanji": "確かに",
+    "furigana": "たしかに",
+    "arti": "Pastinya",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ああ、よかった",
+    "arti": "Syukurlah"
+  },
+  {
+    "kanji": "新宿",
+    "furigana": "しんじゅく",
+    "arti": "Shinjuku"
+  },
+  {
+    "kanji": "地震",
+    "furigana": "じしん",
+    "arti": "Gempa",
+    "wajib": true
+  },
+  {
+    "kanji": "壁",
+    "furigana": "かべ",
+    "arti": "Dinding",
+    "wajib": true
+  },
+  {
+    "kanji": "針",
+    "furigana": "はり",
+    "arti": "Jarum"
+  },
+  {
+    "kanji": "指します",
+    "furigana": "さします",
+    "arti": "Menunjuk",
+    "wajib": true
+  },
+  {
+    "kanji": "駅前",
+    "furigana": "えきまえ",
+    "arti": "Depan stasiun",
+    "wajib": true
+  },
+  {
+    "kanji": "倒れます",
+    "furigana": "たおれます",
+    "arti": "Jatuh/Roboh",
+    "wajib": true
+  },
+  {
+    "kanji": "西",
+    "furigana": "にし",
+    "arti": "Barat",
+    "wajib": true
+  },
+  {
+    "kanji": "～の方",
+    "furigana": "～のほう",
+    "arti": "Arah ~",
+    "wajib": true
+  },
+  {
+    "kanji": "燃えます",
+    "furigana": "もえます",
+    "arti": "Terbakar",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "レポーター",
+    "arti": "Reporter"
+  }
 ]

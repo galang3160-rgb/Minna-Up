@@ -1,35 +1,193 @@
 [
-  { "kanji": "吹きます", "furigana": "ふきます", "arti": "Bertiup" },
-  { "kanji": "燃えます", "furigana": "もえます", "arti": "Terbakar" },
-  { "kanji": "無くなります", "furigana": "なくなります", "arti": "Meninggal" },
-  { "kanji": "集まります", "furigana": "あつまります", "arti": "Berkumpul" },
-  { "kanji": "別れます", "furigana": "わかれます", "arti": "Berpisah" },
-  { "kanji": "厳しい", "furigana": "きびしい", "arti": "Keras" },
-  { "kanji": "酷い", "furigana": "ひどい", "arti": "Kejam" },
-  { "kanji": "怖い", "furigana": "こわい", "arti": "Takut" },
-  { "kanji": "実験", "furigana": "じっけん", "arti": "Eksperimen" },
-  { "kanji": "", "furigana": "データ", "arti": "Data" },
-  { "kanji": "人口", "furigana": "じんこう", "arti": "Penduduk" },
-  { "kanji": "匂い", "furigana": "におい", "arti": "Bau" },
-  { "kanji": "科学", "furigana": "かがく", "arti": "Sains" },
-  { "kanji": "医学", "furigana": "いがく", "arti": "Kedokteran" },
-  { "kanji": "文学", "furigana": "ぶんがく", "arti": "Sastra" },
-  { "kanji": "", "furigana": "パトカー", "arti": "Mobil patroli" },
-  { "kanji": "救急車", "furigana": "きゅうきゅうしゃ", "arti": "Ambulans" },
-  { "kanji": "賛成", "furigana": "さんせい", "arti": "Persetujuan" },
-  { "kanji": "反対", "furigana": "はんたい", "arti": "Menentang" },
-  { "kanji": "大統領", "furigana": "だいとうりょう", "arti": "Presiden" },
-  { "kanji": "～によると", "furigana": "～によると", "arti": "Menurut ~" },
-  { "kanji": "婚約します", "furigana": "こんやくします", "arti": "Bertunangan" },
-  { "kanji": "", "furigana": "どうも", "arti": "Rupanya" },
-  { "kanji": "恋人", "furigana": "こいびと", "arti": "Pacar" },
-  { "kanji": "相手", "furigana": "あいて", "arti": "Pasangan" },
-  { "kanji": "知り合います", "furigana": "しりあいます", "arti": "Berkenalan" },
-  { "kanji": "化粧", "furigana": "けしょう", "arti": "Dandan" },
-  { "kanji": "世話をします", "furigana": "せわをします", "arti": "Menjaga" },
-  { "kanji": "女性", "furigana": "じょせい", "arti": "Wanita" },
-  { "kanji": "男性", "furigana": "だんせい", "arti": "Pria" },
-  { "kanji": "長寿", "furigana": "ちょうじゅ", "arti": "Panjang umur" },
-  { "kanji": "理由", "furigana": "りゆう", "arti": "Alasan" },
-  { "kanji": "関係", "furigana": "かんけい", "arti": "Hubungan" }
+  {
+    "kanji": "吹きます",
+    "furigana": "ふきます",
+    "arti": "Bertiup",
+    "wajib": true
+  },
+  {
+    "kanji": "燃えます",
+    "furigana": "もえます",
+    "arti": "Terbakar",
+    "wajib": true
+  },
+  {
+    "kanji": "無くなります",
+    "furigana": "なくなります",
+    "arti": "Meninggal",
+    "wajib": true
+  },
+  {
+    "kanji": "集まります",
+    "furigana": "あつまります",
+    "arti": "Berkumpul",
+    "wajib": true
+  },
+  {
+    "kanji": "別れます",
+    "furigana": "わかれます",
+    "arti": "Berpisah",
+    "wajib": true
+  },
+  {
+    "kanji": "厳しい",
+    "furigana": "きびしい",
+    "arti": "Keras",
+    "wajib": true
+  },
+  {
+    "kanji": "酷い",
+    "furigana": "ひどい",
+    "arti": "Kejam"
+  },
+  {
+    "kanji": "怖い",
+    "furigana": "こわい",
+    "arti": "Takut",
+    "wajib": true
+  },
+  {
+    "kanji": "実験",
+    "furigana": "じっけん",
+    "arti": "Eksperimen",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "データ",
+    "arti": "Data"
+  },
+  {
+    "kanji": "人口",
+    "furigana": "じんこう",
+    "arti": "Penduduk",
+    "wajib": true
+  },
+  {
+    "kanji": "匂い",
+    "furigana": "におい",
+    "arti": "Bau",
+    "wajib": true
+  },
+  {
+    "kanji": "科学",
+    "furigana": "かがく",
+    "arti": "Sains",
+    "wajib": true
+  },
+  {
+    "kanji": "医学",
+    "furigana": "いがく",
+    "arti": "Kedokteran",
+    "wajib": true
+  },
+  {
+    "kanji": "文学",
+    "furigana": "ぶんがく",
+    "arti": "Sastra",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "パトカー",
+    "arti": "Mobil patroli"
+  },
+  {
+    "kanji": "救急車",
+    "furigana": "きゅうきゅうしゃ",
+    "arti": "Ambulans",
+    "wajib": true
+  },
+  {
+    "kanji": "賛成",
+    "furigana": "さんせい",
+    "arti": "Persetujuan",
+    "wajib": true
+  },
+  {
+    "kanji": "反対",
+    "furigana": "はんたい",
+    "arti": "Menentang",
+    "wajib": true
+  },
+  {
+    "kanji": "大統領",
+    "furigana": "だいとうりょう",
+    "arti": "Presiden"
+  },
+  {
+    "kanji": "～によると",
+    "furigana": "～によると",
+    "arti": "Menurut ~"
+  },
+  {
+    "kanji": "婚約します",
+    "furigana": "こんやくします",
+    "arti": "Bertunangan",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "どうも",
+    "arti": "Rupanya"
+  },
+  {
+    "kanji": "恋人",
+    "furigana": "こいびと",
+    "arti": "Pacar",
+    "wajib": true
+  },
+  {
+    "kanji": "相手",
+    "furigana": "あいて",
+    "arti": "Pasangan",
+    "wajib": true
+  },
+  {
+    "kanji": "知り合います",
+    "furigana": "しりあいます",
+    "arti": "Berkenalan",
+    "wajib": true
+  },
+  {
+    "kanji": "化粧",
+    "furigana": "けしょう",
+    "arti": "Dandan",
+    "wajib": true
+  },
+  {
+    "kanji": "世話をします",
+    "furigana": "せわをします",
+    "arti": "Menjaga",
+    "wajib": true
+  },
+  {
+    "kanji": "女性",
+    "furigana": "じょせい",
+    "arti": "Wanita",
+    "wajib": true
+  },
+  {
+    "kanji": "男性",
+    "furigana": "だんせい",
+    "arti": "Pria",
+    "wajib": true
+  },
+  {
+    "kanji": "長寿",
+    "furigana": "ちょうじゅ",
+    "arti": "Panjang umur"
+  },
+  {
+    "kanji": "理由",
+    "furigana": "りゆう",
+    "arti": "Alasan",
+    "wajib": true
+  },
+  {
+    "kanji": "関係",
+    "furigana": "かんけい",
+    "arti": "Hubungan",
+    "wajib": true
+  }
 ]

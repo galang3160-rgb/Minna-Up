@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
         jsonPrefix: "bab",
         startNum: 26,
         total: 25,
-        htmlPath: `${BASE_DIR}/N4/Minna2/index.html`
+        htmlPath: `${BASE_DIR}/N4/MInna2/index.html`
       },
       Soumatome: {
         title: "Soumatome",
