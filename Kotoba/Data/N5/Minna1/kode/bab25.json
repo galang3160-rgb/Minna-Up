@@ -1,19 +1,97 @@
 [
-  { "kanji": "考えます", "furigana": "かんがえます", "arti": "Pikir" },
-  { "kanji": "着きます", "furigana": "つきます", "arti": "Tiba" },
-  { "kanji": "取ります", "furigana": "とります", "arti": "Ambil" },
-  { "kanji": "年を取ります", "furigana": "としをとります", "arti": "Menua" },
-  { "kanji": "足ります", "furigana": "たります", "arti": "Cukup" },
-  { "kanji": "田舎", "furigana": "いなか", "arti": "Desa" },
-  { "kanji": "", "furigana": "チャンス", "arti": "Peluang" },
-  { "kanji": "億", "furigana": "おく", "arti": "100 juta" },
-  { "kanji": "", "furigana": "もし～たら", "arti": "Jika" },
-  { "kanji": "意味", "furigana": "いみ", "arti": "Arti" },
-  { "kanji": "", "furigana": "もしもし", "arti": "Halo" },
-  { "kanji": "転勤", "furigana": "てんきん", "arti": "Mutasi" },
-  { "kanji": "事", "furigana": "こと", "arti": "Hal" },
-  { "kanji": "暇", "furigana": "ひま", "arti": "Luang" },
-  { "kanji": "", "furigana": "いろいろおせわになりました", "arti": "Terima kasih" },
-  { "kanji": "頑張ります", "furigana": "がんばります", "arti": "Berusaha" },
-  { "kanji": "", "furigana": "どうぞおげんきで", "arti": "Semoga sehat" }
+  {
+    "kanji": "考えます",
+    "furigana": "かんがえます",
+    "arti": "Pikir",
+    "wajib": true
+  },
+  {
+    "kanji": "着きます",
+    "furigana": "つきます",
+    "arti": "Tiba",
+    "wajib": true
+  },
+  {
+    "kanji": "取ります",
+    "furigana": "とります",
+    "arti": "Ambil",
+    "wajib": true
+  },
+  {
+    "kanji": "年を取ります",
+    "furigana": "としをとります",
+    "arti": "Menua",
+    "wajib": true
+  },
+  {
+    "kanji": "足ります",
+    "furigana": "たります",
+    "arti": "Cukup",
+    "wajib": true
+  },
+  {
+    "kanji": "田舎",
+    "furigana": "いなか",
+    "arti": "Desa",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "チャンス",
+    "arti": "Peluang"
+  },
+  {
+    "kanji": "億",
+    "furigana": "おく",
+    "arti": "100 juta"
+  },
+  {
+    "kanji": "",
+    "furigana": "もし～たら",
+    "arti": "Jika"
+  },
+  {
+    "kanji": "意味",
+    "furigana": "いみ",
+    "arti": "Arti",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "もしもし",
+    "arti": "Halo"
+  },
+  {
+    "kanji": "転勤",
+    "furigana": "てんきん",
+    "arti": "Mutasi",
+    "wajib": true
+  },
+  {
+    "kanji": "事",
+    "furigana": "こと",
+    "arti": "Hal",
+    "wajib": true
+  },
+  {
+    "kanji": "暇",
+    "furigana": "ひま",
+    "arti": "Luang"
+  },
+  {
+    "kanji": "",
+    "furigana": "いろいろおせわになりました",
+    "arti": "Terima kasih"
+  },
+  {
+    "kanji": "頑張ります",
+    "furigana": "がんばります",
+    "arti": "Berusaha",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "どうぞおげんきで",
+    "arti": "Semoga sehat"
+  }
 ]

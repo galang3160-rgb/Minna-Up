@@ -1,29 +1,154 @@
 [
-  { "kanji": "出来ます", "furigana": "できます", "arti": "Bisa" },
-  { "kanji": "洗います", "furigana": "あらいます", "arti": "Cuci" },
-  { "kanji": "弾きます", "furigana": "ひきます", "arti": "Main musik" },
-  { "kanji": "歌います", "furigana": "うたいます", "arti": "Nyanyi" },
-  { "kanji": "集めます", "furigana": "あつめます", "arti": "Kumpul" },
-  { "kanji": "捨てます", "furigana": "すてます", "arti": "Buang" },
-  { "kanji": "換えます／変えます", "furigana": "かえます", "arti": "Ganti" },
-  { "kanji": "運転します", "furigana": "うんてんします", "arti": "Setir" },
-  { "kanji": "予約します", "furigana": "よやくします", "arti": "Pesan" },
-  { "kanji": "", "furigana": "ピアノ", "arti": "Piano" },
-  { "kanji": "", "furigana": "メートル", "arti": "Meter" },
-  { "kanji": "現金", "furigana": "げんきん", "arti": "Uang tunai" },
-  { "kanji": "趣味", "furigana": "しゅみ", "arti": "Hobi" },
-  { "kanji": "日記", "furigana": "にっき", "arti": "Diari" },
-  { "kanji": "お祈り", "furigana": "おいのり", "arti": "Doa" },
-  { "kanji": "課長", "furigana": "かちょう", "arti": "Kasi" },
-  { "kanji": "部長", "furigana": "ぶちょう", "arti": "Kabag" },
-  { "kanji": "社長", "furigana": "しゃちょう", "arti": "Direktur" },
-  { "kanji": "動物", "furigana": "どうぶつ", "arti": "Hewan" },
-  { "kanji": "うま", "furigana": "うま", "arti": "Kuda" },
-  { "kanji": "", "furigana": "インターネット", "arti": "Internet" },
-  { "kanji": "特に", "furigana": "とくに", "arti": "Terutama" },
-  { "kanji": "", "furigana": "へえ", "arti": "Wah!" },
-  { "kanji": "", "furigana": "それはおもしろいですね", "arti": "Menarik ya" },
-  { "kanji": "", "furigana": "なかなか", "arti": "Susah" },
-  { "kanji": "", "furigana": "ほんとうですか", "arti": "Benarkah?" },
-  { "kanji": "", "furigana": "ぜひ", "arti": "Pasti" }
+  {
+    "kanji": "出来ます",
+    "furigana": "できます",
+    "arti": "Bisa",
+    "wajib": true
+  },
+  {
+    "kanji": "洗います",
+    "furigana": "あらいます",
+    "arti": "Cuci",
+    "wajib": true
+  },
+  {
+    "kanji": "弾きます",
+    "furigana": "ひきます",
+    "arti": "Main musik",
+    "wajib": true
+  },
+  {
+    "kanji": "歌います",
+    "furigana": "うたいます",
+    "arti": "Nyanyi",
+    "wajib": true
+  },
+  {
+    "kanji": "集めます",
+    "furigana": "あつめます",
+    "arti": "Kumpul",
+    "wajib": true
+  },
+  {
+    "kanji": "捨てます",
+    "furigana": "すてます",
+    "arti": "Buang",
+    "wajib": true
+  },
+  {
+    "kanji": "換えます／変えます",
+    "furigana": "かえます",
+    "arti": "Ganti",
+    "wajib": true
+  },
+  {
+    "kanji": "運転します",
+    "furigana": "うんてんします",
+    "arti": "Setir",
+    "wajib": true
+  },
+  {
+    "kanji": "予約します",
+    "furigana": "よやくします",
+    "arti": "Pesan",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ピアノ",
+    "arti": "Piano"
+  },
+  {
+    "kanji": "",
+    "furigana": "メートル",
+    "arti": "Meter"
+  },
+  {
+    "kanji": "現金",
+    "furigana": "げんきん",
+    "arti": "Uang tunai",
+    "wajib": true
+  },
+  {
+    "kanji": "趣味",
+    "furigana": "しゅみ",
+    "arti": "Hobi",
+    "wajib": true
+  },
+  {
+    "kanji": "日記",
+    "furigana": "にっき",
+    "arti": "Diari",
+    "wajib": true
+  },
+  {
+    "kanji": "お祈り",
+    "furigana": "おいのり",
+    "arti": "Doa"
+  },
+  {
+    "kanji": "課長",
+    "furigana": "かちょう",
+    "arti": "Kasi",
+    "wajib": true
+  },
+  {
+    "kanji": "部長",
+    "furigana": "ぶちょう",
+    "arti": "Kabag",
+    "wajib": true
+  },
+  {
+    "kanji": "社長",
+    "furigana": "しゃちょう",
+    "arti": "Direktur",
+    "wajib": true
+  },
+  {
+    "kanji": "動物",
+    "furigana": "どうぶつ",
+    "arti": "Hewan",
+    "wajib": true
+  },
+  {
+    "kanji": "うま",
+    "furigana": "うま",
+    "arti": "Kuda"
+  },
+  {
+    "kanji": "",
+    "furigana": "インターネット",
+    "arti": "Internet"
+  },
+  {
+    "kanji": "特に",
+    "furigana": "とくに",
+    "arti": "Terutama",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "へえ",
+    "arti": "Wah!"
+  },
+  {
+    "kanji": "",
+    "furigana": "それはおもしろいですね",
+    "arti": "Menarik ya"
+  },
+  {
+    "kanji": "",
+    "furigana": "なかなか",
+    "arti": "Susah"
+  },
+  {
+    "kanji": "",
+    "furigana": "ほんとうですか",
+    "arti": "Benarkah?"
+  },
+  {
+    "kanji": "",
+    "furigana": "ぜひ",
+    "arti": "Pasti"
+  }
 ]

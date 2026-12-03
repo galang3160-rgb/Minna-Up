@@ -1,20 +1,107 @@
 [
-  { "kanji": "呉れます", "furigana": "くれます", "arti": "Memberi" },
-  { "kanji": "直します", "furigana": "なおします", "arti": "Perbaiki" },
-  { "kanji": "連れて行きます", "furigana": "つれていきます", "arti": "Ajak pergi" },
-  { "kanji": "連れて来ます", "furigana": "つれてきます", "arti": "Ajak datang" },
-  { "kanji": "送ります", "furigana": "おくります", "arti": "Mengantar" },
-  { "kanji": "紹介します", "furigana": "しょうかいします", "arti": "Kenalkan" },
-  { "kanji": "案内します", "furigana": "あんないします", "arti": "Pandu" },
-  { "kanji": "説明します", "furigana": "せつめいします", "arti": "Jelaskan" },
-  { "kanji": "お爺さん", "furigana": "おじいさん", "arti": "Kakek" },
-  { "kanji": "お祖母さん", "furigana": "おばあさん", "arti": "Nenek" },
-  { "kanji": "準備", "furigana": "じゅんび", "arti": "Persiapan" },
-  { "kanji": "引っ越し", "furigana": "ひっこし", "arti": "Pindah" },
-  { "kanji": "お菓子", "furigana": "おかし", "arti": "Kue" },
-  { "kanji": "", "furigana": "ホームステイ", "arti": "Homestay" },
-  { "kanji": "全部", "furigana": "ぜんぶ", "arti": "Semua" },
-  { "kanji": "自分で", "furigana": "じぶんで", "arti": "Sendiri" },
-  { "kanji": "他に", "furigana": "ほかに", "arti": "Lain" },
-  { "kanji": "母の日", "furigana": "ははのひ", "arti": "Hari Ibu" }
+  {
+    "kanji": "呉れます",
+    "furigana": "くれます",
+    "arti": "Memberi",
+    "wajib": true
+  },
+  {
+    "kanji": "直します",
+    "furigana": "なおします",
+    "arti": "Perbaiki",
+    "wajib": true
+  },
+  {
+    "kanji": "連れて行きます",
+    "furigana": "つれていきます",
+    "arti": "Ajak pergi",
+    "wajib": true
+  },
+  {
+    "kanji": "連れて来ます",
+    "furigana": "つれてきます",
+    "arti": "Ajak datang",
+    "wajib": true
+  },
+  {
+    "kanji": "送ります",
+    "furigana": "おくります",
+    "arti": "Mengantar",
+    "wajib": true
+  },
+  {
+    "kanji": "紹介します",
+    "furigana": "しょうかいします",
+    "arti": "Kenalkan",
+    "wajib": true
+  },
+  {
+    "kanji": "案内します",
+    "furigana": "あんないします",
+    "arti": "Pandu",
+    "wajib": true
+  },
+  {
+    "kanji": "説明します",
+    "furigana": "せつめいします",
+    "arti": "Jelaskan",
+    "wajib": true
+  },
+  {
+    "kanji": "お爺さん",
+    "furigana": "おじいさん",
+    "arti": "Kakek"
+  },
+  {
+    "kanji": "お祖母さん",
+    "furigana": "おばあさん",
+    "arti": "Nenek"
+  },
+  {
+    "kanji": "準備",
+    "furigana": "じゅんび",
+    "arti": "Persiapan",
+    "wajib": true
+  },
+  {
+    "kanji": "引っ越し",
+    "furigana": "ひっこし",
+    "arti": "Pindah",
+    "wajib": true
+  },
+  {
+    "kanji": "お菓子",
+    "furigana": "おかし",
+    "arti": "Kue",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ホームステイ",
+    "arti": "Homestay"
+  },
+  {
+    "kanji": "全部",
+    "furigana": "ぜんぶ",
+    "arti": "Semua",
+    "wajib": true
+  },
+  {
+    "kanji": "自分で",
+    "furigana": "じぶんで",
+    "arti": "Sendiri",
+    "wajib": true
+  },
+  {
+    "kanji": "他に",
+    "furigana": "ほかに",
+    "arti": "Lain",
+    "wajib": true
+  },
+  {
+    "kanji": "母の日",
+    "furigana": "ははのひ",
+    "arti": "Hari Ibu",
+    "wajib": true
+  }
 ]

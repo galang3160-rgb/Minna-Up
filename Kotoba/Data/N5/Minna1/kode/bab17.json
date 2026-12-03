@@ -1,37 +1,200 @@
 [
-  { "kanji": "覚えます", "furigana": "おぼえます", "arti": "Hafal" },
-  { "kanji": "忘れます", "furigana": "わすれます", "arti": "Lupa" },
-  { "kanji": "無くします", "furigana": "なくします", "arti": "Hilang" },
-  { "kanji": "払います", "furigana": "はらいます", "arti": "Bayar" },
-  { "kanji": "返します", "furigana": "かえします", "arti": "Kembalikan" },
-  { "kanji": "出掛けます", "furigana": "でかけます", "arti": "Keluar" },
-  { "kanji": "脱ぎます", "furigana": "ぬぎます", "arti": "Melepas" },
-  { "kanji": "持って行きます", "furigana": "もっていきます", "arti": "Bawa pergi" },
-  { "kanji": "持って来ます", "furigana": "もってきます", "arti": "Bawa datang" },
-  { "kanji": "心配します", "furigana": "しんぱいします", "arti": "Khawatir" },
-  { "kanji": "残業します", "furigana": "ざんぎょうします", "arti": "Lembur" },
-  { "kanji": "出張します", "furigana": "しゅっちょうします", "arti": "Dinas" },
-  { "kanji": "", "furigana": "のみます", "arti": "Minum obat" },
-  { "kanji": "入ります", "furigana": "はいります", "arti": "Berendam" },
-  { "kanji": "大切な", "furigana": "たいせつな", "arti": "Penting" },
-  { "kanji": "大丈夫な", "furigana": "だいじょうぶな", "arti": "Aman" },
-  { "kanji": "危ない", "furigana": "あぶない", "arti": "Bahaya" },
-  { "kanji": "禁煙", "furigana": "きんえん", "arti": "Dilarang merokok" },
-  { "kanji": "健康保険証", "furigana": "けんこうほけんしょう", "arti": "Kartu asuransi" },
-  { "kanji": "熱", "furigana": "ねつ", "arti": "Demam" },
-  { "kanji": "病気", "furigana": "びょうき", "arti": "Sakit" },
-  { "kanji": "薬", "furigana": "くすり", "arti": "Obat" },
-  { "kanji": "お風呂", "furigana": "おふろ", "arti": "Kamar mandi" },
-  { "kanji": "上着", "furigana": "うわぎ", "arti": "Jaket" },
-  { "kanji": "下着", "furigana": "したぎ", "arti": "Pakaian dalam" },
-  { "kanji": "", "furigana": "ふつか、みっか", "arti": "2-3 hari" },
-  { "kanji": "", "furigana": "ふたつ、みっつ", "arti": "2-3 buah" },
-  { "kanji": "", "furigana": "～までに", "arti": "Paling lambat" },
-  { "kanji": "", "furigana": "ですから", "arti": "Makanya" },
-  { "kanji": "", "furigana": "どうしましたか", "arti": "Ada apa?" },
-  { "kanji": "喉", "furigana": "のど", "arti": "Tenggorokan" },
-  { "kanji": "", "furigana": "～がいたいです", "arti": "Sakit (~)" },
-  { "kanji": "風邪", "furigana": "かぜ", "arti": "Flu" },
-  { "kanji": "", "furigana": "それから", "arti": "Lalu" },
-  { "kanji": "", "furigana": "おだいじに", "arti": "Lekas sembuh" }
+  {
+    "kanji": "覚えます",
+    "furigana": "おぼえます",
+    "arti": "Hafal",
+    "wajib": true
+  },
+  {
+    "kanji": "忘れます",
+    "furigana": "わすれます",
+    "arti": "Lupa",
+    "wajib": true
+  },
+  {
+    "kanji": "無くします",
+    "furigana": "なくします",
+    "arti": "Hilang",
+    "wajib": true
+  },
+  {
+    "kanji": "払います",
+    "furigana": "はらいます",
+    "arti": "Bayar",
+    "wajib": true
+  },
+  {
+    "kanji": "返します",
+    "furigana": "かえします",
+    "arti": "Kembalikan",
+    "wajib": true
+  },
+  {
+    "kanji": "出掛けます",
+    "furigana": "でかけます",
+    "arti": "Keluar",
+    "wajib": true
+  },
+  {
+    "kanji": "脱ぎます",
+    "furigana": "ぬぎます",
+    "arti": "Melepas",
+    "wajib": true
+  },
+  {
+    "kanji": "持って行きます",
+    "furigana": "もっていきます",
+    "arti": "Bawa pergi",
+    "wajib": true
+  },
+  {
+    "kanji": "持って来ます",
+    "furigana": "もってきます",
+    "arti": "Bawa datang",
+    "wajib": true
+  },
+  {
+    "kanji": "心配します",
+    "furigana": "しんぱいします",
+    "arti": "Khawatir",
+    "wajib": true
+  },
+  {
+    "kanji": "残業します",
+    "furigana": "ざんぎょうします",
+    "arti": "Lembur",
+    "wajib": true
+  },
+  {
+    "kanji": "出張します",
+    "furigana": "しゅっちょうします",
+    "arti": "Dinas",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "のみます",
+    "arti": "Minum obat"
+  },
+  {
+    "kanji": "入ります",
+    "furigana": "はいります",
+    "arti": "Berendam",
+    "wajib": true
+  },
+  {
+    "kanji": "大切な",
+    "furigana": "たいせつな",
+    "arti": "Penting",
+    "wajib": true
+  },
+  {
+    "kanji": "大丈夫な",
+    "furigana": "だいじょうぶな",
+    "arti": "Aman",
+    "wajib": true
+  },
+  {
+    "kanji": "危ない",
+    "furigana": "あぶない",
+    "arti": "Bahaya",
+    "wajib": true
+  },
+  {
+    "kanji": "禁煙",
+    "furigana": "きんえん",
+    "arti": "Dilarang merokok",
+    "wajib": true
+  },
+  {
+    "kanji": "健康保険証",
+    "furigana": "けんこうほけんしょう",
+    "arti": "Kartu asuransi"
+  },
+  {
+    "kanji": "熱",
+    "furigana": "ねつ",
+    "arti": "Demam",
+    "wajib": true
+  },
+  {
+    "kanji": "病気",
+    "furigana": "びょうき",
+    "arti": "Sakit",
+    "wajib": true
+  },
+  {
+    "kanji": "薬",
+    "furigana": "くすり",
+    "arti": "Obat",
+    "wajib": true
+  },
+  {
+    "kanji": "お風呂",
+    "furigana": "おふろ",
+    "arti": "Kamar mandi"
+  },
+  {
+    "kanji": "上着",
+    "furigana": "うわぎ",
+    "arti": "Jaket",
+    "wajib": true
+  },
+  {
+    "kanji": "下着",
+    "furigana": "したぎ",
+    "arti": "Pakaian dalam",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ふつか、みっか",
+    "arti": "2-3 hari"
+  },
+  {
+    "kanji": "",
+    "furigana": "ふたつ、みっつ",
+    "arti": "2-3 buah"
+  },
+  {
+    "kanji": "",
+    "furigana": "～までに",
+    "arti": "Paling lambat"
+  },
+  {
+    "kanji": "",
+    "furigana": "ですから",
+    "arti": "Makanya"
+  },
+  {
+    "kanji": "",
+    "furigana": "どうしましたか",
+    "arti": "Ada apa?"
+  },
+  {
+    "kanji": "喉",
+    "furigana": "のど",
+    "arti": "Tenggorokan"
+  },
+  {
+    "kanji": "",
+    "furigana": "～がいたいです",
+    "arti": "Sakit (~)"
+  },
+  {
+    "kanji": "風邪",
+    "furigana": "かぜ",
+    "arti": "Flu",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "それから",
+    "arti": "Lalu"
+  },
+  {
+    "kanji": "",
+    "furigana": "おだいじに",
+    "arti": "Lekas sembuh"
+  }
 ]

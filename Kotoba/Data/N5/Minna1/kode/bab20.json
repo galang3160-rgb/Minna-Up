@@ -1,24 +1,122 @@
 [
-  { "kanji": "要ります", "furigana": "いります", "arti": "Perlu" },
-  { "kanji": "調べます", "furigana": "しらべます", "arti": "Periksa" },
-  { "kanji": "修理します", "furigana": "しゅうりします", "arti": "Perbaiki" },
-  { "kanji": "僕", "furigana": "ぼく", "arti": "Aku" },
-  { "kanji": "君", "furigana": "きみ", "arti": "Kamu" },
-  { "kanji": "", "furigana": "おまえ", "arti": "Kamu" },
-  { "kanji": "", "furigana": "うん", "arti": "Ya" },
-  { "kanji": "", "furigana": "ううん", "arti": "Tidak" },
-  { "kanji": "言葉", "furigana": "ことば", "arti": "Kata" },
-  { "kanji": "着物", "furigana": "きもの", "arti": "Kimono" },
-  { "kanji": "", "furigana": "ビザ", "arti": "Visa" },
-  { "kanji": "初め", "furigana": "はじめ", "arti": "Awal" },
-  { "kanji": "終わり", "furigana": "おわり", "arti": "Akhir" },
-  { "kanji": "", "furigana": "こっち", "arti": "Sini" },
-  { "kanji": "", "furigana": "そっち", "arti": "Situ" },
-  { "kanji": "", "furigana": "あっち", "arti": "Sana" },
-  { "kanji": "", "furigana": "どっち", "arti": "Mana" },
-  { "kanji": "", "furigana": "みんなで", "arti": "Bersama" },
-  { "kanji": "", "furigana": "～けど", "arti": "Tapi" },
-  { "kanji": "お腹が一杯です", "furigana": "おなかがいっぱいです", "arti": "Kenyang" },
-  { "kanji": "", "furigana": "よかったら", "arti": "Kalau mau" },
-  { "kanji": "色々", "furigana": "いろいろ", "arti": "Macam-macam" }
+  {
+    "kanji": "要ります",
+    "furigana": "いります",
+    "arti": "Perlu",
+    "wajib": true
+  },
+  {
+    "kanji": "調べます",
+    "furigana": "しらべます",
+    "arti": "Periksa",
+    "wajib": true
+  },
+  {
+    "kanji": "修理します",
+    "furigana": "しゅうりします",
+    "arti": "Perbaiki",
+    "wajib": true
+  },
+  {
+    "kanji": "僕",
+    "furigana": "ぼく",
+    "arti": "Aku",
+    "wajib": true
+  },
+  {
+    "kanji": "君",
+    "furigana": "きみ",
+    "arti": "Kamu",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "おまえ",
+    "arti": "Kamu"
+  },
+  {
+    "kanji": "",
+    "furigana": "うん",
+    "arti": "Ya"
+  },
+  {
+    "kanji": "",
+    "furigana": "ううん",
+    "arti": "Tidak"
+  },
+  {
+    "kanji": "言葉",
+    "furigana": "ことば",
+    "arti": "Kata",
+    "wajib": true
+  },
+  {
+    "kanji": "着物",
+    "furigana": "きもの",
+    "arti": "Kimono",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ビザ",
+    "arti": "Visa"
+  },
+  {
+    "kanji": "初め",
+    "furigana": "はじめ",
+    "arti": "Awal",
+    "wajib": true
+  },
+  {
+    "kanji": "終わり",
+    "furigana": "おわり",
+    "arti": "Akhir",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "こっち",
+    "arti": "Sini"
+  },
+  {
+    "kanji": "",
+    "furigana": "そっち",
+    "arti": "Situ"
+  },
+  {
+    "kanji": "",
+    "furigana": "あっち",
+    "arti": "Sana"
+  },
+  {
+    "kanji": "",
+    "furigana": "どっち",
+    "arti": "Mana"
+  },
+  {
+    "kanji": "",
+    "furigana": "みんなで",
+    "arti": "Bersama"
+  },
+  {
+    "kanji": "",
+    "furigana": "～けど",
+    "arti": "Tapi"
+  },
+  {
+    "kanji": "お腹が一杯です",
+    "furigana": "おなかがいっぱいです",
+    "arti": "Kenyang"
+  },
+  {
+    "kanji": "",
+    "furigana": "よかったら",
+    "arti": "Kalau mau"
+  },
+  {
+    "kanji": "色々",
+    "furigana": "いろいろ",
+    "arti": "Macam-macam",
+    "wajib": true
+  }
 ]

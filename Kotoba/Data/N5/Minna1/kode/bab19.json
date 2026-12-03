@@ -1,26 +1,136 @@
 [
-  { "kanji": "登ります", "furigana": "のぼります", "arti": "Naik" },
-  { "kanji": "泊まります", "furigana": "とまります", "arti": "Menginap" },
-  { "kanji": "掃除します", "furigana": "そうじします", "arti": "Bersih-bersih" },
-  { "kanji": "洗濯します", "furigana": "せんたくします", "arti": "Cuci baju" },
-  { "kanji": "なります", "furigana": "なります", "arti": "Menjadi" },
-  { "kanji": "眠い", "furigana": "ねむい", "arti": "Ngantuk" },
-  { "kanji": "強い", "furigana": "つよい", "arti": "Kuat" },
-  { "kanji": "弱い", "furigana": "よわい", "arti": "Lemah" },
-  { "kanji": "練習", "furigana": "れんしゅう", "arti": "Latihan" },
-  { "kanji": "", "furigana": "ゴルフ", "arti": "Golf" },
-  { "kanji": "相撲", "furigana": "すもう", "arti": "Sumo" },
-  { "kanji": "お茶", "furigana": "おちゃ", "arti": "Teh" },
-  { "kanji": "日", "furigana": "ひ", "arti": "Hari" },
-  { "kanji": "調子", "furigana": "ちょうし", "arti": "Kondisi" },
-  { "kanji": "一度", "furigana": "いちど", "arti": "Sekali" },
-  { "kanji": "一度も", "furigana": "いちども", "arti": "Tak pernah" },
-  { "kanji": "", "furigana": "だんだん", "arti": "Berangsur" },
-  { "kanji": "", "furigana": "もうすぐ", "arti": "Sebentar lagi" },
-  { "kanji": "", "furigana": "おかげさまで", "arti": "Berkat Anda" },
-  { "kanji": "", "furigana": "でも", "arti": "Tapi" },
-  { "kanji": "", "furigana": "かんぱい", "arti": "Bersulang" },
-  { "kanji": "", "furigana": "ダイエット", "arti": "Diet" },
-  { "kanji": "無理な", "furigana": "むりな", "arti": "Berlebihan" },
-  { "kanji": "体にいい", "furigana": "からだにいい", "arti": "Sehat" }
+  {
+    "kanji": "登ります",
+    "furigana": "のぼります",
+    "arti": "Mendaki/Memanjat",
+    "wajib": true
+  },
+  {
+    "kanji": "泊まります",
+    "furigana": "とまります",
+    "arti": "Menginap",
+    "wajib": true
+  },
+  {
+    "kanji": "掃除します",
+    "furigana": "そうじします",
+    "arti": "Bersih-bersih",
+    "wajib": true
+  },
+  {
+    "kanji": "洗濯します",
+    "furigana": "せんたくします",
+    "arti": "Cuci baju",
+    "wajib": true
+  },
+  {
+    "kanji": "なります",
+    "furigana": "なります",
+    "arti": "Menjadi"
+  },
+  {
+    "kanji": "眠い",
+    "furigana": "ねむい",
+    "arti": "Ngantuk",
+    "wajib": true
+  },
+  {
+    "kanji": "強い",
+    "furigana": "つよい",
+    "arti": "Kuat",
+    "wajib": true
+  },
+  {
+    "kanji": "弱い",
+    "furigana": "よわい",
+    "arti": "Lemah",
+    "wajib": true
+  },
+  {
+    "kanji": "練習",
+    "furigana": "れんしゅう",
+    "arti": "Latihan",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ゴルフ",
+    "arti": "Golf"
+  },
+  {
+    "kanji": "相撲",
+    "furigana": "すもう",
+    "arti": "Sumo"
+  },
+  {
+    "kanji": "お茶",
+    "furigana": "おちゃ",
+    "arti": "Teh",
+    "wajib": true
+  },
+  {
+    "kanji": "日",
+    "furigana": "ひ",
+    "arti": "Hari",
+    "wajib": true
+  },
+  {
+    "kanji": "調子",
+    "furigana": "ちょうし",
+    "arti": "Kondisi",
+    "wajib": true
+  },
+  {
+    "kanji": "一度",
+    "furigana": "いちど",
+    "arti": "Sekali",
+    "wajib": true
+  },
+  {
+    "kanji": "一度も",
+    "furigana": "いちども",
+    "arti": "Tak pernah",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "だんだん",
+    "arti": "Berangsur"
+  },
+  {
+    "kanji": "",
+    "furigana": "もうすぐ",
+    "arti": "Sebentar lagi"
+  },
+  {
+    "kanji": "",
+    "furigana": "おかげさまで",
+    "arti": "Berkat Anda"
+  },
+  {
+    "kanji": "",
+    "furigana": "でも",
+    "arti": "Tapi"
+  },
+  {
+    "kanji": "",
+    "furigana": "かんぱい",
+    "arti": "Bersulang"
+  },
+  {
+    "kanji": "",
+    "furigana": "ダイエット",
+    "arti": "Diet"
+  },
+  {
+    "kanji": "無理な",
+    "furigana": "むりな",
+    "arti": "Berlebihan",
+    "wajib": true
+  },
+  {
+    "kanji": "体にいい",
+    "furigana": "からだにいい",
+    "arti": "Sehat"
+  }
 ]

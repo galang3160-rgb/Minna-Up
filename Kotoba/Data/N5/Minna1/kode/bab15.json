@@ -1,24 +1,126 @@
 [
-  { "kanji": "置きます", "furigana": "おきます", "arti": "Taruh" },
-  { "kanji": "作ります", "furigana": "つくります", "arti": "Buat" },
-  { "kanji": "売ります", "furigana": "うります", "arti": "Jual" },
-  { "kanji": "知ります", "furigana": "しります", "arti": "Tahu" },
-  { "kanji": "住みます", "furigana": "すみます", "arti": "Tinggal" },
-  { "kanji": "研究します", "furigana": "けんきゅうします", "arti": "Meneliti" },
-  { "kanji": "資料", "furigana": "しりょう", "arti": "Data" },
-  { "kanji": "", "furigana": "カタログ", "arti": "Katalog" },
-  { "kanji": "時刻表", "furigana": "じこくひょう", "arti": "Jadwal" },
-  { "kanji": "服", "furigana": "ふく", "arti": "Pakaian" },
-  { "kanji": "製品", "furigana": "せいひん", "arti": "Produk" },
-  { "kanji": "", "furigana": "ソフト", "arti": "Software" },
-  { "kanji": "電子辞書", "furigana": "でんしじしょ", "arti": "Kamus elektronik" },
-  { "kanji": "経済", "furigana": "けいざい", "arti": "Ekonomi" },
-  { "kanji": "市役所", "furigana": "しやくしょ", "arti": "Kantor kota" },
-  { "kanji": "高校", "furigana": "こうこう", "arti": "SMA" },
-  { "kanji": "歯医者", "furigana": "はいしゃ", "arti": "Dokter gigi" },
-  { "kanji": "独身", "furigana": "どくしん", "arti": "Lajang" },
-  { "kanji": "", "furigana": "すみません", "arti": "Permisi" },
-  { "kanji": "", "furigana": "みなさん", "arti": "Semuanya" },
-  { "kanji": "思い出します", "furigana": "おもいだします", "arti": "Teringat" },
-  { "kanji": "", "furigana": "いらっしゃいます", "arti": "Ada (sopan)" }
+  {
+    "kanji": "置きます",
+    "furigana": "おきます",
+    "arti": "Taruh",
+    "wajib": true
+  },
+  {
+    "kanji": "作ります",
+    "furigana": "つくります",
+    "arti": "Buat",
+    "wajib": true
+  },
+  {
+    "kanji": "売ります",
+    "furigana": "うります",
+    "arti": "Jual",
+    "wajib": true
+  },
+  {
+    "kanji": "知ります",
+    "furigana": "しります",
+    "arti": "Tahu",
+    "wajib": true
+  },
+  {
+    "kanji": "住みます",
+    "furigana": "すみます",
+    "arti": "Tinggal",
+    "wajib": true
+  },
+  {
+    "kanji": "研究します",
+    "furigana": "けんきゅうします",
+    "arti": "Meneliti",
+    "wajib": true
+  },
+  {
+    "kanji": "資料",
+    "furigana": "しりょう",
+    "arti": "Data",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "カタログ",
+    "arti": "Katalog"
+  },
+  {
+    "kanji": "時刻表",
+    "furigana": "じこくひょう",
+    "arti": "Jadwal",
+    "wajib": true
+  },
+  {
+    "kanji": "服",
+    "furigana": "ふく",
+    "arti": "Pakaian",
+    "wajib": true
+  },
+  {
+    "kanji": "製品",
+    "furigana": "せいひん",
+    "arti": "Produk",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ソフト",
+    "arti": "Software"
+  },
+  {
+    "kanji": "電子辞書",
+    "furigana": "でんしじしょ",
+    "arti": "Kamus elektronik"
+  },
+  {
+    "kanji": "経済",
+    "furigana": "けいざい",
+    "arti": "Ekonomi"
+  },
+  {
+    "kanji": "市役所",
+    "furigana": "しやくしょ",
+    "arti": "Kantor kota",
+    "wajib": true
+  },
+  {
+    "kanji": "高校",
+    "furigana": "こうこう",
+    "arti": "SMA",
+    "wajib": true
+  },
+  {
+    "kanji": "歯医者",
+    "furigana": "はいしゃ",
+    "arti": "Dokter gigi",
+    "wajib": true
+  },
+  {
+    "kanji": "独身",
+    "furigana": "どくしん",
+    "arti": "Lajang"
+  },
+  {
+    "kanji": "",
+    "furigana": "すみません",
+    "arti": "Permisi"
+  },
+  {
+    "kanji": "",
+    "furigana": "みなさん",
+    "arti": "Semuanya"
+  },
+  {
+    "kanji": "思い出します",
+    "furigana": "おもいだします",
+    "arti": "Teringat",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "いらっしゃいます",
+    "arti": "Ada (sopan)"
+  }
 ]

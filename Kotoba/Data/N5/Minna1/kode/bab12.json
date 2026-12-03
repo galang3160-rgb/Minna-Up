@@ -1,50 +1,272 @@
 [
-  { "kanji": "簡単な", "furigana": "かんたんな", "arti": "Mudah" },
-  { "kanji": "近い", "furigana": "ちかい", "arti": "Dekat" },
-  { "kanji": "遠い", "furigana": "とおい", "arti": "Jauh" },
-  { "kanji": "早い／速い", "furigana": "はやい", "arti": "Cepat" },
-  { "kanji": "遅い", "furigana": "おそい", "arti": "Lambat" },
-  { "kanji": "多い", "furigana": "おおい", "arti": "Banyak" },
-  { "kanji": "少ない", "furigana": "すくない", "arti": "Sedikit" },
-  { "kanji": "暖かい／温かい", "furigana": "あたたかい", "arti": "Hangat" },
-  { "kanji": "涼しい", "furigana": "すずしい", "arti": "Sejuk" },
-  { "kanji": "甘い", "furigana": "あまい", "arti": "Manis" },
-  { "kanji": "辛い", "furigana": "からい", "arti": "Pedas" },
-  { "kanji": "重い", "furigana": "おもい", "arti": "Berat" },
-  { "kanji": "軽い", "furigana": "かるい", "arti": "Ringan" },
-  { "kanji": "良い", "furigana": "いい", "arti": "Bagus" },
-  { "kanji": "季節", "furigana": "きせつ", "arti": "Musim" },
-  { "kanji": "春", "furigana": "はる", "arti": "Semi" },
-  { "kanji": "夏", "furigana": "なつ", "arti": "Panas" },
-  { "kanji": "秋", "furigana": "あき", "arti": "Gugur" },
-  { "kanji": "冬", "furigana": "ふゆ", "arti": "Dingin" },
-  { "kanji": "天気", "furigana": "てんき", "arti": "Cuaca" },
-  { "kanji": "雨", "furigana": "あめ", "arti": "Hujan" },
-  { "kanji": "雪", "furigana": "ゆき", "arti": "Salju" },
-  { "kanji": "曇り", "furigana": "くもり", "arti": "Mendung" },
-  { "kanji": "", "furigana": "ホテル", "arti": "Hotel" },
-  { "kanji": "空港", "furigana": "くうこう", "arti": "Bandara" },
-  { "kanji": "海", "furigana": "うみ", "arti": "Laut" },
-  { "kanji": "世界", "furigana": "せかい", "arti": "Dunia" },
-  { "kanji": "", "furigana": "パーティー", "arti": "Pesta" },
-  { "kanji": "祭り", "furigana": "まつり", "arti": "Festival" },
-  { "kanji": "すき焼き", "furigana": "すきやき", "arti": "Sukiyaki" },
-  { "kanji": "刺身", "furigana": "さしみ", "arti": "Sashimi" },
-  { "kanji": "寿司", "furigana": "すし", "arti": "Sushi" },
-  { "kanji": "天ぷら", "furigana": "てんぷら", "arti": "Tempura" },
-  { "kanji": "豚肉", "furigana": "ぶたにく", "arti": "Daging babi" },
-  { "kanji": "鶏肉", "furigana": "とりにく", "arti": "Daging ayam" },
-  { "kanji": "牛肉", "furigana": "ぎゅうにく", "arti": "Daging sapi" },
-  { "kanji": "", "furigana": "レモン", "arti": "Lemon" },
-  { "kanji": "生け花", "furigana": "いけばな", "arti": "Ikebana" },
-  { "kanji": "紅葉", "furigana": "もみじ", "arti": "Daun musim gugur" },
-  { "kanji": "", "furigana": "どちら", "arti": "Yang mana" },
-  { "kanji": "", "furigana": "どちらも", "arti": "Keduanya" },
-  { "kanji": "", "furigana": "いちばん", "arti": "Paling" },
-  { "kanji": "", "furigana": "ずっと", "arti": "Jauh lebih" },
-  { "kanji": "", "furigana": "はじめて", "arti": "Pertama kali" },
-  { "kanji": "", "furigana": "ただいま", "arti": "Saya pulang" },
-  { "kanji": "", "furigana": "おかえりなさい", "arti": "Selamat kembali" },
-  { "kanji": "", "furigana": "わあ、すごいひとですね", "arti": "Ramai ya" },
-  { "kanji": "疲れました", "furigana": "つかれました", "arti": "Lelah" }
+  {
+    "kanji": "簡単な",
+    "furigana": "かんたんな",
+    "arti": "Mudah",
+    "wajib": true
+  },
+  {
+    "kanji": "近い",
+    "furigana": "ちかい",
+    "arti": "Dekat",
+    "wajib": true
+  },
+  {
+    "kanji": "遠い",
+    "furigana": "とおい",
+    "arti": "Jauh",
+    "wajib": true
+  },
+  {
+    "kanji": "早い／速い",
+    "furigana": "はやい",
+    "arti": "Cepat",
+    "wajib": true
+  },
+  {
+    "kanji": "遅い",
+    "furigana": "おそい",
+    "arti": "Lambat",
+    "wajib": true
+  },
+  {
+    "kanji": "多い",
+    "furigana": "おおい",
+    "arti": "Banyak",
+    "wajib": true
+  },
+  {
+    "kanji": "少ない",
+    "furigana": "すくない",
+    "arti": "Sedikit",
+    "wajib": true
+  },
+  {
+    "kanji": "暖かい／温かい",
+    "furigana": "あたたかい",
+    "arti": "Hangat",
+    "wajib": true
+  },
+  {
+    "kanji": "涼しい",
+    "furigana": "すずしい",
+    "arti": "Sejuk",
+    "wajib": true
+  },
+  {
+    "kanji": "甘い",
+    "furigana": "あまい",
+    "arti": "Manis",
+    "wajib": true
+  },
+  {
+    "kanji": "辛い",
+    "furigana": "からい",
+    "arti": "Pedas",
+    "wajib": true
+  },
+  {
+    "kanji": "重い",
+    "furigana": "おもい",
+    "arti": "Berat",
+    "wajib": true
+  },
+  {
+    "kanji": "軽い",
+    "furigana": "かるい",
+    "arti": "Ringan",
+    "wajib": true
+  },
+  {
+    "kanji": "良い",
+    "furigana": "いい",
+    "arti": "Bagus",
+    "wajib": true
+  },
+  {
+    "kanji": "季節",
+    "furigana": "きせつ",
+    "arti": "Musim",
+    "wajib": true
+  },
+  {
+    "kanji": "春",
+    "furigana": "はる",
+    "arti": "Semi",
+    "wajib": true
+  },
+  {
+    "kanji": "夏",
+    "furigana": "なつ",
+    "arti": "Panas",
+    "wajib": true
+  },
+  {
+    "kanji": "秋",
+    "furigana": "あき",
+    "arti": "Gugur",
+    "wajib": true
+  },
+  {
+    "kanji": "冬",
+    "furigana": "ふゆ",
+    "arti": "Dingin",
+    "wajib": true
+  },
+  {
+    "kanji": "天気",
+    "furigana": "てんき",
+    "arti": "Cuaca",
+    "wajib": true
+  },
+  {
+    "kanji": "雨",
+    "furigana": "あめ",
+    "arti": "Hujan",
+    "wajib": true
+  },
+  {
+    "kanji": "雪",
+    "furigana": "ゆき",
+    "arti": "Salju",
+    "wajib": true
+  },
+  {
+    "kanji": "曇り",
+    "furigana": "くもり",
+    "arti": "Mendung",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "ホテル",
+    "arti": "Hotel"
+  },
+  {
+    "kanji": "空港",
+    "furigana": "くうこう",
+    "arti": "Bandara",
+    "wajib": true
+  },
+  {
+    "kanji": "海",
+    "furigana": "うみ",
+    "arti": "Laut",
+    "wajib": true
+  },
+  {
+    "kanji": "世界",
+    "furigana": "せかい",
+    "arti": "Dunia",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "パーティー",
+    "arti": "Pesta"
+  },
+  {
+    "kanji": "祭り",
+    "furigana": "まつり",
+    "arti": "Festival",
+    "wajib": true
+  },
+  {
+    "kanji": "すき焼き",
+    "furigana": "すきやき",
+    "arti": "Sukiyaki"
+  },
+  {
+    "kanji": "刺身",
+    "furigana": "さしみ",
+    "arti": "Sashimi"
+  },
+  {
+    "kanji": "寿司",
+    "furigana": "すし",
+    "arti": "Sushi"
+  },
+  {
+    "kanji": "天ぷら",
+    "furigana": "てんぷら",
+    "arti": "Tempura"
+  },
+  {
+    "kanji": "豚肉",
+    "furigana": "ぶたにく",
+    "arti": "Daging babi",
+    "wajib": true
+  },
+  {
+    "kanji": "鶏肉",
+    "furigana": "とりにく",
+    "arti": "Daging ayam",
+    "wajib": true
+  },
+  {
+    "kanji": "牛肉",
+    "furigana": "ぎゅうにく",
+    "arti": "Daging sapi",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "レモン",
+    "arti": "Lemon"
+  },
+  {
+    "kanji": "生け花",
+    "furigana": "いけばな",
+    "arti": "Ikebana"
+  },
+  {
+    "kanji": "紅葉",
+    "furigana": "もみじ",
+    "arti": "Daun musim gugur"
+  },
+  {
+    "kanji": "",
+    "furigana": "どちら",
+    "arti": "Yang mana"
+  },
+  {
+    "kanji": "",
+    "furigana": "どちらも",
+    "arti": "Keduanya"
+  },
+  {
+    "kanji": "",
+    "furigana": "いちばん",
+    "arti": "Paling"
+  },
+  {
+    "kanji": "",
+    "furigana": "ずっと",
+    "arti": "Jauh lebih"
+  },
+  {
+    "kanji": "",
+    "furigana": "はじめて",
+    "arti": "Pertama kali"
+  },
+  {
+    "kanji": "",
+    "furigana": "ただいま",
+    "arti": "Saya pulang"
+  },
+  {
+    "kanji": "",
+    "furigana": "おかえりなさい",
+    "arti": "Selamat kembali"
+  },
+  {
+    "kanji": "",
+    "furigana": "わあ、すごいひとですね",
+    "arti": "Ramai ya"
+  },
+  {
+    "kanji": "疲れました",
+    "furigana": "つかれました",
+    "arti": "Lelah"
+  }
 ]

@@ -1,25 +1,137 @@
 [
-  { "kanji": "聞きます", "furigana": "ききます", "arti": "Tanya" },
-  { "kanji": "回します", "furigana": "まわします", "arti": "Putar" },
-  { "kanji": "引きます", "furigana": "ひきます", "arti": "Tarik" },
-  { "kanji": "変えます", "furigana": "かえます", "arti": "Ubah" },
-  { "kanji": "触ります", "furigana": "さわります", "arti": "Sentuh" },
-  { "kanji": "出ます", "furigana": "でます", "arti": "Keluar" },
-  { "kanji": "歩きます", "furigana": "あるきます", "arti": "Jalan" },
-  { "kanji": "渡ります", "furigana": "わたります", "arti": "Seberang" },
-  { "kanji": "曲がります", "furigana": "まがります", "arti": "Belok" },
-  { "kanji": "寂しい", "furigana": "さびしい", "arti": "Sepi" },
-  { "kanji": "お湯", "furigana": "おゆ", "arti": "Air panas" },
-  { "kanji": "音", "furigana": "おと", "arti": "Suara" },
-  { "kanji": "", "furigana": "サイズ", "arti": "Ukuran" },
-  { "kanji": "故障します", "furigana": "こしょうします", "arti": "Rusak" },
-  { "kanji": "道", "furigana": "みち", "arti": "Jalan" },
-  { "kanji": "交差点", "furigana": "こうさてん", "arti": "Perempatan" },
-  { "kanji": "信号", "furigana": "しんごう", "arti": "Lampu merah" },
-  { "kanji": "角", "furigana": "かど", "arti": "Sudut" },
-  { "kanji": "橋", "furigana": "はし", "arti": "Jembatan" },
-  { "kanji": "駐輪場", "furigana": "ちゅうりんじょう", "arti": "Parkir sepeda" },
-  { "kanji": "建物", "furigana": "たてもの", "arti": "Bangunan" },
-  { "kanji": "何回も", "furigana": "なんかいも", "arti": "Berkali-kali" },
-  { "kanji": "", "furigana": "～め", "arti": "Ke-~" }
+  {
+    "kanji": "聞きます",
+    "furigana": "ききます",
+    "arti": "Tanya",
+    "wajib": true
+  },
+  {
+    "kanji": "回します",
+    "furigana": "まわします",
+    "arti": "Putar",
+    "wajib": true
+  },
+  {
+    "kanji": "引きます",
+    "furigana": "ひきます",
+    "arti": "Tarik",
+    "wajib": true
+  },
+  {
+    "kanji": "変えます",
+    "furigana": "かえます",
+    "arti": "Ubah",
+    "wajib": true
+  },
+  {
+    "kanji": "触ります",
+    "furigana": "さわります",
+    "arti": "Sentuh",
+    "wajib": true
+  },
+  {
+    "kanji": "出ます",
+    "furigana": "でます",
+    "arti": "Keluar",
+    "wajib": true
+  },
+  {
+    "kanji": "歩きます",
+    "furigana": "あるきます",
+    "arti": "Jalan",
+    "wajib": true
+  },
+  {
+    "kanji": "渡ります",
+    "furigana": "わたります",
+    "arti": "Seberang",
+    "wajib": true
+  },
+  {
+    "kanji": "曲がります",
+    "furigana": "まがります",
+    "arti": "Belok",
+    "wajib": true
+  },
+  {
+    "kanji": "寂しい",
+    "furigana": "さびしい",
+    "arti": "Sepi"
+  },
+  {
+    "kanji": "お湯",
+    "furigana": "おゆ",
+    "arti": "Air panas",
+    "wajib": true
+  },
+  {
+    "kanji": "音",
+    "furigana": "おと",
+    "arti": "Suara",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "サイズ",
+    "arti": "Ukuran"
+  },
+  {
+    "kanji": "故障します",
+    "furigana": "こしょうします",
+    "arti": "Rusak",
+    "wajib": true
+  },
+  {
+    "kanji": "道",
+    "furigana": "みち",
+    "arti": "Jalan",
+    "wajib": true
+  },
+  {
+    "kanji": "交差点",
+    "furigana": "こうさてん",
+    "arti": "Perempatan",
+    "wajib": true
+  },
+  {
+    "kanji": "信号",
+    "furigana": "しんごう",
+    "arti": "Lampu merah",
+    "wajib": true
+  },
+  {
+    "kanji": "角",
+    "furigana": "かど",
+    "arti": "Sudut",
+    "wajib": true
+  },
+  {
+    "kanji": "橋",
+    "furigana": "はし",
+    "arti": "Jembatan",
+    "wajib": true
+  },
+  {
+    "kanji": "駐輪場",
+    "furigana": "ちゅうりんじょう",
+    "arti": "Parkir sepeda",
+    "wajib": true
+  },
+  {
+    "kanji": "建物",
+    "furigana": "たてもの",
+    "arti": "Bangunan",
+    "wajib": true
+  },
+  {
+    "kanji": "何回も",
+    "furigana": "なんかいも",
+    "arti": "Berkali-kali",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "～め",
+    "arti": "Ke-~"
+  }
 ]

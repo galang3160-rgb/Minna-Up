@@ -1,33 +1,174 @@
 [
-  { "kanji": "遊びます", "furigana": "あそびます", "arti": "Bermain" },
-  { "kanji": "泳ぎます", "furigana": "およぎます", "arti": "Berenang" },
-  { "kanji": "迎えます", "furigana": "むかえます", "arti": "Menjemput" },
-  { "kanji": "疲れます", "furigana": "つかれます", "arti": "Lelah" },
-  { "kanji": "結婚します", "furigana": "けっこんします", "arti": "Menikah" },
-  { "kanji": "買い物します", "furigana": "かいものします", "arti": "Belanja" },
-  { "kanji": "食事します", "furigana": "しょくじします", "arti": "Makan" },
-  { "kanji": "散歩します", "furigana": "さんぽします", "arti": "Jalan-jalan" },
-  { "kanji": "大変な", "furigana": "たいへんな", "arti": "Berat" },
-  { "kanji": "欲しい", "furigana": "ほしい", "arti": "Ingin" },
-  { "kanji": "広い", "furigana": "ひろい", "arti": "Luas" },
-  { "kanji": "狭い", "furigana": "せまい", "arti": "Sempit" },
-  { "kanji": "", "furigana": "プール", "arti": "Kolam renang" },
-  { "kanji": "川", "furigana": "かわ", "arti": "Sungai" },
-  { "kanji": "美術", "furigana": "びじゅつ", "arti": "Seni" },
-  { "kanji": "釣り", "furigana": "つり", "arti": "Memancing" },
-  { "kanji": "", "furigana": "スキー", "arti": "Ski" },
-  { "kanji": "週末", "furigana": "しゅうまつ", "arti": "Akhir pekan" },
-  { "kanji": "お正月", "furigana": "おしょうがつ", "arti": "Tahun Baru" },
-  { "kanji": "", "furigana": "～ごろ", "arti": "Sekitar" },
-  { "kanji": "", "furigana": "なにか", "arti": "Sesuatu" },
-  { "kanji": "", "furigana": "どこか", "arti": "Suatu tempat" },
-  { "kanji": "喉が渇きます", "furigana": "のどがかわきます", "arti": "Haus" },
-  { "kanji": "お腹が空きます", "furigana": "おなかがすきます", "arti": "Lapar" },
-  { "kanji": "", "furigana": "そうしましょう", "arti": "Ayo" },
-  { "kanji": "", "furigana": "ごちゅうもんは？", "arti": "Mau pesan apa?" },
-  { "kanji": "定食", "furigana": "ていしょく", "arti": "Menu paket" },
-  { "kanji": "牛丼", "furigana": "ぎゅうどん", "arti": "Gyudon" },
-  { "kanji": "少々お待ちください", "furigana": "しょうしょうおまちください", "arti": "Tunggu sebentar" },
-  { "kanji": "", "furigana": "～でございます", "arti": "Bentuk sopan" },
-  { "kanji": "", "furigana": "べつべつに", "arti": "Terpisah" }
+  {
+    "kanji": "遊びます",
+    "furigana": "あそびます",
+    "arti": "Bermain",
+    "wajib": true
+  },
+  {
+    "kanji": "泳ぎます",
+    "furigana": "およぎます",
+    "arti": "Berenang",
+    "wajib": true
+  },
+  {
+    "kanji": "迎えます",
+    "furigana": "むかえます",
+    "arti": "Menjemput",
+    "wajib": true
+  },
+  {
+    "kanji": "疲れます",
+    "furigana": "つかれます",
+    "arti": "Lelah",
+    "wajib": true
+  },
+  {
+    "kanji": "結婚します",
+    "furigana": "けっこんします",
+    "arti": "Menikah",
+    "wajib": true
+  },
+  {
+    "kanji": "買い物します",
+    "furigana": "かいものします",
+    "arti": "Belanja",
+    "wajib": true
+  },
+  {
+    "kanji": "食事します",
+    "furigana": "しょくじします",
+    "arti": "Makan",
+    "wajib": true
+  },
+  {
+    "kanji": "散歩します",
+    "furigana": "さんぽします",
+    "arti": "Jalan-jalan",
+    "wajib": true
+  },
+  {
+    "kanji": "大変な",
+    "furigana": "たいへんな",
+    "arti": "Berat",
+    "wajib": true
+  },
+  {
+    "kanji": "欲しい",
+    "furigana": "ほしい",
+    "arti": "Ingin",
+    "wajib": true
+  },
+  {
+    "kanji": "広い",
+    "furigana": "ひろい",
+    "arti": "Luas",
+    "wajib": true
+  },
+  {
+    "kanji": "狭い",
+    "furigana": "せまい",
+    "arti": "Sempit",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "プール",
+    "arti": "Kolam renang"
+  },
+  {
+    "kanji": "川",
+    "furigana": "かわ",
+    "arti": "Sungai",
+    "wajib": true
+  },
+  {
+    "kanji": "美術",
+    "furigana": "びじゅつ",
+    "arti": "Seni",
+    "wajib": true
+  },
+  {
+    "kanji": "釣り",
+    "furigana": "つり",
+    "arti": "Memancing"
+  },
+  {
+    "kanji": "",
+    "furigana": "スキー",
+    "arti": "Ski"
+  },
+  {
+    "kanji": "週末",
+    "furigana": "しゅうまつ",
+    "arti": "Akhir pekan",
+    "wajib": true
+  },
+  {
+    "kanji": "お正月",
+    "furigana": "おしょうがつ",
+    "arti": "Tahun Baru",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "～ごろ",
+    "arti": "Sekitar"
+  },
+  {
+    "kanji": "",
+    "furigana": "なにか",
+    "arti": "Sesuatu"
+  },
+  {
+    "kanji": "",
+    "furigana": "どこか",
+    "arti": "Suatu tempat"
+  },
+  {
+    "kanji": "喉が渇きます",
+    "furigana": "のどがかわきます",
+    "arti": "Haus"
+  },
+  {
+    "kanji": "お腹が空きます",
+    "furigana": "おなかがすきます",
+    "arti": "Lapar"
+  },
+  {
+    "kanji": "",
+    "furigana": "そうしましょう",
+    "arti": "Ayo"
+  },
+  {
+    "kanji": "",
+    "furigana": "ごちゅうもんは？",
+    "arti": "Mau pesan apa?"
+  },
+  {
+    "kanji": "定食",
+    "furigana": "ていしょく",
+    "arti": "Menu paket",
+    "wajib": true
+  },
+  {
+    "kanji": "牛丼",
+    "furigana": "ぎゅうどん",
+    "arti": "Gyudon"
+  },
+  {
+    "kanji": "少々お待ちください",
+    "furigana": "しょうしょうおまちください",
+    "arti": "Tunggu sebentar"
+  },
+  {
+    "kanji": "",
+    "furigana": "～でございます",
+    "arti": "Bentuk sopan"
+  },
+  {
+    "kanji": "",
+    "furigana": "べつべつに",
+    "arti": "Terpisah"
+  }
 ]

@@ -1,47 +1,256 @@
 [
-  { "kanji": "付けます", "furigana": "つけます", "arti": "Menyalakan" },
-  { "kanji": "消します", "furigana": "けします", "arti": "Mematikan" },
-  { "kanji": "開けます", "furigana": "あけます", "arti": "Membuka" },
-  { "kanji": "閉めます", "furigana": "しめます", "arti": "Menutup" },
-  { "kanji": "急ぎます", "furigana": "いそぎます", "arti": "Terburu-buru" },
-  { "kanji": "待ちます", "furigana": "まちます", "arti": "Menunggu" },
-  { "kanji": "持ちます", "furigana": "もちます", "arti": "Membawa" },
-  { "kanji": "撮ります", "furigana": "とります", "arti": "Mengambil" },
-  { "kanji": "手伝います", "furigana": "てつだいます", "arti": "Membantu" },
-  { "kanji": "呼びます", "furigana": "よびます", "arti": "Memanggil" },
-  { "kanji": "話します", "furigana": "はなします", "arti": "Berbicara" },
-  { "kanji": "使います", "furigana": "つかいます", "arti": "Pakai" },
-  { "kanji": "止めます", "furigana": "とめます", "arti": "Parkir" },
-  { "kanji": "見せます", "furigana": "みせます", "arti": "Memperlihatkan" },
-  { "kanji": "教えます", "furigana": "おしえます", "arti": "Memberitahu" },
-  { "kanji": "座ります", "furigana": "すわります", "arti": "Duduk" },
-  { "kanji": "立ちます", "furigana": "たちます", "arti": "Berdiri" },
-  { "kanji": "入ります", "furigana": "はいります", "arti": "Masuk" },
-  { "kanji": "出ます", "furigana": "でます", "arti": "Keluar" },
-  { "kanji": "降ります", "furigana": "ふります", "arti": "Turun hujan" },
-  { "kanji": "", "furigana": "コピーします", "arti": "Fotokopi" },
-  { "kanji": "電気", "furigana": "でんき", "arti": "Lampu" },
-  { "kanji": "", "furigana": "エアコン", "arti": "AC" },
-  { "kanji": "", "furigana": "パスポート", "arti": "Paspor" },
-  { "kanji": "名前", "furigana": "なまえ", "arti": "Nama" },
-  { "kanji": "住所", "furigana": "じゅうしょ", "arti": "Alamat" },
-  { "kanji": "地図", "furigana": "ちず", "arti": "Peta" },
-  { "kanji": "塩", "furigana": "しお", "arti": "Garam" },
-  { "kanji": "砂糖", "furigana": "さとう", "arti": "Gula" },
-  { "kanji": "問題", "furigana": "もんだい", "arti": "Soal" },
-  { "kanji": "答え", "furigana": "こたえ", "arti": "Jawaban" },
-  { "kanji": "読み方", "furigana": "よみかた", "arti": "Cara baca" },
-  { "kanji": "～方", "furigana": "～かた", "arti": "Cara ~" },
-  { "kanji": "", "furigana": "まっすぐ", "arti": "Lurus" },
-  { "kanji": "", "furigana": "ゆっくり", "arti": "Pelan" },
-  { "kanji": "", "furigana": "すぐ", "arti": "Segera" },
-  { "kanji": "", "furigana": "また", "arti": "Lagi" },
-  { "kanji": "", "furigana": "あとで", "arti": "Nanti" },
-  { "kanji": "", "furigana": "もうすこし", "arti": "Sedikit lagi" },
-  { "kanji": "", "furigana": "もう～", "arti": "~ lagi" },
-  { "kanji": "", "furigana": "さあ", "arti": "Ayo" },
-  { "kanji": "", "furigana": "あれ？", "arti": "Loh?" },
-  { "kanji": "信号を右へ曲がってください", "furigana": "しんごうをみぎへまがってください", "arti": "Belok kanan di lampu merah" },
-  { "kanji": "", "furigana": "これでおねがいします", "arti": "Dengan ini" },
-  { "kanji": "お釣", "furigana": "おつり", "arti": "Kembalian" }
+  {
+    "kanji": "付けます",
+    "furigana": "つけます",
+    "arti": "Menyalakan",
+    "wajib": true
+  },
+  {
+    "kanji": "消します",
+    "furigana": "けします",
+    "arti": "Mematikan",
+    "wajib": true
+  },
+  {
+    "kanji": "開けます",
+    "furigana": "あけます",
+    "arti": "Membuka",
+    "wajib": true
+  },
+  {
+    "kanji": "閉めます",
+    "furigana": "しめます",
+    "arti": "Menutup",
+    "wajib": true
+  },
+  {
+    "kanji": "急ぎます",
+    "furigana": "いそぎます",
+    "arti": "Terburu-buru",
+    "wajib": true
+  },
+  {
+    "kanji": "待ちます",
+    "furigana": "まちます",
+    "arti": "Menunggu",
+    "wajib": true
+  },
+  {
+    "kanji": "持ちます",
+    "furigana": "もちます",
+    "arti": "Membawa",
+    "wajib": true
+  },
+  {
+    "kanji": "撮ります",
+    "furigana": "とります",
+    "arti": "Mengambil",
+    "wajib": true
+  },
+  {
+    "kanji": "手伝います",
+    "furigana": "てつだいます",
+    "arti": "Membantu",
+    "wajib": true
+  },
+  {
+    "kanji": "呼びます",
+    "furigana": "よびます",
+    "arti": "Memanggil",
+    "wajib": true
+  },
+  {
+    "kanji": "話します",
+    "furigana": "はなします",
+    "arti": "Berbicara",
+    "wajib": true
+  },
+  {
+    "kanji": "使います",
+    "furigana": "つかいます",
+    "arti": "Pakai",
+    "wajib": true
+  },
+  {
+    "kanji": "止めます",
+    "furigana": "とめます",
+    "arti": "Parkir",
+    "wajib": true
+  },
+  {
+    "kanji": "見せます",
+    "furigana": "みせます",
+    "arti": "Memperlihatkan",
+    "wajib": true
+  },
+  {
+    "kanji": "教えます",
+    "furigana": "おしえます",
+    "arti": "Memberitahu",
+    "wajib": true
+  },
+  {
+    "kanji": "座ります",
+    "furigana": "すわります",
+    "arti": "Duduk",
+    "wajib": true
+  },
+  {
+    "kanji": "立ちます",
+    "furigana": "たちます",
+    "arti": "Berdiri",
+    "wajib": true
+  },
+  {
+    "kanji": "入ります",
+    "furigana": "はいります",
+    "arti": "Masuk",
+    "wajib": true
+  },
+  {
+    "kanji": "出ます",
+    "furigana": "でます",
+    "arti": "Keluar",
+    "wajib": true
+  },
+  {
+    "kanji": "降ります",
+    "furigana": "ふります",
+    "arti": "Turun hujan",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "コピーします",
+    "arti": "Fotokopi"
+  },
+  {
+    "kanji": "電気",
+    "furigana": "でんき",
+    "arti": "Lampu",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "エアコン",
+    "arti": "AC"
+  },
+  {
+    "kanji": "",
+    "furigana": "パスポート",
+    "arti": "Paspor"
+  },
+  {
+    "kanji": "名前",
+    "furigana": "なまえ",
+    "arti": "Nama",
+    "wajib": true
+  },
+  {
+    "kanji": "住所",
+    "furigana": "じゅうしょ",
+    "arti": "Alamat",
+    "wajib": true
+  },
+  {
+    "kanji": "地図",
+    "furigana": "ちず",
+    "arti": "Peta",
+    "wajib": true
+  },
+  {
+    "kanji": "塩",
+    "furigana": "しお",
+    "arti": "Garam",
+    "wajib": true
+  },
+  {
+    "kanji": "砂糖",
+    "furigana": "さとう",
+    "arti": "Gula"
+  },
+  {
+    "kanji": "問題",
+    "furigana": "もんだい",
+    "arti": "Soal",
+    "wajib": true
+  },
+  {
+    "kanji": "答え",
+    "furigana": "こたえ",
+    "arti": "Jawaban",
+    "wajib": true
+  },
+  {
+    "kanji": "読み方",
+    "furigana": "よみかた",
+    "arti": "Cara baca",
+    "wajib": true
+  },
+  {
+    "kanji": "～方",
+    "furigana": "～かた",
+    "arti": "Cara ~",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "まっすぐ",
+    "arti": "Lurus"
+  },
+  {
+    "kanji": "",
+    "furigana": "ゆっくり",
+    "arti": "Pelan"
+  },
+  {
+    "kanji": "",
+    "furigana": "すぐ",
+    "arti": "Segera"
+  },
+  {
+    "kanji": "",
+    "furigana": "また",
+    "arti": "Lagi"
+  },
+  {
+    "kanji": "",
+    "furigana": "あとで",
+    "arti": "Nanti"
+  },
+  {
+    "kanji": "",
+    "furigana": "もうすこし",
+    "arti": "Sedikit lagi"
+  },
+  {
+    "kanji": "",
+    "furigana": "もう～",
+    "arti": "~ lagi"
+  },
+  {
+    "kanji": "",
+    "furigana": "さあ",
+    "arti": "Ayo"
+  },
+  {
+    "kanji": "",
+    "furigana": "あれ？",
+    "arti": "Loh?"
+  },
+  {
+    "kanji": "信号を右へ曲がってください",
+    "furigana": "しんごうをみぎへまがってください",
+    "arti": "Belok kanan di lampu merah"
+  },
+  {
+    "kanji": "",
+    "furigana": "これでおねがいします",
+    "arti": "Dengan ini"
+  },
+  {
+    "kanji": "お釣",
+    "furigana": "おつり",
+    "arti": "Kembalian"
+  }
 ]

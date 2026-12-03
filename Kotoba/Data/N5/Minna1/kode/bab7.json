@@ -1,46 +1,241 @@
 [
-  { "kanji": "切ります", "furigana": "きります", "arti": "Memotong" },
-  { "kanji": "送ります", "furigana": "おくります", "arti": "Mengirim" },
-  { "kanji": "上げます", "furigana": "あげます", "arti": "Memberi" },
-  { "kanji": "貰います", "furigana": "もらいます", "arti": "Menerima" },
-  { "kanji": "貸します", "furigana": "かします", "arti": "Meminjamkan" },
-  { "kanji": "借ります", "furigana": "かります", "arti": "Meminjam" },
-  { "kanji": "教えます", "furigana": "おしえます", "arti": "Mengajar" },
-  { "kanji": "習います", "furigana": "ならいます", "arti": "Belajar" },
-  { "kanji": "掛けます", "furigana": "かけます", "arti": "Menelepon" },
-  { "kanji": "手", "furigana": "て", "arti": "Tangan" },
-  { "kanji": "", "furigana": "はし", "arti": "Sumpit" },
-  { "kanji": "", "furigana": "スプーン", "arti": "Sendok" },
-  { "kanji": "", "furigana": "ナイフ", "arti": "Pisau" },
-  { "kanji": "", "furigana": "フォーク", "arti": "Garpu" },
-  { "kanji": "", "furigana": "はさみ", "arti": "Gunting" },
-  { "kanji": "", "furigana": "パソコン", "arti": "Komputer" },
-  { "kanji": "", "furigana": "ケータイ", "arti": "HP" },
-  { "kanji": "", "furigana": "メール", "arti": "Email" },
-  { "kanji": "年賀状", "furigana": "ねんがじょう", "arti": "Kartu tahun baru" },
-  { "kanji": "", "furigana": "パンチ", "arti": "Pelubang kertas" },
-  { "kanji": "", "furigana": "ホッチキス", "arti": "Stapler" },
-  { "kanji": "", "furigana": "セロテープ", "arti": "Selotip" },
-  { "kanji": "", "furigana": "けしゴム", "arti": "Penghapus" },
-  { "kanji": "紙", "furigana": "かみ", "arti": "Kertas" },
-  { "kanji": "花", "furigana": "はな", "arti": "Bunga" },
-  { "kanji": "", "furigana": "シャツ", "arti": "Kemeja" },
-  { "kanji": "", "furigana": "プレゼント", "arti": "Hadiah" },
-  { "kanji": "荷物", "furigana": "にもつ", "arti": "Bagasi" },
-  { "kanji": "お金", "furigana": "おかね", "arti": "Uang" },
-  { "kanji": "切符", "furigana": "きっぷ", "arti": "Tiket" },
-  { "kanji": "", "furigana": "クリスマス", "arti": "Natal" },
-  { "kanji": "父", "furigana": "ちち", "arti": "Ayah" },
-  { "kanji": "母", "furigana": "はは", "arti": "Ibu" },
-  { "kanji": "お父さん", "furigana": "おとうさん", "arti": "Ayah (org lain)" },
-  { "kanji": "お母さん", "furigana": "おかあさん", "arti": "Ibu (org lain)" },
-  { "kanji": "", "furigana": "もう", "arti": "Sudah" },
-  { "kanji": "", "furigana": "まだ", "arti": "Belum" },
-  { "kanji": "", "furigana": "これから", "arti": "Segera" },
-  { "kanji": "", "furigana": "いらっしゃい", "arti": "Selamat datang" },
-  { "kanji": "", "furigana": "どうぞおあがりください", "arti": "Silakan masuk" },
-  { "kanji": "失礼します", "furigana": "しつれいします", "arti": "Permisi" },
-  { "kanji": "", "furigana": "いかがですか", "arti": "Bagaimana?" },
-  { "kanji": "", "furigana": "いただきます", "arti": "Selamat makan" },
-  { "kanji": "", "furigana": "ごちそうさまでした", "arti": "Terima kasih (makanan)" }
+  {
+    "kanji": "切ります",
+    "furigana": "きります",
+    "arti": "Memotong",
+    "wajib": true
+  },
+  {
+    "kanji": "送ります",
+    "furigana": "おくります",
+    "arti": "Mengirim",
+    "wajib": true
+  },
+  {
+    "kanji": "上げます",
+    "furigana": "あげます",
+    "arti": "Memberi",
+    "wajib": true
+  },
+  {
+    "kanji": "貰います",
+    "furigana": "もらいます",
+    "arti": "Menerima",
+    "wajib": true
+  },
+  {
+    "kanji": "貸します",
+    "furigana": "かします",
+    "arti": "Meminjamkan",
+    "wajib": true
+  },
+  {
+    "kanji": "借ります",
+    "furigana": "かります",
+    "arti": "Meminjam",
+    "wajib": true
+  },
+  {
+    "kanji": "教えます",
+    "furigana": "おしえます",
+    "arti": "Mengajar",
+    "wajib": true
+  },
+  {
+    "kanji": "習います",
+    "furigana": "ならいます",
+    "arti": "Belajar",
+    "wajib": true
+  },
+  {
+    "kanji": "掛けます",
+    "furigana": "かけます",
+    "arti": "Menelepon",
+    "wajib": true
+  },
+  {
+    "kanji": "手",
+    "furigana": "て",
+    "arti": "Tangan",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "はし",
+    "arti": "Sumpit"
+  },
+  {
+    "kanji": "",
+    "furigana": "スプーン",
+    "arti": "Sendok"
+  },
+  {
+    "kanji": "",
+    "furigana": "ナイフ",
+    "arti": "Pisau"
+  },
+  {
+    "kanji": "",
+    "furigana": "フォーク",
+    "arti": "Garpu"
+  },
+  {
+    "kanji": "",
+    "furigana": "はさみ",
+    "arti": "Gunting"
+  },
+  {
+    "kanji": "",
+    "furigana": "パソコン",
+    "arti": "Komputer"
+  },
+  {
+    "kanji": "",
+    "furigana": "ケータイ",
+    "arti": "HP"
+  },
+  {
+    "kanji": "",
+    "furigana": "メール",
+    "arti": "Email"
+  },
+  {
+    "kanji": "年賀状",
+    "furigana": "ねんがじょう",
+    "arti": "Kartu tahun baru"
+  },
+  {
+    "kanji": "",
+    "furigana": "パンチ",
+    "arti": "Pelubang kertas"
+  },
+  {
+    "kanji": "",
+    "furigana": "ホッチキス",
+    "arti": "Stapler"
+  },
+  {
+    "kanji": "",
+    "furigana": "セロテープ",
+    "arti": "Selotip"
+  },
+  {
+    "kanji": "",
+    "furigana": "けしゴム",
+    "arti": "Penghapus"
+  },
+  {
+    "kanji": "紙",
+    "furigana": "かみ",
+    "arti": "Kertas",
+    "wajib": true
+  },
+  {
+    "kanji": "花",
+    "furigana": "はな",
+    "arti": "Bunga",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "シャツ",
+    "arti": "Kemeja"
+  },
+  {
+    "kanji": "",
+    "furigana": "プレゼント",
+    "arti": "Hadiah"
+  },
+  {
+    "kanji": "荷物",
+    "furigana": "にもつ",
+    "arti": "Bagasi",
+    "wajib": true
+  },
+  {
+    "kanji": "お金",
+    "furigana": "おかね",
+    "arti": "Uang",
+    "wajib": true
+  },
+  {
+    "kanji": "切符",
+    "furigana": "きっぷ",
+    "arti": "Tiket",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "クリスマス",
+    "arti": "Natal"
+  },
+  {
+    "kanji": "父",
+    "furigana": "ちち",
+    "arti": "Ayah",
+    "wajib": true
+  },
+  {
+    "kanji": "母",
+    "furigana": "はは",
+    "arti": "Ibu",
+    "wajib": true
+  },
+  {
+    "kanji": "お父さん",
+    "furigana": "おとうさん",
+    "arti": "Ayah (org lain)",
+    "wajib": true
+  },
+  {
+    "kanji": "お母さん",
+    "furigana": "おかあさん",
+    "arti": "Ibu (org lain)",
+    "wajib": true
+  },
+  {
+    "kanji": "",
+    "furigana": "もう",
+    "arti": "Sudah"
+  },
+  {
+    "kanji": "",
+    "furigana": "まだ",
+    "arti": "Belum"
+  },
+  {
+    "kanji": "",
+    "furigana": "これから",
+    "arti": "Segera"
+  },
+  {
+    "kanji": "",
+    "furigana": "いらっしゃい",
+    "arti": "Selamat datang"
+  },
+  {
+    "kanji": "",
+    "furigana": "どうぞおあがりください",
+    "arti": "Silakan masuk"
+  },
+  {
+    "kanji": "失礼します",
+    "furigana": "しつれいします",
+    "arti": "Permisi"
+  },
+  {
+    "kanji": "",
+    "furigana": "いかがですか",
+    "arti": "Bagaimana?"
+  },
+  {
+    "kanji": "",
+    "furigana": "いただきます",
+    "arti": "Selamat makan"
+  },
+  {
+    "kanji": "",
+    "furigana": "ごちそうさまでした",
+    "arti": "Terima kasih (makanan)"
+  }
 ]
